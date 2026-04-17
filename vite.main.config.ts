@@ -7,9 +7,8 @@ export default defineConfig({
 			external: [
 				'bufferutil',
 				'utf-8-validate',
-				'@ffmpeg-installer/ffmpeg',
-				'@ffprobe-installer/ffprobe',
 			],
+
 		},
 	},
 });

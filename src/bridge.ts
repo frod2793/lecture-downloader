@@ -3,76 +3,136 @@ import {
 	downloadVideos,
 	getClassContents,
 	getOnlineClassList,
+    VideoInfo,
 } from './browser';
 
-export default class BridgeHandler {
-	private abortController: AbortController | null = null;
 
-	constructor(
-		private mainWindow: BrowserWindow,
-		private ipcMain: IpcMain,
-	) {
-		this.mainWindow = mainWindow;
-		this.ipcMain = ipcMain;
-		this.registerIpcEvent();
-	}
+export default class BridgeHandler
+{
+    private static activeWindow: BrowserWindow | null = null;
+    private static abortController: AbortController | null = null;
+    private static isHandlersRegistered = false;
 
-	private registerIpcEvent() {
-		this.ipcMain.handle(
-			'get-online-class-list',
-			(_, id: string, pw: string) => getOnlineClassList(id, pw),
-		);
+    /**
+     * BridgeHandler 초기화 (창이 생성될 때마다 호출)
+     */
+    public static setWindow(window: BrowserWindow)
+    {
+        this.activeWindow = window;
+    }
 
-		this.ipcMain.handle(
-			'get-class-contents',
-			(_, id: string, pw: string, subjectName: string) =>
-				getClassContents(id, pw, subjectName),
-		);
+    /**
+     * IPC 핸들러 등록 (앱 생명주기 동안 단 한 번만 호출됨)
+     */
+    public static registerIpcHandlers(ipcMain: IpcMain)
+    {
+        if (this.isHandlersRegistered)
+        {
+            return;
+        }
 
-		this.ipcMain.handle('select-download-dir', async () => {
-			const result = await dialog.showOpenDialog(this.mainWindow, {
-				properties: ['openDirectory'],
-			});
-			if (result.canceled) {
-				return null;
-			} else {
-				return result.filePaths[0];
-			}
-		});
+        // 방어적 프로그래밍: 이미 존재하는 핸들러를 제거하여 충돌 방지
+        const channels = [
+            'get-online-class-list',
+            'get-class-contents',
+            'select-download-dir',
+            'download-videos',
+            'cancel-download'
+        ];
+        
+        for (const channel of channels)
+        {
+            ipcMain.removeHandler(channel);
+        }
 
-		this.ipcMain.handle(
-			'download-videos',
-			async (_, videoUrls: string[], downloadDir: string) => {
-				this.abortController = new AbortController();
-				try {
-					await downloadVideos(
-						videoUrls,
-						downloadDir,
-						(status, progress) => {
-							this.mainWindow.webContents.send(
-								'download-progress',
-								status,
-								progress,
-							);
-						},
-						this.abortController.signal,
-					);
-				} catch (error) {
-					if (this.abortController.signal.aborted) {
-						console.log('Download cancelled');
-					} else {
-						throw error;
-					}
-				} finally {
-					this.abortController = null;
-				}
-			},
-		);
+        ipcMain.handle(
+            'get-online-class-list',
+            (_, id: string, pw: string) => getOnlineClassList(id, pw),
+        );
 
-		this.ipcMain.handle('cancel-download', () => {
-			if (this.abortController) {
-				this.abortController.abort();
-			}
-		});
-	}
+        ipcMain.handle(
+            'get-class-contents',
+            (_, id: string, pw: string, subjectName: string) =>
+                getClassContents(id, pw, subjectName),
+        );
+
+        ipcMain.handle('select-download-dir', async () =>
+        {
+            if (this.activeWindow == null)
+            {
+                return null;
+            }
+
+            const result = await dialog.showOpenDialog(this.activeWindow, {
+                properties: ['openDirectory'],
+            });
+
+            if (result.canceled)
+            {
+                return null;
+            }
+            else
+            {
+                return result.filePaths[0];
+            }
+        });
+
+        ipcMain.handle(
+            'download-videos',
+            async (_, videoInfos: VideoInfo[], downloadDir: string, options?: { shouldConvert?: boolean }) =>
+            {
+                this.abortController = new AbortController();
+                try
+                {
+                    await downloadVideos(
+                        videoInfos,
+                        downloadDir,
+                        (status, progress, individual) =>
+                        {
+                            if (this.activeWindow != null)
+                            {
+                                this.activeWindow.webContents.send(
+                                    'download-progress',
+                                    status,
+                                    progress,
+                                    individual
+                                );
+                            }
+                        },
+                        this.abortController.signal,
+                        options
+                    );
+                }
+                catch (error)
+                {
+                    if (this.abortController?.signal.aborted)
+                    {
+                        console.log('Download cancelled');
+                    }
+                    else
+                    {
+                        throw error;
+                    }
+                }
+                finally
+                {
+                    this.abortController = null;
+                }
+            },
+        );
+
+        ipcMain.handle('cancel-download', () =>
+        {
+            if (this.abortController)
+            {
+                this.abortController.abort();
+            }
+        });
+
+
+        this.isHandlersRegistered = true;
+        console.log('[BridgeHandler] IPC Handlers registered successfully.');
+    }
 }
+
+

@@ -27,6 +27,18 @@
 					/>
 				</div>
 
+				<div class="checkbox-group">
+					<label class="checkbox-label">
+						<input type="checkbox" id="save-login" />
+						<span>로그인 정보 저장</span>
+					</label>
+					<label class="checkbox-label" style="margin-left: 1rem;">
+						<input type="checkbox" id="convert-mp3" checked />
+						<span>MP3 변환 수행</span>
+					</label>
+				</div>
+
+
 				<div class="actions">
 					<button id="select-dir-btn" class="btn btn-secondary">
 						📂 폴더 선택
@@ -57,11 +69,28 @@
 						max="100"
 					></progress>
 				</div>
+				<div id="individual-progress-list" class="individual-progress-list"></div>
 				<button id="stop-btn" class="btn btn-danger small">중지</button>
 			</div>
 
 			<div id="class-list-container" class="class-list"></div>
+
+			<div id="debug-log-section" class="card log-card">
+				<div class="log-header">
+					<span>🛠️ 디버그 로그</span>
+					<div class="log-actions">
+						<button id="copy-logs-btn" class="btn btn-secondary small">
+							📋 복사
+						</button>
+						<button id="clear-logs-btn" class="btn btn-secondary small">
+							🧹 초기화
+						</button>
+					</div>
+				</div>
+				<div id="debug-log-view" class="log-view"></div>
+			</div>
 		</div>
+
 		<script type="module" src="/src/renderer.ts"></script>
 	</body>
 </html>

@@ -12,10 +12,12 @@ dotenv.config();
 
 const config: ForgeConfig = {
 	packagerConfig: {
-		asar: {
-			unpack: '{**/node_modules/@ffmpeg-installer/**/*,**/node_modules/@ffprobe-installer/**/*}',
-		},
+		asar: true,
+		extraResource: [
+			'./bin',
+		],
 	},
+
 	rebuildConfig: {},
 	makers: [
 		new MakerSquirrel({}),

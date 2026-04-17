@@ -1,0 +1,1003 @@
+[2026-04-17T06:38:08.793Z] 
+
+==========================================
+[새로운 추출 세션 시작]
+[2026-04-17T06:38:10.791Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-17T06:38:10.792Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:10.792Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:19.614Z] [추출 실패] 발견된 미디어 URL이 없습니다: https://kwcommons.kw.ac.kr/em/679192d933666
+[2026-04-17T06:38:28.417Z] [추출 실패] 발견된 미디어 URL이 없습니다: https://kwcommons.kw.ac.kr/em/67919529bc743
+[2026-04-17T06:38:37.233Z] [추출 실패] 발견된 미디어 URL이 없습니다: https://kwcommons.kw.ac.kr/em/67919f52469f3
+[2026-04-17T06:38:46.035Z] [추출 실패] 발견된 미디어 URL이 없습니다: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-17T06:38:47.289Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-17T06:38:47.289Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:47.290Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:48.496Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-17T06:38:48.497Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:48.497Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:49.663Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-17T06:38:49.663Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:49.663Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:50.899Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-17T06:38:50.900Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:50.900Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:52.171Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-17T06:38:52.171Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:52.172Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:53.390Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-17T06:38:53.391Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:53.391Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:54.605Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-17T06:38:54.607Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:54.607Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:55.735Z] 
+=== [URL 후보군 발견] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-17T06:38:55.736Z]   [0] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:55.736Z] [최종 선택된 스트림 URL] https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4
+[2026-04-17T06:38:55.829Z] [FFmpeg 다운로드 시도] video_1.mp4
+[2026-04-17T06:38:55.830Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g0$t1776407889$j60$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g0$t1776407890$j59$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+
+[2026-04-17T06:38:55.832Z] [FFmpeg 다운로드 시도] video_2.mp4
+[2026-04-17T06:38:55.832Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407926$j23$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407926$j23$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+
+[2026-04-17T06:38:55.832Z] [FFmpeg 다운로드 시도] video_3.mp4
+[2026-04-17T06:38:55.833Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407927$j22$l0$h0
+Cookie: _ga=GA1.1.1381807566.1776407890; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407927$j22$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+
+[2026-04-17T06:38:57.519Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407926$j23$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407926$j23$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_2.mp4
+[2026-04-17T06:38:57.522Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407927$j22$l0$h0
+Cookie: _ga=GA1.1.1381807566.1776407890; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407927$j22$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_3.mp4
+[2026-04-17T06:38:57.523Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g0$t1776407889$j60$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g0$t1776407890$j59$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_1.mp4
+[2026-04-17T06:38:57.780Z] [검증 실패] video_2.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:57.780Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=3.03e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_2.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x15c61cdb0] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x15c404170] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:38:57.781Z] [FFmpeg 다운로드 시도] video_4.mp4
+[2026-04-17T06:38:57.781Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407928$j21$l0$h0
+Cookie: _ga=GA1.1.1381807566.1776407890; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407929$j20$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+
+[2026-04-17T06:38:57.782Z] [검증 실패] video_1.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:57.782Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=4.12e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_1.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x122f08050] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x123e040c0] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:38:57.783Z] [FFmpeg 다운로드 시도] video_5.mp4
+[2026-04-17T06:38:57.783Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407929$j20$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407930$j19$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+
+[2026-04-17T06:38:57.783Z] [검증 실패] video_3.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:57.783Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=4.93e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_3.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x13030dfe0] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x130104b50] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:38:57.784Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-17T06:38:57.784Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407931$j18$l0$h0
+Cookie: _ga=GA1.1.1381807566.1776407890; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407931$j18$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+
+[2026-04-17T06:38:57.786Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407928$j21$l0$h0
+Cookie: _ga=GA1.1.1381807566.1776407890; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407929$j20$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_4.mp4
+[2026-04-17T06:38:57.786Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407929$j20$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407930$j19$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_5.mp4
+[2026-04-17T06:38:57.787Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407931$j18$l0$h0
+Cookie: _ga=GA1.1.1381807566.1776407890; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407931$j18$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-17T06:38:58.048Z] [검증 실패] video_6.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:58.049Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=6.19e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_6.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x142206a20] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x1424067c0] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:38:58.049Z] [FFmpeg 다운로드 시도] video_7.mp4
+[2026-04-17T06:38:58.049Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407932$j17$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407932$j17$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+
+[2026-04-17T06:38:58.051Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407932$j17$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407932$j17$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_7.mp4
+[2026-04-17T06:38:58.103Z] [검증 실패] video_4.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:58.103Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=5.84e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_4.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x133006730] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x1335052c0] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:38:58.104Z] [FFmpeg 다운로드 시도] video_8.mp4
+[2026-04-17T06:38:58.104Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407933$j16$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407933$j16$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+
+[2026-04-17T06:38:58.104Z] [검증 실패] video_5.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:58.104Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=6.19e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_5.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x1560088c0] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x156105580] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:38:58.105Z] [FFmpeg 다운로드 시도] video_9.mp4
+[2026-04-17T06:38:58.105Z] 사용될 헤더:
+sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407934$j15$l0$h0
+Cookie: _ga=GA1.1.1381807566.1776407890; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407935$j14$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+
+[2026-04-17T06:38:58.106Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407933$j16$l0$h0
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407933$j16$l0$h0; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_8.mp4
+[2026-04-17T06:38:58.106Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga=GA1.1.1381807566.1776407890; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407934$j15$l0$h0
+Cookie: _ga=GA1.1.1381807566.1776407890; SESSION=OWY2ZDk1MDEtN2VjZC00NjdkLTgxYTEtMzVhNjM2YjIwZmU5; _ga_CYQ6ZQE3GZ=GS2.1.s1776407889$o1$g1$t1776407935$j14$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_9.mp4
+[2026-04-17T06:38:58.254Z] [검증 실패] video_7.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:58.254Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=6.19e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_7.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x126708c90] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x127204df0] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:38:58.354Z] [검증 실패] video_8.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:58.354Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=5.47e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_8.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x1520090e0] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x15212f630] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:38:58.354Z] [검증 실패] video_9.mp4 파일이 너무 작음 (0.00MB). 더미 영상일 확률이 높습니다.
+[2026-04-17T06:38:58.354Z] [당시 FFmpeg 마지막 로그]
+ne:0 finish:0] (this is harmless if it occurs once at the start per stream)
+    Last message repeated 4 times
+No more output streams to write to, finishing.
+frame=   16 fps=0.0 q=-1.0 Lsize=       3kB time=00:00:01.04 bitrate=  21.0kbits/s speed=5.47e+03x    
+video:1kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 145.080505%
+Input file #0 (https://kwcommons.kw.ac.kr/viewer/uniplayer/preloader.mp4):
+  Input stream #0:0 (video): 16 packets read (818 bytes); 
+  Input stream #0:1 (audio): 50 packets read (300 bytes); 
+  Total: 66 packets (1118 bytes) demuxed
+Output file #0 (/Users/woodenshield/Downloads/downloads/video_9.mp4):
+  Output stream #0:0 (video): 16 packets muxed (818 bytes); 
+  Output stream #0:1 (audio): 50 packets muxed (300 bytes); 
+  Total: 66 packets (1118 bytes) muxed
+0 frames successfully decoded, 0 decoding errors
+[AVIOContext @ 0x156a13340] Statistics: 2 seeks, 4 writeouts
+[AVIOContext @ 0x155f06190] Statistics: 2684 bytes read, 0 seeks
+
+
+[2026-04-17T06:53:12.584Z] 
+
+==========================================
+[새로운 추출 세션 시작]
+[2026-04-17T06:53:14.575Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-17T06:53:14.584Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:53:22.657Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:53:23.924Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-17T06:53:23.931Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:53:30.976Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:53:32.300Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-17T06:53:32.307Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:53:39.370Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:53:40.935Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-17T06:53:40.947Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:53:40.947Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:53:42.191Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-17T06:53:42.205Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:53:48.769Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:53:50.017Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-17T06:53:50.028Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:53:50.028Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:53:51.200Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-17T06:53:51.209Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:53:58.262Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:53:59.879Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-17T06:53:59.888Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:54:06.935Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:54:08.436Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-17T06:54:08.447Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:54:08.447Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:54:09.709Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-17T06:54:09.716Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:54:16.763Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:54:18.112Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-17T06:54:18.120Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:54:25.164Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:54:27.100Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-17T06:54:27.113Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:54:33.654Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:54:34.893Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-17T06:54:34.905Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T06:54:34.905Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T06:54:35.041Z] [FFmpeg 다운로드 시도] video_1.mp4
+[2026-04-17T06:54:35.043Z] [FFmpeg 다운로드 시도] video_2.mp4
+[2026-04-17T06:54:35.043Z] [FFmpeg 다운로드 시도] video_3.mp4
+[2026-04-17T06:54:35.087Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g0$t1776408794$j59$l0$h0; PHPSESSID=mur56se1rvjo7led9869q1311s
+Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g0$t1776408794$j59$l0$h0; _ga=GA1.1.644959553.1776408794; up_last_time_67ca7de16eceb=5.966667; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; PHPSESSID=mur56se1rvjo7led9869q1311s
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_1.mp4
+[2026-04-17T06:54:35.088Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/679192d933666
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=538181632-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408803$j50$l0$h0
+Cookie: _ga=GA1.1.644959553.1776408794; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=5.966667; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408803$j50$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_2.mp4
+[2026-04-17T06:54:35.088Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=610664448-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408812$j41$l0$h0
+Cookie: _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=5.966667; up_last_time_67919529bc743=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408812$j41$l0$h0; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_3.mp4
+[2026-04-17T06:54:35.409Z] [FFmpeg 통신 에러] [https @ 0x138104080] HTTP error 400 Bad Request
+[2026-04-17T06:54:35.410Z] [FFmpeg 통신 에러] [https @ 0x1330040f0] HTTP error 400 Bad Request
+[2026-04-17T06:54:35.410Z] [FFmpeg 통신 에러] [https @ 0x131004080] HTTP error 400 Bad Request
+[2026-04-17T06:54:35.411Z] [다운로드 에러] video_2.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:35.412Z] [FFmpeg 다운로드 시도] video_4.mp4
+[2026-04-17T06:54:35.414Z] [다운로드 에러] video_1.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:35.414Z] [FFmpeg 다운로드 시도] video_5.mp4
+[2026-04-17T06:54:35.415Z] [다운로드 에러] video_3.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:35.415Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-17T06:54:35.416Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=32768-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408812$j41$l0$h0
+Cookie: PHPSESSID=mur56se1rvjo7led9869q1311s; up_last_time_67919529bc743=0; _ga=GA1.1.644959553.1776408794; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408820$j33$l0$h0; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_4.mp4
+[2026-04-17T06:54:35.417Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408822$j31$l0$h0
+Cookie: up_last_time_6791a18327f8e=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408822$j31$l0$h0; up_last_time_67ca7de16eceb=5.966667; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; up_last_time_67919f52469f3=0; up_last_time_67919529bc743=0; PHPSESSID=mur56se1rvjo7led9869q1311s; up_last_time_679192d933666=5.966667; _ga=GA1.1.644959553.1776408794
+Referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_5.mp4
+[2026-04-17T06:54:35.417Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=859275264-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408822$j31$l0$h0
+Cookie: up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=5.966667; up_last_time_67919529bc743=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408830$j23$l0$h0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919f52469f3=0; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-17T06:54:35.783Z] [FFmpeg 통신 에러] [https @ 0x123e17a30] HTTP error 400 Bad Request
+[2026-04-17T06:54:35.786Z] [다운로드 에러] video_4.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:35.786Z] [FFmpeg 다운로드 시도] video_7.mp4
+[2026-04-17T06:54:35.788Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=496599040-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408831$j22$l0$h0
+Cookie: up_last_time_67919f52469f3=0; up_last_time_67919529bc743=0; up_last_time_67ca7de16eceb=5.966667; up_last_time_679192d933666=5.966667; up_last_time_67a2e56214636=0; up_last_time_6791a18327f8e=5.966667; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408831$j22$l0$h0; up_last_time_67a2e65511153=5.966667; _ga=GA1.1.644959553.1776408794; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_7.mp4
+[2026-04-17T06:54:35.789Z] [FFmpeg 통신 에러] [https @ 0x159004780] HTTP error 400 Bad Request
+[2026-04-17T06:54:35.789Z] [FFmpeg 통신 에러] [https @ 0x147e17a30] HTTP error 400 Bad Request
+[2026-04-17T06:54:35.789Z] [다운로드 에러] video_5.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:35.789Z] [FFmpeg 다운로드 시도] video_8.mp4
+[2026-04-17T06:54:35.790Z] [다운로드 에러] video_6.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:35.790Z] [FFmpeg 다운로드 시도] video_9.mp4
+[2026-04-17T06:54:35.791Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=662110208-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408839$j14$l0$h0
+Cookie: up_last_time_6791a18327f8e=5.966667; up_last_time_679192d933666=5.966667; _ga=GA1.1.644959553.1776408794; up_last_time_67a2e56214636=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408839$j14$l0$h0; up_last_time_67a970ad52799=5.966667; PHPSESSID=mur56se1rvjo7led9869q1311s; up_last_time_67a2e65511153=5.966667; up_last_time_67ca7de16eceb=5.966667; up_last_time_67919529bc743=0; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; up_last_time_67919f52469f3=0
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_8.mp4
+[2026-04-17T06:54:35.792Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=65536-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408839$j14$l0$h0
+Cookie: up_last_time_67a2e56214636=0; up_last_time_67919529bc743=0; up_last_time_67a2e65511153=5.966667; up_last_time_679192d933666=5.966667; up_last_time_6791a18327f8e=5.966667; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; up_last_time_67919f52469f3=0; up_last_time_67a970ad52799=5.966667; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408848$j5$l0$h0; up_last_time_67ca7de16eceb=5.966667; _ga=GA1.1.644959553.1776408794
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_9.mp4
+[2026-04-17T06:54:36.074Z] [FFmpeg 통신 에러] [https @ 0x145004780] HTTP error 400 Bad Request
+[2026-04-17T06:54:36.075Z] [FFmpeg 통신 에러] [https @ 0x150f179d0] HTTP error 400 Bad Request
+[2026-04-17T06:54:36.076Z] [FFmpeg 통신 에러] [https @ 0x15c80b130] HTTP error 400 Bad Request
+[2026-04-17T06:54:36.077Z] [다운로드 에러] video_7.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:36.077Z] [FFmpeg 다운로드 시도] video_10.mp4
+[2026-04-17T06:54:36.078Z] [다운로드 에러] video_8.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:36.079Z] [FFmpeg 다운로드 시도] video_11.mp4
+[2026-04-17T06:54:36.079Z] [다운로드 에러] video_9.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:36.079Z] [FFmpeg 다운로드 시도] video_12.mp4
+[2026-04-17T06:54:36.081Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=621412352-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408849$j4$l0$h0
+Cookie: up_last_time_67919f52469f3=0; up_last_time_67a970ad52799=5.966667; up_last_time_67abe73c69f85=0; up_last_time_67919529bc743=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67a2e56214636=0; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408849$j4$l0$h0; up_last_time_67a2e65511153=5.966667; up_last_time_67ac3bd574f7e=5.966667; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_10.mp4
+[2026-04-17T06:54:36.082Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=676888576-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408858$j59$l0$h0
+Cookie: up_last_time_67919f52469f3=0; up_last_time_679192d933666=5.966667; up_last_time_67abe73c69f85=0; up_last_time_67919529bc743=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408858$j59$l0$h0; PHPSESSID=mur56se1rvjo7led9869q1311s; up_last_time_67a970ad52799=5.966667; up_last_time_67ca7de16eceb=5.966667; up_last_time_67a2e65511153=5.966667; up_last_time_6791a18327f8e=5.966667; up_last_time_67a2e56214636=0; up_last_time_67ac3bd574f7e=5.966667; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; up_last_time_682fc1246a2b2=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_11.mp4
+[2026-04-17T06:54:36.083Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=0-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408867$j50$l0$h0
+Cookie: up_last_time_67919f52469f3=0; up_last_time_679192d933666=5.966667; PHPSESSID=mur56se1rvjo7led9869q1311s; up_last_time_67abe73c69f85=0; up_last_time_67a2e65511153=5.966667; up_last_time_67ac3bd574f7e=5.966667; up_last_time_67919529bc743=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408867$j50$l0$h0; up_last_time_67ca7de16eceb=5.966667; up_last_time_6791a18327f8e=5.966667; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; up_last_time_67a970ad52799=5.966667; up_last_time_682fc1246a2b2=5.966667; up_last_time_6835585b74e7c=5.966667; _ga=GA1.1.644959553.1776408794; up_last_time_67a2e56214636=0
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_12.mp4
+[2026-04-17T06:54:36.356Z] [FFmpeg 통신 에러] [https @ 0x1356130d0] HTTP error 400 Bad Request
+[2026-04-17T06:54:36.356Z] [FFmpeg 통신 에러] [https @ 0x13ae07c40] HTTP error 400 Bad Request
+[2026-04-17T06:54:36.357Z] [다운로드 에러] video_12.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:36.357Z] [FFmpeg 다운로드 시도] video_13.mp4
+[2026-04-17T06:54:36.357Z] [다운로드 에러] video_10.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:36.358Z] [FFmpeg Command] ffmpeg -headers sec-ch-ua-platform: "macOS"
+referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+accept-encoding: identity;q=1, *;q=0
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36
+sec-ch-ua: "Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"
+range: bytes=671088640-
+sec-ch-ua-mobile: ?0
+accept: */*
+cookie: SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; _ga=GA1.1.644959553.1776408794; PHPSESSID=mur56se1rvjo7led9869q1311s; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408867$j50$l0$h0
+Cookie: up_last_time_67a2e65511153=5.966667; up_last_time_6835585b74e7c=5.966667; SESSION=YjJiYWYxZDktYjIzOC00NGE4LWI3YWYtMGM4ODNlNDExMzgy; up_last_time_67abe73c69f85=0; up_last_time_682fc1246a2b2=5.966667; up_last_time_67ca7de16eceb=5.966667; up_last_time_67919529bc743=0; up_last_time_67a2e56214636=0; up_last_time_67ac3bd574f7e=5.966667; up_last_time_679192d933666=5.966667; up_last_time_67a970ad52799=5.966667; PHPSESSID=mur56se1rvjo7led9869q1311s; up_last_time_67919f52469f3=0; up_last_time_6791a18327f8e=5.966667; _ga=GA1.1.644959553.1776408794; _ga_CYQ6ZQE3GZ=GS2.1.s1776408793$o1$g1$t1776408874$j43$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_13.mp4
+[2026-04-17T06:54:36.382Z] [FFmpeg 통신 에러] [https @ 0x12cf179d0] HTTP error 400 Bad Request
+[2026-04-17T06:54:36.383Z] [다운로드 에러] video_11.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T06:54:36.664Z] [FFmpeg 통신 에러] [https @ 0x130e17a30] HTTP error 400 Bad Request
+[2026-04-17T06:54:36.664Z] [다운로드 에러] video_13.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4: Server returned 400 Bad Request
+
+[2026-04-17T07:32:27.344Z] 
+
+==========================================
+[새로운 추출 세션 시작]
+[2026-04-17T07:32:29.548Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-17T07:32:29.557Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:32:36.601Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:32:37.856Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-17T07:32:37.865Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:32:44.921Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:32:46.187Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-17T07:32:46.196Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:32:46.197Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:32:47.440Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-17T07:32:47.450Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:32:54.008Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:32:55.262Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-17T07:32:55.269Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:32:55.269Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:32:56.402Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-17T07:32:56.411Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:33:03.460Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:33:04.680Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-17T07:33:04.688Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:33:04.688Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:33:05.844Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-17T07:33:05.853Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:33:12.409Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:33:13.596Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-17T07:33:13.604Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:33:13.604Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:33:14.735Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-17T07:33:14.743Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:33:21.784Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:33:23.060Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-17T07:33:23.067Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:33:23.067Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:33:24.310Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-17T07:33:24.318Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:33:31.385Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:33:32.736Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-17T07:33:32.744Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:33:39.792Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:33:39.961Z] [FFmpeg 다운로드 시도] video_1.mp4
+[2026-04-17T07:33:39.963Z] [FFmpeg 다운로드 시도] video_2.mp4
+[2026-04-17T07:33:39.963Z] [FFmpeg 다운로드 시도] video_3.mp4
+[2026-04-17T07:33:40.012Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411157$j51$l0$h0; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=5.966667; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; _ga=GA1.1.732709784.1776411149
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_2.mp4
+[2026-04-17T07:33:40.013Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g0$t1776411149$j59$l0$h0; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; up_last_time_67ca7de16eceb=5.966667; _ga=GA1.1.732709784.1776411149; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_1.mp4
+[2026-04-17T07:33:40.013Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=5.966667; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411166$j42$l0$h0; _ga=GA1.1.732709784.1776411149
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_3.mp4
+[2026-04-17T07:34:56.436Z] [성공] video_1.mp4 (456.80MB)
+[2026-04-17T07:34:56.436Z] [FFmpeg 다운로드 시도] video_4.mp4
+[2026-04-17T07:34:56.438Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; up_last_time_679192d933666=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411167$j41$l0$h0; up_last_time_67919529bc743=0; up_last_time_67ca7de16eceb=5.966667; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; _ga=GA1.1.732709784.1776411149; up_last_time_67919f52469f3=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_4.mp4
+[2026-04-17T07:34:57.529Z] [성공] video_3.mp4 (515.67MB)
+[2026-04-17T07:34:57.529Z] [FFmpeg 다운로드 시도] video_5.mp4
+[2026-04-17T07:34:57.530Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=5.966667; up_last_time_67919529bc743=0; _ga=GA1.1.732709784.1776411149; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; up_last_time_67919f52469f3=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411175$j33$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_5.mp4
+[2026-04-17T07:34:58.948Z] [성공] video_2.mp4 (515.67MB)
+[2026-04-17T07:34:58.948Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-17T07:34:58.949Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=5.966667; _ga=GA1.1.732709784.1776411149; up_last_time_67ca7de16eceb=5.966667; up_last_time_67919529bc743=0; up_last_time_6791a18327f8e=0; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411176$j32$l0$h0; up_last_time_679192d933666=5.966667; up_last_time_67919f52469f3=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-17T07:35:51.760Z] [성공] video_5.mp4 (584.18MB)
+[2026-04-17T07:35:51.761Z] [FFmpeg 다운로드 시도] video_7.mp4
+[2026-04-17T07:35:51.763Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411184$j24$l0$h0; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; up_last_time_67a2e56214636=5.966667; up_last_time_67919529bc743=0; up_last_time_67ca7de16eceb=5.966667; up_last_time_679192d933666=5.966667; _ga=GA1.1.732709784.1776411149; up_last_time_6791a18327f8e=0; up_last_time_67919f52469f3=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_7.mp4
+[2026-04-17T07:36:12.135Z] [성공] video_6.mp4 (702.78MB)
+[2026-04-17T07:36:12.137Z] [FFmpeg 다운로드 시도] video_8.mp4
+[2026-04-17T07:36:12.139Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.732709784.1776411149; up_last_time_67ca7de16eceb=5.966667; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; up_last_time_67a2e56214636=5.966667; up_last_time_67a2e65511153=0; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411185$j23$l0$h0; up_last_time_6791a18327f8e=0; up_last_time_679192d933666=5.966667; up_last_time_67a970ad52799=5.966667; up_last_time_67919529bc743=0; up_last_time_67919f52469f3=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_8.mp4
+[2026-04-17T07:36:42.464Z] [성공] video_8.mp4 (634.37MB)
+[2026-04-17T07:36:42.466Z] [FFmpeg 다운로드 시도] video_9.mp4
+[2026-04-17T07:36:42.468Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; _ga=GA1.1.732709784.1776411149; up_last_time_67a970ad52799=5.966667; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; up_last_time_67a2e56214636=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411193$j15$l0$h0; up_last_time_67919f52469f3=5.966667; up_last_time_67919529bc743=0; up_last_time_67ca7de16eceb=5.966667; up_last_time_679192d933666=5.966667; up_last_time_6791a18327f8e=0; up_last_time_67a2e65511153=0
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_9.mp4
+[2026-04-17T07:37:01.251Z] [성공] video_7.mp4 (702.78MB)
+[2026-04-17T07:37:01.252Z] [FFmpeg 다운로드 시도] video_10.mp4
+[2026-04-17T07:37:01.254Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67919f52469f3=5.966667; up_last_time_67919529bc743=0; up_last_time_67ca7de16eceb=5.966667; up_last_time_67a2e65511153=0; up_last_time_6791a18327f8e=0; up_last_time_67a970ad52799=5.966667; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; _ga=GA1.1.732709784.1776411149; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411194$j14$l0$h0; up_last_time_679192d933666=5.966667; up_last_time_67abe73c69f85=0; up_last_time_67a2e56214636=5.966667; up_last_time_67ac3bd574f7e=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_10.mp4
+[2026-04-17T07:37:30.799Z] [성공] video_9.mp4 (634.37MB)
+[2026-04-17T07:37:30.801Z] [FFmpeg 다운로드 시도] video_11.mp4
+[2026-04-17T07:37:30.803Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=0; up_last_time_679192d933666=5.966667; up_last_time_67abe73c69f85=0; up_last_time_67ac3bd574f7e=0; _ga=GA1.1.732709784.1776411149; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411203$j5$l0$h0; up_last_time_67a970ad52799=5.966667; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; up_last_time_67ca7de16eceb=5.966667; up_last_time_67919529bc743=0; up_last_time_6791a18327f8e=0; up_last_time_67a2e56214636=5.966667; up_last_time_67919f52469f3=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_11.mp4
+[2026-04-17T07:38:03.029Z] [성공] video_4.mp4 (584.18MB)
+[2026-04-17T07:38:03.030Z] [FFmpeg 다운로드 시도] video_12.mp4
+[2026-04-17T07:38:03.032Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67ca7de16eceb=5.966667; up_last_time_67a2e56214636=5.966667; _ga=GA1.1.732709784.1776411149; up_last_time_682fc1246a2b2=0; up_last_time_67919f52469f3=5.966667; SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; up_last_time_6835585b74e7c=5.966667; up_last_time_67919529bc743=0; up_last_time_679192d933666=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411204$j4$l0$h0; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; up_last_time_67ac3bd574f7e=0; up_last_time_67a970ad52799=5.966667; up_last_time_6791a18327f8e=0; up_last_time_67a2e65511153=0; up_last_time_67abe73c69f85=0
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_12.mp4
+[2026-04-17T07:38:40.072Z] [성공] video_12.mp4 (642.83MB)
+[2026-04-17T07:38:40.072Z] [FFmpeg 다운로드 시도] video_13.mp4
+[2026-04-17T07:38:40.074Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=ZDZlZWExMTMtMGUyNS00ZWVkLTg3MjktOGI1MTE1OWExMmY1; up_last_time_67abe73c69f85=0; up_last_time_6835585b74e7c=5.966667; up_last_time_6791a18327f8e=0; up_last_time_67919529bc743=0; up_last_time_67ca7de16eceb=5.966667; _ga=GA1.1.732709784.1776411149; PHPSESSID=0q0lrmsb42d0ap6e1q2fsk6fmg; up_last_time_67ac3bd574f7e=0; up_last_time_67a2e56214636=5.966667; up_last_time_67a970ad52799=5.966667; up_last_time_682fc1246a2b2=0; up_last_time_683fddcc109a6=5.966667; up_last_time_679192d933666=5.966667; up_last_time_67a2e65511153=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776411148$o1$g1$t1776411212$j59$l0$h0; up_last_time_67919f52469f3=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_13.mp4
+[2026-04-17T07:38:48.856Z] [성공] video_11.mp4 (595.33MB)
+[2026-04-17T07:39:06.165Z] [성공] video_13.mp4 (679.02MB)
+[2026-04-17T07:39:58.340Z] [성공] video_10.mp4 (595.33MB)
+[2026-04-17T07:45:57.658Z] 
+
+==========================================
+[새로운 추출 세션 시작]
+[2026-04-17T07:46:00.183Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-17T07:46:00.194Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:07.246Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:08.477Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-17T07:46:08.485Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:15.041Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:16.265Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-17T07:46:16.273Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:16.274Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:17.499Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-17T07:46:17.512Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:24.570Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:26.073Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-17T07:46:26.080Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:26.081Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:27.321Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-17T07:46:27.333Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:34.371Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:35.734Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-17T07:46:35.741Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:35.741Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:36.907Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-17T07:46:36.914Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:43.975Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:45.261Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-17T07:46:45.270Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:45.270Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:46.470Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-17T07:46:46.479Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:46:53.536Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:46:54.804Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-17T07:46:54.811Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:47:01.868Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:47:03.444Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-17T07:47:03.456Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:47:10.495Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:47:11.809Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-17T07:47:11.816Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-17T07:47:11.816Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-17T07:47:11.947Z] [FFmpeg 다운로드 시도] video_1.mp4
+[2026-04-17T07:47:11.949Z] [FFmpeg 다운로드 시도] video_2.mp4
+[2026-04-17T07:47:11.950Z] [FFmpeg 다운로드 시도] video_3.mp4
+[2026-04-17T07:47:11.994Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.2025908697.1776411959; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; up_last_time_67ca7de16eceb=0; up_last_time_679192d933666=5.966667; PHPSESSID=99l1junrklftbbro9otneabn8b; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776411968$j50$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_2.mp4
+[2026-04-17T07:47:11.994Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; up_last_time_67ca7de16eceb=0; _ga=GA1.1.2025908697.1776411959; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g0$t1776411967$j51$l0$h0; PHPSESSID=99l1junrklftbbro9otneabn8b
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_1.mp4
+[2026-04-17T07:47:11.995Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=0; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; PHPSESSID=99l1junrklftbbro9otneabn8b; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776411976$j42$l0$h0; _ga=GA1.1.2025908697.1776411959
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_3.mp4
+[2026-04-17T07:47:42.714Z] [성공] video_2.mp4 (515.67MB)
+[2026-04-17T07:47:42.716Z] [FFmpeg 다운로드 시도] video_4.mp4
+[2026-04-17T07:47:42.717Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67919f52469f3=5.966667; up_last_time_679192d933666=5.966667; up_last_time_67919529bc743=0; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; _ga=GA1.1.2025908697.1776411959; PHPSESSID=99l1junrklftbbro9otneabn8b; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776411977$j41$l0$h0; up_last_time_67ca7de16eceb=0
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_4.mp4
+[2026-04-17T07:48:04.327Z] [성공] video_4.mp4 (584.18MB)
+[2026-04-17T07:48:04.329Z] [FFmpeg 다운로드 시도] video_5.mp4
+[2026-04-17T07:48:04.331Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; PHPSESSID=99l1junrklftbbro9otneabn8b; up_last_time_67919f52469f3=0; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=0; up_last_time_67919529bc743=0; _ga=GA1.1.2025908697.1776411959; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776411986$j32$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_5.mp4
+[2026-04-17T07:48:29.964Z] [성공] video_1.mp4 (456.80MB)
+[2026-04-17T07:48:29.964Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-17T07:48:29.966Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67919f52469f3=0; up_last_time_679192d933666=5.966667; up_last_time_67ca7de16eceb=0; PHPSESSID=99l1junrklftbbro9otneabn8b; up_last_time_67a2e56214636=5.966667; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776411987$j31$l0$h0; up_last_time_67919529bc743=0; up_last_time_6791a18327f8e=0; _ga=GA1.1.2025908697.1776411959
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-17T07:48:53.201Z] [성공] video_5.mp4 (584.18MB)
+[2026-04-17T07:48:53.204Z] [FFmpeg 다운로드 시도] video_7.mp4
+[2026-04-17T07:48:53.206Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.2025908697.1776411959; PHPSESSID=99l1junrklftbbro9otneabn8b; up_last_time_67ca7de16eceb=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776411995$j23$l0$h0; up_last_time_6791a18327f8e=0; up_last_time_67919f52469f3=0; up_last_time_679192d933666=5.966667; up_last_time_67919529bc743=0; up_last_time_67a2e56214636=0; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_7.mp4
+[2026-04-17T07:48:55.800Z] [성공] video_6.mp4 (702.78MB)
+[2026-04-17T07:48:55.800Z] [FFmpeg 다운로드 시도] video_8.mp4
+[2026-04-17T07:48:55.801Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=0; up_last_time_679192d933666=5.966667; _ga=GA1.1.2025908697.1776411959; up_last_time_67919529bc743=0; up_last_time_67919f52469f3=0; up_last_time_6791a18327f8e=0; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; up_last_time_67ca7de16eceb=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776411996$j22$l0$h0; up_last_time_67a2e56214636=0; up_last_time_67a970ad52799=5.966667; PHPSESSID=99l1junrklftbbro9otneabn8b
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_8.mp4
+[2026-04-17T07:49:55.492Z] [성공] video_7.mp4 (702.78MB)
+[2026-04-17T07:49:55.492Z] [FFmpeg 다운로드 시도] video_9.mp4
+[2026-04-17T07:49:55.494Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a970ad52799=0; PHPSESSID=99l1junrklftbbro9otneabn8b; up_last_time_6791a18327f8e=0; up_last_time_67a2e56214636=0; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776412005$j13$l0$h0; up_last_time_67919529bc743=0; up_last_time_67ca7de16eceb=0; up_last_time_679192d933666=5.966667; up_last_time_67a2e65511153=0; _ga=GA1.1.2025908697.1776411959; up_last_time_67919f52469f3=0
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_9.mp4
+[2026-04-17T07:49:59.526Z] [성공] video_8.mp4 (634.37MB)
+[2026-04-17T07:49:59.526Z] [FFmpeg 다운로드 시도] video_10.mp4
+[2026-04-17T07:49:59.527Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776412006$j12$l0$h0; up_last_time_67ca7de16eceb=0; up_last_time_679192d933666=5.966667; up_last_time_6791a18327f8e=0; up_last_time_67a2e56214636=0; up_last_time_67a2e65511153=0; up_last_time_67a970ad52799=0; up_last_time_67919f52469f3=0; up_last_time_67919529bc743=0; up_last_time_67abe73c69f85=0; up_last_time_67ac3bd574f7e=5.966667; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; _ga=GA1.1.2025908697.1776411959; PHPSESSID=99l1junrklftbbro9otneabn8b
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_10.mp4
+[2026-04-17T07:50:22.131Z] [성공] video_10.mp4 (595.33MB)
+[2026-04-17T07:50:22.132Z] [FFmpeg 다운로드 시도] video_11.mp4
+[2026-04-17T07:50:22.133Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67abe73c69f85=0; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; up_last_time_67ca7de16eceb=0; up_last_time_67919529bc743=0; up_last_time_67ac3bd574f7e=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776412014$j4$l0$h0; up_last_time_679192d933666=5.966667; _ga=GA1.1.2025908697.1776411959; PHPSESSID=99l1junrklftbbro9otneabn8b; up_last_time_67919f52469f3=0; up_last_time_67a2e65511153=0; up_last_time_682fc1246a2b2=5.966667; up_last_time_6791a18327f8e=0; up_last_time_67a2e56214636=0; up_last_time_67a970ad52799=0
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_11.mp4
+[2026-04-17T07:50:48.388Z] [성공] video_11.mp4 (648.28MB)
+[2026-04-17T07:50:48.391Z] [FFmpeg 다운로드 시도] video_12.mp4
+[2026-04-17T07:50:48.393Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67919529bc743=0; up_last_time_67a2e56214636=0; PHPSESSID=99l1junrklftbbro9otneabn8b; up_last_time_67ac3bd574f7e=0; up_last_time_67a970ad52799=0; up_last_time_682fc1246a2b2=5.966667; up_last_time_6835585b74e7c=5.966667; _ga=GA1.1.2025908697.1776411959; up_last_time_67abe73c69f85=0; up_last_time_6791a18327f8e=0; up_last_time_67ca7de16eceb=0; up_last_time_679192d933666=5.966667; up_last_time_67a2e65511153=0; up_last_time_67919f52469f3=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776412023$j59$l0$h0; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_12.mp4
+[2026-04-17T07:51:03.348Z] [성공] video_3.mp4 (515.67MB)
+[2026-04-17T07:51:03.348Z] [FFmpeg 다운로드 시도] video_13.mp4
+[2026-04-17T07:51:03.350Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67ac3bd574f7e=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776411958$o1$g1$t1776412031$j51$l0$h0; SESSION=MDk2YmQxZGMtNmEzYi00M2RhLTllMDQtY2JmNTdkZWRlMGI0; up_last_time_6835585b74e7c=5.966667; up_last_time_679192d933666=5.966667; up_last_time_6791a18327f8e=0; up_last_time_67a2e65511153=0; up_last_time_67919f52469f3=0; PHPSESSID=99l1junrklftbbro9otneabn8b; up_last_time_67ca7de16eceb=0; up_last_time_682fc1246a2b2=5.966667; up_last_time_67a2e56214636=0; up_last_time_67a970ad52799=0; up_last_time_67abe73c69f85=0; up_last_time_67919529bc743=0; _ga=GA1.1.2025908697.1776411959
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_13.mp4
+[2026-04-17T07:51:14.289Z] [성공] video_12.mp4 (642.83MB)
+[2026-04-17T07:51:55.775Z] [성공] video_13.mp4 (642.83MB)
+[2026-04-17T07:52:53.220Z] [성공] video_9.mp4 (634.37MB)
