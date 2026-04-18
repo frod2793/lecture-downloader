@@ -173,13 +173,27 @@ input:focus {
 	font-size: 0.95rem;
 	font-weight: 600;
 	cursor: pointer;
-	transition: all 0.2s ease;
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 	color: white;
 	box-shadow: var(--shadow-sm);
+    outline: none;
+    user-select: none;
 }
 
-.btn:active {
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.btn:active:not(:disabled) {
 	transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
 }
 
 .btn-primary {
@@ -195,8 +209,6 @@ input:focus {
 	background-color: #fff;
 	color: #4b5563;
 	border: 1px solid var(--border-color);
-	padding: 0.5rem 1rem;
-	font-size: 0.875rem;
 }
 
 .btn-secondary:hover {
@@ -232,10 +244,27 @@ input:focus {
 .progress-header {
 	display: flex;
 	justify-content: space-between;
-	font-size: 0.9rem;
+    align-items: flex-start;
+	font-size: 0.85rem;
 	margin-bottom: 0.75rem;
 	font-weight: 600;
 	color: #312e81;
+    gap: 1rem;
+}
+
+#progress-status {
+    flex: 1;
+    /* 지나치게 길 경우 레이아웃 붕괴 방지 */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#progress-percent {
+    flex-shrink: 0;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--primary-color);
 }
 
 .progress-bar-container {
@@ -448,6 +477,12 @@ tr:hover td {
 	color: var(--primary-color);
 }
 
+.progress-item-eta {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
 .progress-item-bar-container {
 	background-color: #e0e7ff;
 	border-radius: 999px;
@@ -462,3 +497,201 @@ tr:hover td {
 	transition: width 0.3s ease;
 }
 
+/* Lecture Selection List */
+.lecture-list-card {
+    margin-top: 1rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lecture-item {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem;
+    margin-bottom: 0.75rem;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.lecture-item:last-child {
+    margin-bottom: 0;
+}
+
+.lecture-item:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    transform: translateY(-2px);
+}
+
+.lecture-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 1rem;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.lecture-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.lecture-items-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 1rem 0;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background-color: #f8fafc;
+}
+
+/* Custom scrollbar for lecture list */
+.lecture-items-container::-webkit-scrollbar {
+    width: 6px;
+}
+.lecture-items-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+.lecture-items-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.lecture-list-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #1e1b4b;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.selection-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #f8fafc;
+    border-top: 1px solid var(--border-color);
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+
+.lecture-item.selected {
+    background-color: #f0f7ff;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.lecture-item.header-row {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f1f5f9;
+    font-weight: 700;
+}
+
+.selection-count {
+    background-color: #e0e7ff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+.selection-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Ensure the list container is visible */
+#class-list-container {
+    width: 100%;
+    margin-top: 1.5rem;
+    min-height: 50px;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    margin: 2rem auto;
+    border: 4px solid rgba(99, 102, 241, 0.1);
+    border-left-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.lecture-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+}
+
+.lecture-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.lecture-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lecture-info {
+    flex: 1;
+}
+
+
+/* Class List UI Styling */
+.class-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.class-item:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    transform: translateY(-2px);
+}
+
+.class-item:active {
+    transform: translateY(0);
+}
+
+.class-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 0.4rem;
+}
+
+.class-info {
+    font-size: 0.9rem;
+    color: #64748b;
+}

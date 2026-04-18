@@ -8,16 +8,19 @@ contextBridge.exposeInMainWorld('bridge', {
 		ipcRenderer.invoke('get-online-class-list', id, pw),
 	getClassContents: (id: string, pw: string, subjectName: string) =>
 		ipcRenderer.invoke('get-class-contents', id, pw, subjectName),
+	getLectureList: (id: string, pw: string, subjectName: string) =>
+		ipcRenderer.invoke('get-lecture-list', id, pw, subjectName),
 	selectDownloadDir: () => ipcRenderer.invoke('select-download-dir'),
-	downloadVideos: (videoUrls: string[], downloadDir: string) =>
-		ipcRenderer.invoke('download-videos', videoUrls, downloadDir),
+	downloadVideos: (videoInfos: any[], downloadDir: string, options?: any) =>
+		ipcRenderer.invoke('download-videos', videoInfos, downloadDir, options),
 	onDownloadProgress: (
-		callback: (status: string, progress: number) => void,
+		callback: (status: string, progress: number, individual?: any) => void,
 	) =>
-		ipcRenderer.on(
-			'download-progress',
-			(_event, status: string, progress: number) =>
-				callback(status, progress),
-		),
+	{
+		const listener = (_event: any, status: string, progress: number, individual?: any) =>
+			callback(status, progress, individual);
+		ipcRenderer.on('download-progress', listener);
+		return () => ipcRenderer.removeListener('download-progress', listener);
+	},
 	cancelDownload: () => ipcRenderer.invoke('cancel-download'),
 });

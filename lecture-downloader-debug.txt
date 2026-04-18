@@ -1001,3 +1001,1559 @@ User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 [2026-04-17T07:51:14.289Z] [성공] video_12.mp4 (642.83MB)
 [2026-04-17T07:51:55.775Z] [성공] video_13.mp4 (642.83MB)
 [2026-04-17T07:52:53.220Z] [성공] video_9.mp4 (634.37MB)
+[2026-04-18T16:45:15.600Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-18T16:45:15.602Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-18T16:45:15.603Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:45:15.604Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:45:25.664Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-18T16:45:25.665Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-18T16:45:25.666Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-18T16:45:25.667Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-18T16:45:25.864Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6791a18327f8e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-18T16:45:27.169Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-18T16:45:27.170Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-18T16:45:27.183Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:45:27.184Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:45:34.235Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:45:34.236Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:45:34.237Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-18T16:45:34.242Z] [FFmpeg 다운로드 시도] video_4.mp4
+[2026-04-18T16:45:34.380Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=YjgxNjFhODktOTRkMC00ZGQwLTllYmQtZjA0ZTk2YTM5Njhh; up_last_time_67a2e56214636=0; _ga=GA1.1.2081724282.1776530715; _ga_CYQ6ZQE3GZ=GS2.1.s1776530714$o1$g1$t1776530734$j40$l0$h0; PHPSESSID=tr3u835ntrbvlnav6dh3cgeblg
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-18T16:45:34.380Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.2081724282.1776530715; up_last_time_67a2e56214636=0; SESSION=YjgxNjFhODktOTRkMC00ZGQwLTllYmQtZjA0ZTk2YTM5Njhh; _ga_CYQ6ZQE3GZ=GS2.1.s1776530714$o1$g1$t1776530734$j40$l0$h0; PHPSESSID=tr3u835ntrbvlnav6dh3cgeblg
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_4.mp4
+[2026-04-18T16:45:43.329Z] [추출 실패] 강의_3: Waiting failed: 30000ms exceeded
+[2026-04-18T16:45:44.553Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-18T16:45:44.565Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:45:51.103Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:45:51.105Z] [FFmpeg 다운로드 시도] video_7.mp4
+[2026-04-18T16:45:51.108Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.2081724282.1776530715; SESSION=YjgxNjFhODktOTRkMC00ZGQwLTllYmQtZjA0ZTk2YTM5Njhh; up_last_time_67a2e56214636=8.997313; up_last_time_67a2e65511153=5.966667; PHPSESSID=tr3u835ntrbvlnav6dh3cgeblg; _ga_CYQ6ZQE3GZ=GS2.1.s1776530714$o1$g1$t1776530744$j30$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_7.mp4
+[2026-04-18T16:46:21.575Z] [성공] video_6.mp4 (702.78MB)
+[2026-04-18T16:46:23.611Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-18T16:46:23.619Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:46:25.440Z] [성공] video_4.mp4 (702.78MB)
+[2026-04-18T16:46:26.635Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-18T16:46:26.645Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:46:33.178Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:46:33.178Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:46:33.179Z] [FFmpeg 다운로드 시도] video_9.mp4
+[2026-04-18T16:46:33.181Z] [FFmpeg 다운로드 시도] video_8.mp4
+[2026-04-18T16:46:33.183Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=tr3u835ntrbvlnav6dh3cgeblg; up_last_time_67a970ad52799=1.762749; up_last_time_67a2e56214636=8.997313; _ga_CYQ6ZQE3GZ=GS2.1.s1776530714$o1$g1$t1776530792$j50$l0$h0; _ga=GA1.1.2081724282.1776530715; up_last_time_67abe73c69f85=0; up_last_time_67a2e65511153=0; SESSION=YjgxNjFhODktOTRkMC00ZGQwLTllYmQtZjA0ZTk2YTM5Njhh
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_9.mp4
+[2026-04-18T16:46:33.184Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=YjgxNjFhODktOTRkMC00ZGQwLTllYmQtZjA0ZTk2YTM5Njhh; up_last_time_67a2e65511153=0; up_last_time_67a2e56214636=8.997313; up_last_time_67a970ad52799=1.762749; PHPSESSID=tr3u835ntrbvlnav6dh3cgeblg; _ga_CYQ6ZQE3GZ=GS2.1.s1776530714$o1$g1$t1776530792$j50$l0$h0; _ga=GA1.1.2081724282.1776530715; up_last_time_67abe73c69f85=0
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_8.mp4
+[2026-04-18T16:47:11.648Z] [성공] video_8.mp4 (545.44MB)
+[2026-04-18T16:47:12.852Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-18T16:47:12.862Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:47:15.676Z] [성공] video_9.mp4 (545.44MB)
+[2026-04-18T16:47:16.937Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-18T16:47:16.945Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:47:22.922Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-18T16:47:22.924Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-18T16:47:23.489Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:47:23.572Z] [FFmpeg 다운로드 시도] video_11.mp4
+[2026-04-18T16:47:23.574Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67abe73c69f85=38.710342; SESSION=YjgxNjFhODktOTRkMC00ZGQwLTllYmQtZjA0ZTk2YTM5Njhh; up_last_time_67a2e56214636=8.997313; _ga_CYQ6ZQE3GZ=GS2.1.s1776530714$o1$g1$t1776530843$j60$l0$h0; _ga=GA1.1.2081724282.1776530715; up_last_time_67ac3bd574f7e=2.85143; PHPSESSID=tr3u835ntrbvlnav6dh3cgeblg; up_last_time_67a2e65511153=0; up_last_time_67a970ad52799=1.762749; up_last_time_682fc1246a2b2=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_11.mp4
+[2026-04-18T16:47:24.085Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-18T16:47:24.097Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:47:24.097Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:47:24.099Z] [FFmpeg 다운로드 시도] video_12.mp4
+[2026-04-18T16:47:24.102Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=8.997313; up_last_time_67a2e65511153=0; up_last_time_67ac3bd574f7e=2.85143; up_last_time_682fc1246a2b2=5.966667; _ga=GA1.1.2081724282.1776530715; up_last_time_67abe73c69f85=38.710342; up_last_time_67a970ad52799=1.762749; _ga_CYQ6ZQE3GZ=GS2.1.s1776530714$o1$g1$t1776530844$j59$l0$h0; SESSION=YjgxNjFhODktOTRkMC00ZGQwLTllYmQtZjA0ZTk2YTM5Njhh; PHPSESSID=tr3u835ntrbvlnav6dh3cgeblg
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_12.mp4
+[2026-04-18T16:47:58.696Z] [성공] video_12.mp4 (648.28MB)
+[2026-04-18T16:47:59.987Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-18T16:47:59.997Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:48:06.540Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:48:06.542Z] [FFmpeg 다운로드 시도] video_13.mp4
+[2026-04-18T16:48:06.544Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67abe73c69f85=38.710342; up_last_time_67a970ad52799=1.762749; up_last_time_67a2e56214636=8.997313; up_last_time_6835585b74e7c=26.741405; PHPSESSID=tr3u835ntrbvlnav6dh3cgeblg; up_last_time_67ac3bd574f7e=2.85143; _ga_CYQ6ZQE3GZ=GS2.1.s1776530714$o1$g1$t1776530886$j17$l0$h0; _ga=GA1.1.2081724282.1776530715; up_last_time_683fddcc109a6=0; up_last_time_67a2e65511153=0; up_last_time_682fc1246a2b2=5.966667; SESSION=YjgxNjFhODktOTRkMC00ZGQwLTllYmQtZjA0ZTk2YTM5Njhh
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_13.mp4
+[2026-04-18T16:48:38.951Z] [성공] video_13.mp4 (679.02MB)
+[2026-04-18T16:49:37.500Z] [성공] video_7.mp4 (475.81MB)
+[2026-04-18T16:52:20.413Z] [성공] video_11.mp4 (648.28MB)
+[2026-04-18T16:54:01.973Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67ca7de16eceb : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+[2026-04-18T16:54:02.100Z] [추출 에러] https://kwcommons.kw.ac.kr/em/679192d933666 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/679192d933666
+[2026-04-18T16:54:02.220Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6791a18327f8e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-18T16:54:04.213Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-18T16:54:04.214Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-18T16:54:04.225Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:54:04.227Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:54:10.771Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:54:10.771Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:54:10.772Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-18T16:54:10.775Z] [FFmpeg 다운로드 시도] video_4.mp4
+[2026-04-18T16:54:10.808Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776531243$o1$g0$t1776531244$j59$l0$h0; SESSION=MjhkOTRlMmEtZGJmZS00NWJlLWIyYzYtZGM4NmI1YzUwNWE3; up_last_time_67a2e56214636=5.966667; _ga=GA1.1.624284646.1776531243; PHPSESSID=2gakelrlof98klnoafh1316alv
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-18T16:54:10.809Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.624284646.1776531243; up_last_time_67a2e56214636=5.966667; SESSION=MjhkOTRlMmEtZGJmZS00NWJlLWIyYzYtZGM4NmI1YzUwNWE3; PHPSESSID=2gakelrlof98klnoafh1316alv; _ga_CYQ6ZQE3GZ=GS2.1.s1776531243$o1$g0$t1776531244$j59$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_4.mp4
+[2026-04-18T16:54:31.027Z] [추출 실패] 강의_3: Waiting failed: 30000ms exceeded
+[2026-04-18T16:54:32.370Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-18T16:54:32.378Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:54:38.925Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:54:38.927Z] [FFmpeg 다운로드 시도] video_7.mp4
+[2026-04-18T16:54:38.929Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.624284646.1776531243; SESSION=MjhkOTRlMmEtZGJmZS00NWJlLWIyYzYtZGM4NmI1YzUwNWE3; up_last_time_67a2e56214636=19.863255; up_last_time_67a2e65511153=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776531243$o1$g1$t1776531272$j31$l0$h0; PHPSESSID=2gakelrlof98klnoafh1316alv
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_7.mp4
+[2026-04-18T16:55:12.898Z] [성공] video_4.mp4 (702.78MB)
+[2026-04-18T16:55:14.086Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-18T16:55:14.093Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:55:20.630Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:55:20.632Z] [FFmpeg 다운로드 시도] video_8.mp4
+[2026-04-18T16:55:20.634Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=30.973916; _ga=GA1.1.624284646.1776531243; SESSION=MjhkOTRlMmEtZGJmZS00NWJlLWIyYzYtZGM4NmI1YzUwNWE3; up_last_time_67a2e56214636=19.863255; up_last_time_67a970ad52799=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776531243$o1$g1$t1776531314$j59$l0$h0; PHPSESSID=2gakelrlof98klnoafh1316alv
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_8.mp4
+[2026-04-18T16:55:28.214Z] [성공] video_7.mp4 (475.81MB)
+[2026-04-18T16:55:29.534Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-18T16:55:29.543Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:55:31.300Z] [성공] video_6.mp4 (702.78MB)
+[2026-04-18T16:55:32.526Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-18T16:55:32.537Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:55:39.090Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:55:39.091Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:55:39.091Z] [FFmpeg 다운로드 시도] video_9.mp4
+[2026-04-18T16:55:39.093Z] [FFmpeg 다운로드 시도] video_10.mp4
+[2026-04-18T16:55:39.094Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=19.863255; up_last_time_67a2e65511153=30.973916; _ga=GA1.1.624284646.1776531243; _ga_CYQ6ZQE3GZ=GS2.1.s1776531243$o1$g1$t1776531338$j35$l0$h0; up_last_time_67abe73c69f85=1.768961; up_last_time_67a970ad52799=7.086398; PHPSESSID=2gakelrlof98klnoafh1316alv; up_last_time_67ac3bd574f7e=0; SESSION=MjhkOTRlMmEtZGJmZS00NWJlLWIyYzYtZGM4NmI1YzUwNWE3
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_9.mp4
+[2026-04-18T16:55:39.095Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=19.863255; up_last_time_67a970ad52799=7.086398; _ga=GA1.1.624284646.1776531243; _ga_CYQ6ZQE3GZ=GS2.1.s1776531243$o1$g1$t1776531338$j35$l0$h0; PHPSESSID=2gakelrlof98klnoafh1316alv; up_last_time_67abe73c69f85=1.768961; up_last_time_67a2e65511153=30.973916; SESSION=MjhkOTRlMmEtZGJmZS00NWJlLWIyYzYtZGM4NmI1YzUwNWE3; up_last_time_67ac3bd574f7e=0
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_10.mp4
+[2026-04-18T16:56:21.910Z] [성공] video_8.mp4 (634.37MB)
+[2026-04-18T16:56:23.132Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-18T16:56:23.145Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:56:29.687Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:56:29.689Z] [FFmpeg 다운로드 시도] video_11.mp4
+[2026-04-18T16:56:29.691Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67ac3bd574f7e=42.953075; up_last_time_67a970ad52799=7.086398; PHPSESSID=2gakelrlof98klnoafh1316alv; up_last_time_67a2e65511153=30.973916; up_last_time_682fc1246a2b2=5.966667; SESSION=MjhkOTRlMmEtZGJmZS00NWJlLWIyYzYtZGM4NmI1YzUwNWE3; up_last_time_67abe73c69f85=1.768961; _ga_CYQ6ZQE3GZ=GS2.1.s1776531243$o1$g1$t1776531383$j59$l0$h0; up_last_time_67a2e56214636=19.863255; _ga=GA1.1.624284646.1776531243
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_11.mp4
+[2026-04-18T16:56:30.595Z] [성공] video_9.mp4 (595.33MB)
+[2026-04-18T16:56:31.817Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-18T16:56:31.824Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:56:36.403Z] [성공] video_10.mp4 (595.33MB)
+[2026-04-18T16:56:37.675Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-18T16:56:37.692Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-18T16:56:41.912Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-18T16:56:41.913Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-18T16:56:44.227Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4
+[2026-04-18T16:56:44.228Z] [FFmpeg 다운로드 시도] video_13.mp4
+[2026-04-18T16:56:44.230Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67abe73c69f85=1.768961; _ga_CYQ6ZQE3GZ=GS2.1.s1776531243$o1$g1$t1776531404$j38$l0$h0; up_last_time_67a2e56214636=19.863255; up_last_time_67a2e65511153=30.973916; up_last_time_682fc1246a2b2=0.72467; _ga=GA1.1.624284646.1776531243; up_last_time_67a970ad52799=7.086398; up_last_time_683fddcc109a6=0; SESSION=MjhkOTRlMmEtZGJmZS00NWJlLWIyYzYtZGM4NmI1YzUwNWE3; up_last_time_67ac3bd574f7e=42.953075; up_last_time_6835585b74e7c=4.692788; PHPSESSID=2gakelrlof98klnoafh1316alv
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_13.mp4
+[2026-04-18T16:57:10.976Z] [성공] video_11.mp4 (648.28MB)
+[2026-04-18T16:57:20.797Z] [성공] video_13.mp4 (679.02MB)
+[2026-04-19T01:53:40.378Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67ca7de16eceb : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+[2026-04-19T01:53:40.840Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67919529bc743 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67919529bc743
+[2026-04-19T01:53:40.935Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6791a18327f8e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-19T01:53:42.527Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T01:53:42.527Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-19T01:53:42.539Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:53:42.541Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:53:49.069Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T01:53:49.070Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T01:53:49.076Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-19T01:53:49.083Z] [FFmpeg 다운로드 시도] video_4.mp4
+[2026-04-19T01:53:49.156Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=d9ajqag74j92ujk64ppa8inmlp; _ga=GA1.1.1739215671.1776563622; up_last_time_67a2e56214636=0; SESSION=ZmMzZGQ2NjgtNjQ0Zi00MTA1LTkzZjEtMTZlMjQ2ZmM3YmY0; _ga_CYQ6ZQE3GZ=GS2.1.s1776563621$o1$g0$t1776563629$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-19T01:53:49.156Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1739215671.1776563622; up_last_time_67a2e56214636=0; SESSION=ZmMzZGQ2NjgtNjQ0Zi00MTA1LTkzZjEtMTZlMjQ2ZmM3YmY0; _ga_CYQ6ZQE3GZ=GS2.1.s1776563621$o1$g0$t1776563629$j52$l0$h0; PHPSESSID=d9ajqag74j92ujk64ppa8inmlp
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_4.mp4
+[2026-04-19T01:54:09.959Z] [추출 실패] 강의_2: Waiting failed: 30000ms exceeded
+[2026-04-19T01:54:11.164Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T01:54:11.171Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:54:17.722Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T01:54:17.728Z] [FFmpeg 다운로드 시도] video_7.mp4
+[2026-04-19T01:54:17.731Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=ZmMzZGQ2NjgtNjQ0Zi00MTA1LTkzZjEtMTZlMjQ2ZmM3YmY0; up_last_time_67a2e56214636=20.662104; up_last_time_67a2e65511153=0; PHPSESSID=d9ajqag74j92ujk64ppa8inmlp; _ga_CYQ6ZQE3GZ=GS2.1.s1776563621$o1$g1$t1776563657$j24$l0$h0; _ga=GA1.1.1739215671.1776563622
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_7.mp4
+[2026-04-19T01:54:45.227Z] [성공] video_4.mp4 (702.78MB)
+[2026-04-19T01:54:46.357Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-19T01:54:46.368Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:54:50.990Z] [성공] video_6.mp4 (702.78MB)
+[2026-04-19T01:54:52.210Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-19T01:54:52.219Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:54:56.434Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T01:54:56.436Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T01:54:57.439Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-19T01:54:57.448Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:55:02.285Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T01:55:02.287Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T01:55:03.592Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T01:55:03.603Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:55:07.518Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T01:55:07.519Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T01:55:08.457Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-19T01:55:08.466Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:55:13.667Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T01:55:13.668Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T01:55:14.862Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T01:55:14.870Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:55:18.548Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T01:55:18.551Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T01:55:21.415Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T01:55:21.416Z] [FFmpeg 다운로드 시도] video_13.mp4
+[2026-04-19T01:55:21.418Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1739215671.1776563622; up_last_time_67a2e65511153=27.561714; up_last_time_67a2e56214636=20.662104; up_last_time_67a970ad52799=4.719567; up_last_time_67ac3bd574f7e=4.954946; up_last_time_682fc1246a2b2=3.893744; up_last_time_6835585b74e7c=5.228846; PHPSESSID=d9ajqag74j92ujk64ppa8inmlp; up_last_time_67abe73c69f85=4.163272; up_last_time_683fddcc109a6=5.966667; SESSION=ZmMzZGQ2NjgtNjQ0Zi00MTA1LTkzZjEtMTZlMjQ2ZmM3YmY0; _ga_CYQ6ZQE3GZ=GS2.1.s1776563621$o1$g1$t1776563714$j31$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_13.mp4
+[2026-04-19T01:55:46.833Z] [성공] video_13.mp4 (679.02MB)
+[2026-04-19T01:58:03.155Z] [성공] video_7.mp4 (475.81MB)
+[2026-04-19T01:59:35.582Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T01:59:35.583Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-19T01:59:35.594Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:59:35.595Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T01:59:42.136Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T01:59:42.136Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T01:59:42.137Z] [FFmpeg 다운로드 시도] video_3.mp4
+[2026-04-19T01:59:42.139Z] [FFmpeg 다운로드 시도] video_2.mp4
+[2026-04-19T01:59:42.140Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776563975$j59$l0$h0; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; up_last_time_67919529bc743=5.966667; _ga=GA1.1.1111181526.1776563974; PHPSESSID=lj6g86l314gk93pbc557dno1ij
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_3.mp4
+[2026-04-19T01:59:42.141Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1111181526.1776563974; up_last_time_67919529bc743=5.966667; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; PHPSESSID=lj6g86l314gk93pbc557dno1ij; _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776563975$j59$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_2.mp4
+[2026-04-19T02:00:03.387Z] [추출 실패] 강의_1: Waiting failed: 30000ms exceeded
+[2026-04-19T02:00:04.586Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T02:00:04.593Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:00:11.134Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:00:11.136Z] [FFmpeg 다운로드 시도] video_4.mp4
+[2026-04-19T02:00:11.139Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1111181526.1776563974; up_last_time_67919f52469f3=0; up_last_time_67919529bc743=20.143178; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564011$j23$l0$h0; PHPSESSID=lj6g86l314gk93pbc557dno1ij
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_4.mp4
+[2026-04-19T02:00:49.155Z] [성공] video_3.mp4 (585.13MB)
+[2026-04-19T02:00:50.409Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-19T02:00:50.416Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:00:56.949Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:00:56.951Z] [FFmpeg 다운로드 시도] video_5.mp4
+[2026-04-19T02:00:56.953Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_6791a18327f8e=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564050$j59$l0$h0; PHPSESSID=lj6g86l314gk93pbc557dno1ij; _ga=GA1.1.1111181526.1776563974; up_last_time_67919529bc743=20.143178; up_last_time_67919f52469f3=38.177191; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw
+Referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_5.mp4
+[2026-04-19T02:02:41.987Z] [성공] video_4.mp4 (584.18MB)
+[2026-04-19T02:02:43.259Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-19T02:02:43.300Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:02:49.847Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:02:49.850Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-19T02:02:49.852Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564163$j59$l0$h0; up_last_time_6791a18327f8e=104.864468; up_last_time_67919529bc743=20.143178; PHPSESSID=lj6g86l314gk93pbc557dno1ij; _ga=GA1.1.1111181526.1776563974; up_last_time_67919f52469f3=38.177191; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; up_last_time_67a2e56214636=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-19T02:03:22.985Z] [성공] video_2.mp4 (585.13MB)
+[2026-04-19T02:03:24.135Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T02:03:24.147Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:03:30.705Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:03:30.707Z] [FFmpeg 다운로드 시도] video_7.mp4
+[2026-04-19T02:03:30.709Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=lj6g86l314gk93pbc557dno1ij; up_last_time_67919529bc743=20.143178; up_last_time_67a2e65511153=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564210$j12$l0$h0; up_last_time_67919f52469f3=38.177191; up_last_time_6791a18327f8e=104.864468; _ga=GA1.1.1111181526.1776563974; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; up_last_time_67a2e56214636=33.132618
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_7.mp4
+[2026-04-19T02:06:12.016Z] [성공] video_5.mp4 (823.23MB)
+[2026-04-19T02:06:13.259Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-19T02:06:13.277Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:06:19.819Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:06:19.821Z] [FFmpeg 다운로드 시도] video_8.mp4
+[2026-04-19T02:06:19.824Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564379$j53$l0$h0; up_last_time_67a970ad52799=0; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; up_last_time_67a2e56214636=33.132618; PHPSESSID=lj6g86l314gk93pbc557dno1ij; up_last_time_67a2e65511153=161.443213; up_last_time_67919f52469f3=38.177191; up_last_time_67919529bc743=20.143178; up_last_time_6791a18327f8e=104.864468; _ga=GA1.1.1111181526.1776563974
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_8.mp4
+[2026-04-19T02:06:20.982Z] [성공] video_6.mp4 (702.78MB)
+[2026-04-19T02:06:22.131Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-19T02:06:22.138Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:06:28.690Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:06:28.692Z] [FFmpeg 다운로드 시도] video_9.mp4
+[2026-04-19T02:06:28.694Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=33.132618; _ga=GA1.1.1111181526.1776563974; up_last_time_67abe73c69f85=5.966667; up_last_time_67919f52469f3=38.177191; up_last_time_67a2e65511153=161.443213; PHPSESSID=lj6g86l314gk93pbc557dno1ij; _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564382$j50$l0$h0; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; up_last_time_6791a18327f8e=104.864468; up_last_time_67919529bc743=20.143178; up_last_time_67a970ad52799=1.274167
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_9.mp4
+[2026-04-19T02:06:33.810Z] [성공] video_7.mp4 (475.81MB)
+[2026-04-19T02:06:35.096Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-19T02:06:35.103Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:06:41.638Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:06:41.643Z] [FFmpeg 다운로드 시도] video_10.mp4
+[2026-04-19T02:06:41.646Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=33.132618; up_last_time_67919f52469f3=38.177191; up_last_time_67919529bc743=20.143178; up_last_time_6791a18327f8e=104.864468; up_last_time_67abe73c69f85=4.977037; PHPSESSID=lj6g86l314gk93pbc557dno1ij; up_last_time_67ac3bd574f7e=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564395$j37$l0$h0; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; up_last_time_67a2e65511153=161.443213; up_last_time_67a970ad52799=1.274167; _ga=GA1.1.1111181526.1776563974
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_10.mp4
+[2026-04-19T02:07:18.915Z] [성공] video_10.mp4 (595.33MB)
+[2026-04-19T02:07:20.214Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T02:07:20.222Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:07:26.760Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:07:26.767Z] [FFmpeg 다운로드 시도] video_11.mp4
+[2026-04-19T02:07:26.779Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_682fc1246a2b2=0; up_last_time_6791a18327f8e=104.864468; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; up_last_time_67919f52469f3=38.177191; PHPSESSID=lj6g86l314gk93pbc557dno1ij; up_last_time_67ac3bd574f7e=36.841889; up_last_time_67a2e56214636=33.132618; _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564446$j53$l0$h0; up_last_time_67919529bc743=20.143178; _ga=GA1.1.1111181526.1776563974; up_last_time_67a2e65511153=161.443213; up_last_time_67a970ad52799=1.274167; up_last_time_67abe73c69f85=4.977037
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_11.mp4
+[2026-04-19T02:08:12.205Z] [성공] video_9.mp4 (545.44MB)
+[2026-04-19T02:08:14.100Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-19T02:08:14.109Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T02:08:20.659Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T02:08:20.660Z] [FFmpeg 다운로드 시도] video_12.mp4
+[2026-04-19T02:08:20.662Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=161.443213; up_last_time_67919f52469f3=38.177191; up_last_time_67abe73c69f85=4.977037; up_last_time_67ac3bd574f7e=36.841889; up_last_time_67a970ad52799=1.274167; up_last_time_682fc1246a2b2=45.610388; up_last_time_6835585b74e7c=5.966667; SESSION=Mzg1MjAyOTYtNjI3Ny00M2I1LTlkZTQtNTI0NDA5MWU2Zjgw; _ga_CYQ6ZQE3GZ=GS2.1.s1776563974$o1$g1$t1776564494$j5$l0$h0; _ga=GA1.1.1111181526.1776563974; up_last_time_67919529bc743=20.143178; up_last_time_6791a18327f8e=104.864468; PHPSESSID=lj6g86l314gk93pbc557dno1ij; up_last_time_67a2e56214636=33.132618
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_12.mp4
+[2026-04-19T03:35:38.361Z] [추출 실패] 강의_3: Execution context was destroyed, most likely because of a navigation.
+[2026-04-19T03:35:39.885Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T03:35:39.885Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T03:35:39.886Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-19T03:35:39.886Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:35:39.886Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:35:39.886Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:35:49.959Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:35:49.960Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:35:49.960Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:35:49.961Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:35:49.961Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:35:49.961Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:35:50.051Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6791a18327f8e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-19T03:35:50.101Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a2e65511153 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a2e65511153
+[2026-04-19T03:35:50.350Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67abe73c69f85 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67abe73c69f85
+[2026-04-19T03:35:51.535Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-19T03:35:51.535Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-19T03:35:51.535Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-19T03:35:51.545Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:35:51.546Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:35:51.547Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:35:58.089Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:35:58.089Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:35:58.090Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:35:58.090Z] [FFmpeg 다운로드 시도] video_8.mp4
+[2026-04-19T03:35:58.093Z] [FFmpeg 다운로드 시도] video_10.mp4
+[2026-04-19T03:35:58.095Z] [FFmpeg 다운로드 시도] video_6.mp4
+[2026-04-19T03:35:58.134Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.244864552.1776569739; up_last_time_67ac3bd574f7e=0; SESSION=NTJhZTIxNTQtODNiNy00MzJhLWIwMmYtNTU0ZmFjZjFjNWYx; _ga_CYQ6ZQE3GZ=GS2.1.s1776569739$o1$g1$t1776569757$j42$l0$h0; PHPSESSID=fpimiug3v65eji09dhs6ll6n5r
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_10.mp4
+[2026-04-19T03:35:58.135Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.244864552.1776569739; up_last_time_67ac3bd574f7e=0; SESSION=NTJhZTIxNTQtODNiNy00MzJhLWIwMmYtNTU0ZmFjZjFjNWYx; _ga_CYQ6ZQE3GZ=GS2.1.s1776569739$o1$g1$t1776569757$j42$l0$h0; PHPSESSID=fpimiug3v65eji09dhs6ll6n5r
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_8.mp4
+[2026-04-19T03:35:58.136Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776569739$o1$g1$t1776569757$j42$l0$h0; _ga=GA1.1.244864552.1776569739; up_last_time_67ac3bd574f7e=0; SESSION=NTJhZTIxNTQtODNiNy00MzJhLWIwMmYtNTU0ZmFjZjFjNWYx; PHPSESSID=fpimiug3v65eji09dhs6ll6n5r
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_6.mp4
+[2026-04-19T03:36:46.744Z] [성공] video_10.mp4 (595.33MB)
+[2026-04-19T03:36:48.018Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T03:36:48.025Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:36:54.572Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:36:54.574Z] [FFmpeg 다운로드 시도] video_11.mp4
+[2026-04-19T03:36:54.575Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.244864552.1776569739; up_last_time_682fc1246a2b2=5.966667; up_last_time_67ac3bd574f7e=48.822502; SESSION=NTJhZTIxNTQtODNiNy00MzJhLWIwMmYtNTU0ZmFjZjFjNWYx; PHPSESSID=fpimiug3v65eji09dhs6ll6n5r; _ga_CYQ6ZQE3GZ=GS2.1.s1776569739$o1$g1$t1776569808$j59$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_11.mp4
+[2026-04-19T03:37:04.555Z] [성공] video_8.mp4 (595.33MB)
+[2026-04-19T03:37:05.843Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-19T03:37:05.849Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:37:12.348Z] [성공] video_6.mp4 (595.33MB)
+[2026-04-19T03:37:12.382Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:37:12.590Z] [FFmpeg 다운로드 시도] video_12.mp4
+[2026-04-19T03:37:12.594Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67ac3bd574f7e=48.822502; _ga_CYQ6ZQE3GZ=GS2.1.s1776569739$o1$g1$t1776569825$j42$l0$h0; PHPSESSID=fpimiug3v65eji09dhs6ll6n5r; _ga=GA1.1.244864552.1776569739; SESSION=NTJhZTIxNTQtODNiNy00MzJhLWIwMmYtNTU0ZmFjZjFjNWYx; up_last_time_6835585b74e7c=5.966667; up_last_time_682fc1246a2b2=10.008377
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_12.mp4
+[2026-04-19T03:37:13.545Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T03:37:13.554Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:37:13.554Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:37:13.555Z] [FFmpeg 다운로드 시도] video_13.mp4
+[2026-04-19T03:37:13.557Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=NTJhZTIxNTQtODNiNy00MzJhLWIwMmYtNTU0ZmFjZjFjNWYx; up_last_time_6835585b74e7c=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776569739$o1$g1$t1776569833$j34$l0$h0; up_last_time_67ac3bd574f7e=48.822502; up_last_time_682fc1246a2b2=10.008377; _ga=GA1.1.244864552.1776569739; PHPSESSID=fpimiug3v65eji09dhs6ll6n5r
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/video_13.mp4
+[2026-04-19T03:37:50.318Z] [성공] video_11.mp4 (648.28MB)
+[2026-04-19T03:38:08.920Z] [성공] video_13.mp4 (642.83MB)
+[2026-04-19T03:38:13.400Z] [성공] video_12.mp4 (642.83MB)
+[2026-04-19T03:43:43.362Z] 
+=== 1차 다운로드 시작 ===
+[2026-04-19T03:43:47.213Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-19T03:43:47.225Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:43:48.015Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T03:43:48.024Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:43:48.319Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-19T03:43:48.336Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:43:53.761Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:43:53.763Z] [FFmpeg 다운로드 시도] lecture_03.mp4
+[2026-04-19T03:43:53.807Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776570226$o1$g0$t1776570227$j59$l0$h0; SESSION=ZWMwOTkyYjAtMWZiNi00MWJiLTk5ZjktYjE1OGFkMjUyYzQ3; up_last_time_67919529bc743=5.966667; _ga=GA1.1.1959673114.1776570227; PHPSESSID=dket5tmam8ou5luburjlgmg9f3
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_03.mp4
+[2026-04-19T03:43:54.576Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:43:54.578Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T03:43:54.580Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776570227$o1$g0$t1776570228$j59$l0$h0; SESSION=NWIwYmRlYWUtZmFiOS00YmEzLWFiMGItZDM1NzZjODMzMjI5; up_last_time_679192d933666=5.966667; _ga=GA1.1.1704201129.1776570227; PHPSESSID=71fd4imnsl20gqg9op3bus8ouc
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_02.mp4
+[2026-04-19T03:43:54.873Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:43:54.874Z] [FFmpeg 다운로드 시도] lecture_01.mp4
+[2026-04-19T03:43:54.875Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776570227$o1$g0$t1776570228$j59$l0$h0; SESSION=NDg1MTgyNDgtZTZjNy00NTM1LWE3YzEtOWIwOTI4NDAyOGE1; up_last_time_67ca7de16eceb=5.966667; _ga=GA1.1.196272293.1776570228; PHPSESSID=54rdgdsf9p73d5kuq0hl2kloag
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_01.mp4
+[2026-04-19T03:44:40.693Z] [성공] lecture_01.mp4 (456.80MB)
+[2026-04-19T03:44:41.966Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T03:44:41.967Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:44:45.458Z] [성공] lecture_02.mp4 (515.67MB)
+[2026-04-19T03:44:46.594Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-19T03:44:46.595Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:44:52.055Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:44:52.057Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:44:53.247Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-19T03:44:53.249Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:44:53.868Z] [성공] lecture_03.mp4 (585.13MB)
+[2026-04-19T03:44:54.889Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T03:44:54.892Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:44:56.664Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:44:56.667Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:44:57.716Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-19T03:44:57.716Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:03.320Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:03.324Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:04.370Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-19T03:45:04.372Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:04.955Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:04.957Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:06.059Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-19T03:45:06.060Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:07.780Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:07.781Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:08.764Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T03:45:08.767Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:14.444Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:14.446Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:15.529Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-19T03:45:15.531Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:16.136Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:16.139Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:17.185Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T03:45:17.186Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:18.844Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:18.845Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:25.603Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:25.604Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:27.274Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:27.275Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:27.275Z] [검수] 10개 파일 누락 또는 손상됨.
+[2026-04-19T03:45:27.275Z] 
+=== 2차 재시도 시작 (누락: 10개) ===
+[2026-04-19T03:45:27.368Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6791a18327f8e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-19T03:45:27.406Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a2e56214636 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a2e56214636
+[2026-04-19T03:45:27.447Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67919f52469f3 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67919f52469f3
+[2026-04-19T03:45:27.484Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a970ad52799 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a970ad52799
+[2026-04-19T03:45:27.523Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a2e65511153 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a2e65511153
+[2026-04-19T03:45:27.561Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+[2026-04-19T03:45:27.599Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67abe73c69f85 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67abe73c69f85
+[2026-04-19T03:45:27.639Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6835585b74e7c : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6835585b74e7c
+[2026-04-19T03:45:28.966Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T03:45:28.967Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T03:45:28.969Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:28.970Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:39.048Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:39.051Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:39.053Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:39.053Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:39.054Z] [검수] 10개 파일 누락 또는 손상됨.
+[2026-04-19T03:45:39.054Z] 
+=== 3차 재시도 시작 (누락: 10개) ===
+[2026-04-19T03:45:39.144Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6791a18327f8e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-19T03:45:39.189Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a2e56214636 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a2e56214636
+[2026-04-19T03:45:39.433Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a970ad52799 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a970ad52799
+[2026-04-19T03:45:40.591Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T03:45:40.591Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T03:45:40.591Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-19T03:45:40.592Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:40.592Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:40.592Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:50.680Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:50.682Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:50.682Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:45:50.685Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:50.686Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:50.686Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:45:50.786Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+[2026-04-19T03:45:50.823Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6835585b74e7c : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6835585b74e7c
+[2026-04-19T03:45:52.028Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T03:45:52.028Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T03:45:52.029Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:45:52.029Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:46:02.114Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:46:02.115Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T03:46:02.116Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:46:02.116Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T03:46:02.116Z] [검수] 10개 파일 누락 또는 손상됨.
+[2026-04-19T03:46:02.320Z] 
+=== [이름 변경 시작] ===
+[2026-04-19T03:46:02.321Z] [이름 변경 성공] lecture_01.mp4 -> 01_강의_1.mp4
+[2026-04-19T03:46:02.321Z] [이름 변경 성공] lecture_02.mp4 -> 02_강의_2.mp4
+[2026-04-19T03:46:02.321Z] [이름 변경 성공] lecture_03.mp4 -> 03_강의_3.mp4
+[2026-04-19T03:46:02.321Z] [누락 확인] lecture_04.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.321Z] [누락 확인] lecture_05.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.321Z] [누락 확인] lecture_06.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.321Z] [누락 확인] lecture_07.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.321Z] [누락 확인] lecture_08.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.321Z] [누락 확인] lecture_09.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.321Z] [누락 확인] lecture_10.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.322Z] [누락 확인] lecture_11.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.322Z] [누락 확인] lecture_12.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.322Z] [누락 확인] lecture_13.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T03:46:02.322Z] 
+=== [MP3 변환 시작] ===
+[2026-04-19T03:58:56.754Z] 
+=== 1차 다운로드 시작 ===
+[2026-04-19T03:59:00.556Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-19T03:59:00.568Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:59:01.354Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T03:59:01.363Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:59:01.977Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-19T03:59:01.986Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:59:07.100Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:59:07.102Z] [FFmpeg 다운로드 시도] lecture_01.mp4
+[2026-04-19T03:59:07.139Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.2057241467.1776571140; up_last_time_67ca7de16eceb=5.966667; SESSION=MDViODFlNTEtN2U1Ni00NWUyLWE5YzMtNDJkNDQzYzk4NGNl; PHPSESSID=2qlh1pqp6qkpiugir22246a6mu; _ga_CYQ6ZQE3GZ=GS2.1.s1776571139$o1$g0$t1776571140$j59$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_01.mp4
+[2026-04-19T03:59:07.911Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:59:07.912Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T03:59:07.914Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=t3rhtph91rrsr3v94r69plnpnh; SESSION=ZTdjOTkyMDMtNWVkZS00MGQxLWFkNTgtMDNmNmJhYTBkOWVi; up_last_time_679192d933666=5.966667; _ga=GA1.1.1107384539.1776571141; _ga_CYQ6ZQE3GZ=GS2.1.s1776571140$o1$g0$t1776571141$j59$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_02.mp4
+[2026-04-19T03:59:08.523Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T03:59:08.525Z] [FFmpeg 다운로드 시도] lecture_03.mp4
+[2026-04-19T03:59:08.527Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1395178071.1776571141; up_last_time_67919529bc743=5.966667; SESSION=MmMxMTgwYWUtNDdmMC00NTcxLWFiOTYtY2UyYThkMDRiYTM0; PHPSESSID=7o0r4midjekbnut36jtms994np; _ga_CYQ6ZQE3GZ=GS2.1.s1776571141$o1$g0$t1776571141$j60$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_03.mp4
+[2026-04-19T03:59:57.002Z] [성공] lecture_01.mp4 (456.80MB)
+[2026-04-19T03:59:58.270Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T03:59:58.271Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T03:59:59.814Z] [성공] lecture_02.mp4 (515.67MB)
+[2026-04-19T04:00:00.568Z] [성공] lecture_03.mp4 (585.13MB)
+[2026-04-19T04:00:01.610Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-19T04:00:01.610Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-19T04:00:01.611Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:01.611Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:08.332Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:08.334Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:09.376Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T04:00:09.377Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:11.684Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:11.684Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:11.685Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:11.685Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:11.762Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67abe73c69f85 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67abe73c69f85
+[2026-04-19T04:00:13.001Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-19T04:00:13.001Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-19T04:00:13.002Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:13.002Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:19.448Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:19.451Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:20.516Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T04:00:20.517Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:23.088Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:23.089Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:23.094Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:23.094Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:23.171Z] [추출 에러] https://kwcommons.kw.ac.kr/em/683fddcc109a6 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/683fddcc109a6
+[2026-04-19T04:00:24.141Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-19T04:00:24.142Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:30.613Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:30.616Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:34.217Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:34.219Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:34.219Z] [검수] 10개 파일 누락 또는 손상됨.
+[2026-04-19T04:00:34.219Z] 
+=== 2차 재시도 시작 (누락: 10개) ===
+[2026-04-19T04:00:34.299Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6791a18327f8e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-19T04:00:34.336Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a2e56214636 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a2e56214636
+[2026-04-19T04:00:34.375Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67919f52469f3 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67919f52469f3
+[2026-04-19T04:00:34.415Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a970ad52799 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a970ad52799
+[2026-04-19T04:00:34.453Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a2e65511153 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a2e65511153
+[2026-04-19T04:00:34.491Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+[2026-04-19T04:00:34.528Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67abe73c69f85 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67abe73c69f85
+[2026-04-19T04:00:34.568Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6835585b74e7c : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6835585b74e7c
+[2026-04-19T04:00:35.862Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T04:00:35.863Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T04:00:35.864Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:35.864Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:45.942Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:45.944Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:45.945Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:45.945Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:45.946Z] [검수] 10개 파일 누락 또는 손상됨.
+[2026-04-19T04:00:45.946Z] 
+=== 3차 재시도 시작 (누락: 10개) ===
+[2026-04-19T04:00:46.030Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6791a18327f8e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6791a18327f8e
+[2026-04-19T04:00:46.067Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a2e56214636 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a2e56214636
+[2026-04-19T04:00:46.309Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67a970ad52799 : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67a970ad52799
+[2026-04-19T04:00:47.454Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T04:00:47.454Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T04:00:47.454Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-19T04:00:47.455Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:47.455Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:47.456Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:57.527Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:57.527Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:57.527Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:00:57.528Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:57.528Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:57.529Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:00:57.616Z] [추출 에러] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+[2026-04-19T04:00:57.660Z] [추출 에러] https://kwcommons.kw.ac.kr/em/6835585b74e7c : net::ERR_ABORTED at https://kwcommons.kw.ac.kr/em/6835585b74e7c
+[2026-04-19T04:00:58.907Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T04:00:58.907Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T04:00:58.908Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:00:58.908Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:01:08.984Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:01:08.986Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:01:08.988Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:01:08.989Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:01:08.989Z] [검수] 10개 파일 누락 또는 손상됨.
+[2026-04-19T04:01:09.163Z] 
+=== [이름 변경 시작] ===
+[2026-04-19T04:01:09.164Z] [이름 변경 성공] lecture_01.mp4 -> 01_강의_1.mp4
+[2026-04-19T04:01:09.164Z] [이름 변경 성공] lecture_02.mp4 -> 02_강의_2.mp4
+[2026-04-19T04:01:09.164Z] [이름 변경 성공] lecture_03.mp4 -> 03_강의_3.mp4
+[2026-04-19T04:01:09.164Z] [누락 확인] lecture_04.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.164Z] [누락 확인] lecture_05.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.164Z] [누락 확인] lecture_06.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.164Z] [누락 확인] lecture_07.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.164Z] [누락 확인] lecture_08.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.164Z] [누락 확인] lecture_09.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.164Z] [누락 확인] lecture_10.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.165Z] [누락 확인] lecture_11.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.165Z] [누락 확인] lecture_12.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.165Z] [누락 확인] lecture_13.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:01:09.165Z] 
+=== [MP3 변환 시작] ===
+[2026-04-19T04:06:30.568Z] 
+=== 1차 다운로드 시작 ===
+[2026-04-19T04:06:35.229Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-19T04:06:35.230Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:06:35.285Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-19T04:06:35.328Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T04:06:35.346Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:06:35.348Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:06:41.886Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:06:41.896Z] [FFmpeg 다운로드 시도] lecture_03.mp4
+[2026-04-19T04:06:41.937Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=v0s85ei2rup3pf34ps54asua8e; _ga=GA1.1.76886473.1776571594; up_last_time_67919529bc743=5.966667; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571595$j59$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_03.mp4
+[2026-04-19T04:06:45.283Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:06:45.285Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:06:45.410Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:06:45.417Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:06:46.632Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T04:06:46.633Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:06:46.753Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-19T04:06:46.764Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:06:53.294Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:06:53.306Z] [FFmpeg 다운로드 시도] lecture_05.mp4
+[2026-04-19T04:06:53.310Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571606$j48$l0$h0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; _ga=GA1.1.76886473.1776571594
+Referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_05.mp4
+[2026-04-19T04:06:56.685Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:06:56.686Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:06:58.319Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-19T04:06:58.331Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:07:04.871Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:07:04.885Z] [FFmpeg 다운로드 시도] lecture_06.mp4
+[2026-04-19T04:07:04.888Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571618$j36$l0$h0; up_last_time_67a2e56214636=5.966667; _ga=GA1.1.76886473.1776571594; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; PHPSESSID=v0s85ei2rup3pf34ps54asua8e
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_06.mp4
+[2026-04-19T04:07:45.345Z] [성공] lecture_03.mp4 (585.13MB)
+[2026-04-19T04:07:46.704Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T04:07:46.716Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:07:53.252Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:07:53.261Z] [FFmpeg 다운로드 시도] lecture_07.mp4
+[2026-04-19T04:07:53.264Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571673$j52$l0$h0; up_last_time_67a2e56214636=5.966667; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; _ga=GA1.1.76886473.1776571594; up_last_time_67a2e65511153=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; PHPSESSID=v0s85ei2rup3pf34ps54asua8e
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_07.mp4
+[2026-04-19T04:08:07.610Z] [성공] lecture_05.mp4 (823.23MB)
+[2026-04-19T04:08:08.905Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-19T04:08:08.916Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:08:11.353Z] [성공] lecture_06.mp4 (702.78MB)
+[2026-04-19T04:08:12.730Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-19T04:08:12.741Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:08:15.470Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:08:15.474Z] [FFmpeg 다운로드 시도] lecture_08.mp4
+[2026-04-19T04:08:15.478Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=5.966667; up_last_time_6791a18327f8e=5.966667; _ga=GA1.1.76886473.1776571594; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571695$j30$l0$h0; up_last_time_67a2e65511153=0; up_last_time_67919529bc743=5.966667; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; up_last_time_67a970ad52799=0; up_last_time_67abe73c69f85=2.5873
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_08.mp4
+[2026-04-19T04:08:19.289Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:08:19.298Z] [FFmpeg 다운로드 시도] lecture_09.mp4
+[2026-04-19T04:08:19.302Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=0; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; up_last_time_67919529bc743=5.966667; up_last_time_67a2e56214636=5.966667; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; up_last_time_67abe73c69f85=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571695$j30$l0$h0; _ga=GA1.1.76886473.1776571594; up_last_time_6791a18327f8e=5.966667; up_last_time_67a970ad52799=0
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_09.mp4
+[2026-04-19T04:08:34.648Z] [성공] lecture_07.mp4 (475.81MB)
+[2026-04-19T04:08:35.971Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-19T04:08:35.986Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:08:42.560Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:08:42.567Z] [FFmpeg 다운로드 시도] lecture_10.mp4
+[2026-04-19T04:08:42.570Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=0; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; _ga=GA1.1.76886473.1776571594; up_last_time_6791a18327f8e=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571722$j3$l0$h0; up_last_time_67a2e56214636=5.966667; up_last_time_67919529bc743=5.966667; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; up_last_time_67a970ad52799=0; up_last_time_67abe73c69f85=5.966667; up_last_time_67ac3bd574f7e=0
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_10.mp4
+[2026-04-19T04:09:00.044Z] [성공] lecture_08.mp4 (634.37MB)
+[2026-04-19T04:09:01.324Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T04:09:01.334Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:09:07.909Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:09:07.916Z] [FFmpeg 다운로드 시도] lecture_11.mp4
+[2026-04-19T04:09:07.919Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=0; up_last_time_682fc1246a2b2=0; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; _ga=GA1.1.76886473.1776571594; up_last_time_67a970ad52799=0; up_last_time_67abe73c69f85=5.966667; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_67a2e56214636=5.966667; up_last_time_67ac3bd574f7e=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571747$j53$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_11.mp4
+[2026-04-19T04:09:28.081Z] [성공] lecture_10.mp4 (595.33MB)
+[2026-04-19T04:09:29.409Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-19T04:09:29.421Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:09:35.957Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:09:35.966Z] [FFmpeg 다운로드 시도] lecture_12.mp4
+[2026-04-19T04:09:35.968Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; up_last_time_67ac3bd574f7e=0; up_last_time_682fc1246a2b2=0; up_last_time_67abe73c69f85=5.966667; up_last_time_6835585b74e7c=0; up_last_time_67a2e65511153=0; up_last_time_67a2e56214636=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_6791a18327f8e=5.966667; up_last_time_67a970ad52799=0; _ga=GA1.1.76886473.1776571594; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571775$j25$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_12.mp4
+[2026-04-19T04:09:54.547Z] [성공] lecture_11.mp4 (648.28MB)
+[2026-04-19T04:09:55.813Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T04:09:55.823Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:10:02.367Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:10:02.374Z] [FFmpeg 다운로드 시도] lecture_13.mp4
+[2026-04-19T04:10:02.376Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_67a2e56214636=5.966667; up_last_time_67a970ad52799=0; up_last_time_67abe73c69f85=5.966667; up_last_time_682fc1246a2b2=0; up_last_time_6835585b74e7c=0; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; _ga=GA1.1.76886473.1776571594; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; up_last_time_67ac3bd574f7e=0; up_last_time_683fddcc109a6=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776571802$j60$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_13.mp4
+[2026-04-19T04:12:15.891Z] [성공] lecture_09.mp4 (545.44MB)
+[2026-04-19T04:13:27.918Z] [성공] lecture_12.mp4 (642.83MB)
+[2026-04-19T04:13:50.833Z] [성공] lecture_13.mp4 (679.02MB)
+[2026-04-19T04:13:50.835Z] [검수] 3개 파일 누락 또는 손상됨.
+[2026-04-19T04:13:50.835Z] 
+=== 2차 재시도 시작 (누락: 3개) ===
+[2026-04-19T04:13:52.345Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T04:13:52.357Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:13:52.403Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-19T04:13:52.409Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:13:52.523Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T04:13:52.524Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:13:58.909Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:13:58.924Z] [FFmpeg 다운로드 시도] lecture_04.mp4
+[2026-04-19T04:13:58.926Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67ac3bd574f7e=0; _ga=GA1.1.76886473.1776571594; up_last_time_6791a18327f8e=5.966667; up_last_time_682fc1246a2b2=0; up_last_time_683fddcc109a6=0; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; up_last_time_67a2e65511153=0; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; up_last_time_67919529bc743=5.966667; up_last_time_67a2e56214636=5.966667; up_last_time_6835585b74e7c=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776572032$j59$l0$h0; up_last_time_67a970ad52799=0; up_last_time_67abe73c69f85=5.966667; up_last_time_67919f52469f3=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_04.mp4
+[2026-04-19T04:14:02.485Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:14:02.487Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:14:02.590Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:14:02.591Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:14:22.635Z] [성공] lecture_04.mp4 (584.18MB)
+[2026-04-19T04:14:22.636Z] [검수] 2개 파일 누락 또는 손상됨.
+[2026-04-19T04:14:22.636Z] 
+=== 3차 재시도 시작 (누락: 2개) ===
+[2026-04-19T04:14:24.019Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T04:14:24.030Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:14:24.068Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-19T04:14:24.070Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:14:30.584Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:14:30.592Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T04:14:30.597Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=0; up_last_time_683fddcc109a6=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67a970ad52799=0; up_last_time_682fc1246a2b2=0; SESSION=ZTFjNzRkMGYtZDE4Ni00ZTBhLTk2YTctMTBmOTM4ZDdmNjA4; up_last_time_67ac3bd574f7e=0; up_last_time_6835585b74e7c=0; up_last_time_67919f52469f3=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776571594$o1$g1$t1776572070$j21$l0$h0; _ga=GA1.1.76886473.1776571594; up_last_time_67a2e56214636=5.966667; up_last_time_67919529bc743=5.966667; PHPSESSID=v0s85ei2rup3pf34ps54asua8e; up_last_time_67abe73c69f85=5.966667; up_last_time_679192d933666=0
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_02.mp4
+[2026-04-19T04:14:34.151Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:14:34.153Z] [완전 실패] 미디어 URL을 찾을 수 없습니다.
+[2026-04-19T04:14:52.508Z] [성공] lecture_02.mp4 (515.67MB)
+[2026-04-19T04:14:52.510Z] [검수] 1개 파일 누락 또는 손상됨.
+[2026-04-19T04:14:52.738Z] 
+=== [이름 변경 시작] ===
+[2026-04-19T04:14:52.738Z] [누락 확인] lecture_01.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:14:52.738Z] [이름 변경 성공] lecture_02.mp4 -> 02_강의_2.mp4
+[2026-04-19T04:14:52.738Z] [이름 변경 성공] lecture_03.mp4 -> 03_강의_3.mp4
+[2026-04-19T04:14:52.739Z] [이름 변경 성공] lecture_04.mp4 -> 04_강의_4.mp4
+[2026-04-19T04:14:52.739Z] [이름 변경 성공] lecture_05.mp4 -> 05_강의_5.mp4
+[2026-04-19T04:14:52.739Z] [이름 변경 성공] lecture_06.mp4 -> 06_강의_6.mp4
+[2026-04-19T04:14:52.739Z] [이름 변경 성공] lecture_07.mp4 -> 07_강의_7.mp4
+[2026-04-19T04:14:52.739Z] [이름 변경 성공] lecture_08.mp4 -> 08_강의_8.mp4
+[2026-04-19T04:14:52.739Z] [이름 변경 성공] lecture_09.mp4 -> 09_강의_9.mp4
+[2026-04-19T04:14:52.740Z] [이름 변경 성공] lecture_10.mp4 -> 10_강의_10.mp4
+[2026-04-19T04:14:52.740Z] [이름 변경 성공] lecture_11.mp4 -> 11_강의_11.mp4
+[2026-04-19T04:14:52.740Z] [이름 변경 성공] lecture_12.mp4 -> 12_강의_12.mp4
+[2026-04-19T04:14:52.741Z] [이름 변경 성공] lecture_13.mp4 -> 13_강의_13.mp4
+[2026-04-19T04:23:34.232Z] 
+=== 1차 다운로드 시작 ===
+[2026-04-19T04:23:38.112Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-19T04:23:38.122Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:23:38.240Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-19T04:23:38.241Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:23:38.312Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T04:23:38.313Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:23:44.670Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:23:44.681Z] [FFmpeg 다운로드 시도] lecture_03.mp4
+[2026-04-19T04:23:44.735Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572618$j59$l0$h0; _ga=GA1.1.1977406914.1776572617; up_last_time_67919529bc743=5.966667; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_03.mp4
+[2026-04-19T04:23:48.305Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:23:48.306Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T04:23:48.307Z] [성공] 하드코딩 없는 동적 URL 조합 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:23:48.307Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:23:48.310Z] [FFmpeg 다운로드 시도] lecture_01.mp4
+[2026-04-19T04:23:48.313Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; _ga=GA1.1.1977406914.1776572617; up_last_time_67919529bc743=5.966667; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572624$j53$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_01.mp4
+[2026-04-19T04:23:48.369Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:23:48.373Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T04:23:48.374Z] [성공] 하드코딩 없는 동적 URL 조합 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:23:48.374Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:23:48.386Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T04:23:48.388Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; up_last_time_67919529bc743=5.966667; _ga=GA1.1.1977406914.1776572617; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572624$j53$l0$h0; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_02.mp4
+[2026-04-19T04:24:28.279Z] [성공] lecture_01.mp4 (456.80MB)
+[2026-04-19T04:24:29.591Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T04:24:29.603Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:24:31.818Z] [성공] lecture_03.mp4 (585.13MB)
+[2026-04-19T04:24:33.127Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-19T04:24:33.137Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:24:36.150Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:24:36.154Z] [FFmpeg 다운로드 시도] lecture_04.mp4
+[2026-04-19T04:24:36.156Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572676$j1$l0$h0; up_last_time_67919f52469f3=0; up_last_time_67919529bc743=5.966667; up_last_time_6791a18327f8e=2.855229; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; _ga=GA1.1.1977406914.1776572617
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_04.mp4
+[2026-04-19T04:24:39.670Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:24:39.678Z] [FFmpeg 다운로드 시도] lecture_05.mp4
+[2026-04-19T04:24:39.681Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1977406914.1776572617; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_67919f52469f3=0; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572676$j1$l0$h0; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1
+Referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_05.mp4
+[2026-04-19T04:25:22.775Z] [성공] lecture_04.mp4 (584.18MB)
+[2026-04-19T04:25:24.150Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-19T04:25:24.161Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:25:30.709Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:25:30.715Z] [FFmpeg 다운로드 시도] lecture_06.mp4
+[2026-04-19T04:25:30.720Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=0; up_last_time_67919529bc743=5.966667; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572730$j9$l0$h0; up_last_time_6791a18327f8e=5.966667; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; up_last_time_67919f52469f3=0; _ga=GA1.1.1977406914.1776572617
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_06.mp4
+[2026-04-19T04:25:39.825Z] [성공] lecture_05.mp4 (823.23MB)
+[2026-04-19T04:25:41.090Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T04:25:41.101Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:25:47.640Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:25:47.647Z] [FFmpeg 다운로드 시도] lecture_07.mp4
+[2026-04-19T04:25:47.649Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=0; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; up_last_time_67919f52469f3=0; _ga=GA1.1.1977406914.1776572617; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572747$j53$l0$h0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_67a2e65511153=0; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_07.mp4
+[2026-04-19T04:26:12.028Z] [성공] lecture_06.mp4 (702.78MB)
+[2026-04-19T04:26:13.090Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-19T04:26:13.107Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:26:19.651Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:26:19.661Z] [FFmpeg 다운로드 시도] lecture_08.mp4
+[2026-04-19T04:26:19.663Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a970ad52799=0; up_last_time_67919f52469f3=0; up_last_time_67919529bc743=5.966667; up_last_time_6791a18327f8e=5.966667; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572779$j21$l0$h0; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; _ga=GA1.1.1977406914.1776572617; up_last_time_67a2e65511153=0; up_last_time_67a2e56214636=0
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_08.mp4
+[2026-04-19T04:27:37.612Z] [성공] lecture_02.mp4 (515.67MB)
+[2026-04-19T04:27:38.697Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-19T04:27:38.710Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:27:45.238Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:27:45.251Z] [FFmpeg 다운로드 시도] lecture_09.mp4
+[2026-04-19T04:27:45.253Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=0; up_last_time_67919f52469f3=0; up_last_time_67919529bc743=5.966667; up_last_time_67a2e65511153=0; up_last_time_67a970ad52799=0; _ga=GA1.1.1977406914.1776572617; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572858$j59$l0$h0; up_last_time_6791a18327f8e=5.966667; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; up_last_time_67abe73c69f85=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_09.mp4
+[2026-04-19T04:28:16.398Z] [성공] lecture_09.mp4 (545.44MB)
+[2026-04-19T04:28:17.676Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-19T04:28:17.687Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:28:24.228Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:28:24.238Z] [FFmpeg 다운로드 시도] lecture_10.mp4
+[2026-04-19T04:28:24.241Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67919f52469f3=0; up_last_time_67919529bc743=5.966667; up_last_time_6791a18327f8e=5.966667; up_last_time_67abe73c69f85=5.966667; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; _ga=GA1.1.1977406914.1776572617; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572904$j13$l0$h0; up_last_time_67a2e56214636=0; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; up_last_time_67a2e65511153=0; up_last_time_67a970ad52799=0; up_last_time_67ac3bd574f7e=0
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_10.mp4
+[2026-04-19T04:28:55.898Z] [성공] lecture_07.mp4 (475.81MB)
+[2026-04-19T04:28:57.208Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T04:28:57.220Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:28:58.336Z] [성공] lecture_10.mp4 (595.33MB)
+[2026-04-19T04:28:59.385Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-19T04:28:59.397Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:29:03.793Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:29:03.797Z] [FFmpeg 다운로드 시도] lecture_11.mp4
+[2026-04-19T04:29:03.799Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67ac3bd574f7e=0; up_last_time_67919f52469f3=0; up_last_time_67919529bc743=5.966667; up_last_time_6791a18327f8e=5.966667; up_last_time_6835585b74e7c=4.18949; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; _ga=GA1.1.1977406914.1776572617; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; up_last_time_67a970ad52799=0; up_last_time_67abe73c69f85=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572943$j53$l0$h0; up_last_time_682fc1246a2b2=0; up_last_time_67a2e65511153=0; up_last_time_67a2e56214636=0
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_11.mp4
+[2026-04-19T04:29:05.966Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:29:05.973Z] [FFmpeg 다운로드 시도] lecture_12.mp4
+[2026-04-19T04:29:05.976Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67abe73c69f85=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572945$j51$l0$h0; up_last_time_67919f52469f3=0; up_last_time_67a2e65511153=0; up_last_time_682fc1246a2b2=0; up_last_time_6835585b74e7c=0; up_last_time_67ac3bd574f7e=0; up_last_time_67a2e56214636=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; _ga=GA1.1.1977406914.1776572617; up_last_time_67a970ad52799=0; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_12.mp4
+[2026-04-19T04:29:37.313Z] [성공] lecture_12.mp4 (642.83MB)
+[2026-04-19T04:29:38.587Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T04:29:38.599Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:29:45.165Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:29:45.180Z] [FFmpeg 다운로드 시도] lecture_13.mp4
+[2026-04-19T04:29:45.210Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67abe73c69f85=5.966667; up_last_time_683fddcc109a6=0; up_last_time_67919529bc743=5.966667; up_last_time_67a2e56214636=0; up_last_time_67a2e65511153=0; up_last_time_6791a18327f8e=5.966667; SESSION=ODZhNzY2MWYtNmMwNy00NmYxLTk0MDUtNDg5MTVmMWFiYjY1; up_last_time_682fc1246a2b2=0; up_last_time_67919f52469f3=0; up_last_time_67a970ad52799=0; up_last_time_6835585b74e7c=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776572617$o1$g1$t1776572985$j11$l0$h0; _ga=GA1.1.1977406914.1776572617; PHPSESSID=fc2on1krmi4k3igghoa9nqugdj; up_last_time_67ac3bd574f7e=0
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/lecture_13.mp4
+[2026-04-19T04:30:22.541Z] [성공] lecture_13.mp4 (679.02MB)
+[2026-04-19T04:31:12.343Z] [성공] lecture_08.mp4 (634.37MB)
+[2026-04-19T04:34:04.297Z] [성공] lecture_11.mp4 (648.28MB)
+[2026-04-19T04:34:04.457Z] 
+=== [이름 변경 시작] ===
+[2026-04-19T04:34:04.457Z] [이름 변경 성공] lecture_01.mp4 -> 01_강의_1.mp4
+[2026-04-19T04:34:04.458Z] [이름 변경 성공] lecture_02.mp4 -> 02_강의_2.mp4
+[2026-04-19T04:34:04.458Z] [이름 변경 성공] lecture_03.mp4 -> 03_강의_3.mp4
+[2026-04-19T04:34:04.458Z] [이름 변경 성공] lecture_04.mp4 -> 04_강의_4.mp4
+[2026-04-19T04:34:04.458Z] [이름 변경 성공] lecture_05.mp4 -> 05_강의_5.mp4
+[2026-04-19T04:34:04.458Z] [이름 변경 성공] lecture_06.mp4 -> 06_강의_6.mp4
+[2026-04-19T04:34:04.458Z] [이름 변경 성공] lecture_07.mp4 -> 07_강의_7.mp4
+[2026-04-19T04:34:04.458Z] [이름 변경 성공] lecture_08.mp4 -> 08_강의_8.mp4
+[2026-04-19T04:34:04.459Z] [이름 변경 성공] lecture_09.mp4 -> 09_강의_9.mp4
+[2026-04-19T04:34:04.459Z] [이름 변경 성공] lecture_10.mp4 -> 10_강의_10.mp4
+[2026-04-19T04:34:04.459Z] [이름 변경 성공] lecture_11.mp4 -> 11_강의_11.mp4
+[2026-04-19T04:34:04.459Z] [이름 변경 성공] lecture_12.mp4 -> 12_강의_12.mp4
+[2026-04-19T04:34:04.460Z] [이름 변경 성공] lecture_13.mp4 -> 13_강의_13.mp4
+[2026-04-19T04:45:52.007Z] 
+=== 1차 다운로드 시작 ===
+[2026-04-19T04:45:55.551Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69a8325a1debf ===
+[2026-04-19T04:45:55.555Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:45:55.556Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69b1670939a2d ===
+[2026-04-19T04:45:55.556Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:45:55.646Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69bab7436a3af ===
+[2026-04-19T04:45:55.656Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:46:02.695Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab7436a3af/contents/media_files/screen.mp4
+[2026-04-19T04:46:02.703Z] [FFmpeg 다운로드 시도] lecture_03.mp4
+[2026-04-19T04:46:02.766Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; _ga=GA1.1.1908604189.1776573955; up_last_time_69bab7436a3af=0; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776573962$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69bab7436a3af
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab7436a3af/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_03.mp4
+[2026-04-19T04:46:05.621Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:46:05.622Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:46:05.623Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T04:46:05.623Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T04:46:05.623Z] [성공] 하드코딩 없는 동적 URL 조합 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:46:05.623Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:46:05.624Z] [성공] 하드코딩 없는 동적 URL 조합 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:46:05.624Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:46:05.626Z] [FFmpeg 다운로드 시도] lecture_01.mp4
+[2026-04-19T04:46:05.629Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; _ga=GA1.1.1908604189.1776573955; up_last_time_69bab7436a3af=0; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776573962$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69a8325a1debf
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_01.mp4
+[2026-04-19T04:46:05.636Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T04:46:05.639Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; up_last_time_69bab7436a3af=0; _ga=GA1.1.1908604189.1776573955; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776573962$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69b1670939a2d
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_02.mp4
+[2026-04-19T04:46:05.821Z] [FFmpeg 통신 에러] [https @ 0x11e617c00] HTTP error 404 Not Found
+[2026-04-19T04:46:05.823Z] [다운로드 에러] lecture_02.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/mobile/ssmovie.mp4: Server returned 404 Not Found
+
+[2026-04-19T04:46:05.828Z] [FFmpeg 통신 에러] [https @ 0x11fd046a0] HTTP error 404 Not Found
+[2026-04-19T04:46:05.829Z] [다운로드 에러] lecture_01.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4: Server returned 404 Not Found
+
+[2026-04-19T04:46:07.233Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69c3df6d3a73c ===
+[2026-04-19T04:46:07.244Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:46:07.502Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69bab77f4a6c3 ===
+[2026-04-19T04:46:07.503Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:46:13.794Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69c3df6d3a73c/contents/media_files/screen.mp4
+[2026-04-19T04:46:13.804Z] [FFmpeg 다운로드 시도] lecture_05.mp4
+[2026-04-19T04:46:13.807Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1908604189.1776573955; up_last_time_69c3df6d3a73c=5.966667; up_last_time_69bab7436a3af=0; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776573967$j47$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69c3df6d3a73c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69c3df6d3a73c/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_05.mp4
+[2026-04-19T04:46:17.565Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:46:17.567Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T04:46:17.567Z] [성공] 하드코딩 없는 동적 URL 조합 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab77f4a6c3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:46:17.568Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab77f4a6c3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:46:17.582Z] [FFmpeg 다운로드 시도] lecture_04.mp4
+[2026-04-19T04:46:17.592Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1908604189.1776573955; up_last_time_69c3df6d3a73c=5.966667; up_last_time_69bab7436a3af=0; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776573973$j41$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69bab77f4a6c3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab77f4a6c3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_04.mp4
+[2026-04-19T04:46:17.756Z] [FFmpeg 통신 에러] [https @ 0x13f20a7d0] HTTP error 404 Not Found
+[2026-04-19T04:46:17.757Z] [다운로드 에러] lecture_04.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab77f4a6c3/contents/media_files/mobile/ssmovie.mp4: Server returned 404 Not Found
+
+[2026-04-19T04:46:19.091Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69cd13fe675d3 ===
+[2026-04-19T04:46:19.102Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:46:25.232Z] [성공] lecture_03.mp4 (373.36MB)
+[2026-04-19T04:46:25.661Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69cd13fe675d3/contents/media_files/screen.mp4
+[2026-04-19T04:46:25.667Z] [FFmpeg 다운로드 시도] lecture_06.mp4
+[2026-04-19T04:46:25.670Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776573985$j29$l0$h0; up_last_time_69cd13fe675d3=5.966667; up_last_time_69c3df6d3a73c=5.966667; _ga=GA1.1.1908604189.1776573955; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; up_last_time_69bab7436a3af=0
+Referer: https://kwcommons.kw.ac.kr/em/69cd13fe675d3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69cd13fe675d3/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_06.mp4
+[2026-04-19T04:46:26.573Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69d660a213cb0 ===
+[2026-04-19T04:46:26.586Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:46:33.117Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69d660a213cb0/contents/media_files/screen.mp4
+[2026-04-19T04:46:33.126Z] [FFmpeg 다운로드 시도] lecture_07.mp4
+[2026-04-19T04:46:33.128Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69c3df6d3a73c=5.966667; up_last_time_69bab7436a3af=0; up_last_time_69cd13fe675d3=5.966667; _ga=GA1.1.1908604189.1776573955; up_last_time_69d660a213cb0=5.966667; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776573986$j28$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69d660a213cb0
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69d660a213cb0/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_07.mp4
+[2026-04-19T04:47:22.357Z] [성공] lecture_05.mp4 (876.78MB)
+[2026-04-19T04:47:23.717Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69df9fae64e4c ===
+[2026-04-19T04:47:23.727Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:47:30.274Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69df9fae64e4c/contents/media_files/screen.mp4
+[2026-04-19T04:47:30.281Z] [FFmpeg 다운로드 시도] lecture_08.mp4
+[2026-04-19T04:47:30.286Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; up_last_time_69cd13fe675d3=5.966667; up_last_time_69bab7436a3af=0; up_last_time_69c3df6d3a73c=5.966667; up_last_time_69df9fae64e4c=0; _ga=GA1.1.1908604189.1776573955; up_last_time_69d660a213cb0=5.966667; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776574050$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69df9fae64e4c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69df9fae64e4c/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_08.mp4
+[2026-04-19T04:47:56.312Z] [성공] lecture_07.mp4 (871.79MB)
+[2026-04-19T04:47:59.102Z] [성공] lecture_06.mp4 (866.47MB)
+[2026-04-19T04:48:27.346Z] [성공] lecture_08.mp4 (875.25MB)
+[2026-04-19T04:48:27.349Z] [검수] 3개 파일 누락 또는 손상됨.
+[2026-04-19T04:48:27.349Z] 
+=== 2차 재시도 시작 (누락: 3개) ===
+[2026-04-19T04:48:28.760Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69bab77f4a6c3 ===
+[2026-04-19T04:48:28.772Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:48:28.815Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69a8325a1debf ===
+[2026-04-19T04:48:28.818Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:48:28.901Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69b1670939a2d ===
+[2026-04-19T04:48:28.902Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:48:35.322Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab77f4a6c3/contents/media_files/screen.mp4
+[2026-04-19T04:48:35.332Z] [FFmpeg 다운로드 시도] lecture_04.mp4
+[2026-04-19T04:48:35.335Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69cd13fe675d3=5.966667; up_last_time_69bab7436a3af=0; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; up_last_time_69bab77f4a6c3=0.206362; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776574115$j52$l0$h0; _ga=GA1.1.1908604189.1776573955; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; up_last_time_69df9fae64e4c=0; up_last_time_69c3df6d3a73c=5.966667; up_last_time_69d660a213cb0=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/69bab77f4a6c3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab77f4a6c3/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_04.mp4
+[2026-04-19T04:48:38.882Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:48:38.884Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T04:48:38.884Z] [성공] 하드코딩 없는 동적 URL 조합 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:48:38.885Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:48:38.888Z] [FFmpeg 다운로드 시도] lecture_01.mp4
+[2026-04-19T04:48:38.890Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69d660a213cb0=5.966667; up_last_time_69cd13fe675d3=5.966667; up_last_time_69bab7436a3af=0; up_last_time_69df9fae64e4c=0; _ga=GA1.1.1908604189.1776573955; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; up_last_time_69c3df6d3a73c=5.966667; up_last_time_69bab77f4a6c3=0.206362; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776574115$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69a8325a1debf
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_01.mp4
+[2026-04-19T04:48:38.977Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:48:38.979Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T04:48:38.980Z] [성공] 하드코딩 없는 동적 URL 조합 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:48:38.980Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:48:38.988Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T04:48:38.990Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69d660a213cb0=5.966667; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; _ga=GA1.1.1908604189.1776573955; up_last_time_69cd13fe675d3=5.966667; up_last_time_69df9fae64e4c=0; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; up_last_time_69c3df6d3a73c=5.966667; up_last_time_69bab7436a3af=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776574115$j52$l0$h0; up_last_time_69bab77f4a6c3=0.206362
+Referer: https://kwcommons.kw.ac.kr/em/69b1670939a2d
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_02.mp4
+[2026-04-19T04:48:39.108Z] [FFmpeg 통신 에러] [https @ 0x126e17da0] HTTP error 404 Not Found
+[2026-04-19T04:48:39.108Z] [다운로드 에러] lecture_01.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4: Server returned 404 Not Found
+
+[2026-04-19T04:48:39.207Z] [FFmpeg 통신 에러] [https @ 0x13770a650] HTTP error 404 Not Found
+[2026-04-19T04:48:39.208Z] [다운로드 에러] lecture_02.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/mobile/ssmovie.mp4: Server returned 404 Not Found
+
+[2026-04-19T04:51:28.550Z] [성공] lecture_04.mp4 (515.88MB)
+[2026-04-19T04:51:28.553Z] [검수] 2개 파일 누락 또는 손상됨.
+[2026-04-19T04:51:28.553Z] 
+=== 3차 재시도 시작 (누락: 2개) ===
+[2026-04-19T04:51:29.965Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69b1670939a2d ===
+[2026-04-19T04:51:29.975Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:51:30.013Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69a8325a1debf ===
+[2026-04-19T04:51:30.014Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T04:51:36.518Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/screen.mp4
+[2026-04-19T04:51:36.528Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T04:51:36.531Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69d660a213cb0=5.966667; _ga=GA1.1.1908604189.1776573955; up_last_time_69bab7436a3af=0; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8; up_last_time_69b1670939a2d=0; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; up_last_time_69cd13fe675d3=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776574296$j53$l0$h0; up_last_time_69c3df6d3a73c=5.966667; up_last_time_69bab77f4a6c3=0.206362; up_last_time_69df9fae64e4c=0
+Referer: https://kwcommons.kw.ac.kr/em/69b1670939a2d
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_02.mp4
+[2026-04-19T04:51:40.064Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T04:51:40.065Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T04:51:40.066Z] [성공] 하드코딩 없는 동적 URL 조합 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:51:40.066Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T04:51:40.075Z] [FFmpeg 다운로드 시도] lecture_01.mp4
+[2026-04-19T04:51:40.077Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69d660a213cb0=5.966667; up_last_time_69cd13fe675d3=5.966667; up_last_time_69b1670939a2d=0; up_last_time_69c3df6d3a73c=5.966667; up_last_time_69df9fae64e4c=0; _ga=GA1.1.1908604189.1776573955; SESSION=ZDI2OWQ4NTctNTg3ZC00NDc1LTg5MTAtMzc3MjA4NGY3NzYw; up_last_time_69bab7436a3af=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776573954$o1$g1$t1776574296$j53$l0$h0; up_last_time_69bab77f4a6c3=0.206362; PHPSESSID=v24pc5ldvrsc3e9jkk914hkvi8
+Referer: https://kwcommons.kw.ac.kr/em/69a8325a1debf
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_01.mp4
+[2026-04-19T04:51:40.221Z] [FFmpeg 통신 에러] [https @ 0x15b805a60] HTTP error 404 Not Found
+[2026-04-19T04:51:40.222Z] [다운로드 에러] lecture_01.mp4: ffmpeg exited with code 1: https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/mobile/ssmovie.mp4: Server returned 404 Not Found
+
+[2026-04-19T04:52:14.762Z] [성공] lecture_02.mp4 (867.05MB)
+[2026-04-19T04:52:14.763Z] [검수] 1개 파일 누락 또는 손상됨.
+[2026-04-19T04:52:14.939Z] 
+=== [이름 변경 시작] ===
+[2026-04-19T04:52:14.940Z] [누락 확인] lecture_01.mp4 파일이 존재하지 않아 이름을 변경할 수 없습니다.
+[2026-04-19T04:52:14.940Z] [이름 변경 성공] lecture_02.mp4 -> 02_[게임영상연출]_강의_2.mp4
+[2026-04-19T04:52:14.941Z] [이름 변경 성공] lecture_03.mp4 -> 03_[게임영상연출]_강의_3.mp4
+[2026-04-19T04:52:14.941Z] [이름 변경 성공] lecture_04.mp4 -> 04_[게임영상연출]_강의_4.mp4
+[2026-04-19T04:52:14.941Z] [이름 변경 성공] lecture_05.mp4 -> 05_[게임영상연출]_강의_5.mp4
+[2026-04-19T04:52:14.941Z] [이름 변경 성공] lecture_06.mp4 -> 06_[게임영상연출]_강의_6.mp4
+[2026-04-19T04:52:14.941Z] [이름 변경 성공] lecture_07.mp4 -> 07_[게임영상연출]_강의_7.mp4
+[2026-04-19T04:52:14.942Z] [이름 변경 성공] lecture_08.mp4 -> 08_[게임영상연출]_강의_8.mp4
+[2026-04-19T05:00:11.025Z] 
+=== 1차 다운로드 시작 ===
+[2026-04-19T05:00:15.585Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69a8325a1debf ===
+[2026-04-19T05:00:15.586Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:00:15.697Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69b1670939a2d ===
+[2026-04-19T05:00:15.699Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:00:15.845Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69bab7436a3af ===
+[2026-04-19T05:00:15.856Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:00:22.394Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab7436a3af/contents/media_files/screen.mp4
+[2026-04-19T05:00:22.404Z] [FFmpeg 다운로드 시도] lecture_03.mp4
+[2026-04-19T05:00:22.511Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=YjQ4ZmI4Y2EtZjg3Mi00ODQ5LTg4MWQtZjEyYmM0OWJiMjg1; up_last_time_69bab7436a3af=5.966667; _ga=GA1.1.1451880823.1776574815; PHPSESSID=5glb1d6sut4ftki6fl9f43c43i; _ga_CYQ6ZQE3GZ=GS2.1.s1776574814$o1$g1$t1776574815$j59$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69bab7436a3af
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab7436a3af/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_03.mp4
+[2026-04-19T05:00:25.663Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T05:00:25.665Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T05:00:25.771Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T05:00:25.772Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T05:00:25.903Z] [성공] 하드코딩 없는 동적 URL 검증 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/screen.mp4
+[2026-04-19T05:00:25.903Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/screen.mp4
+[2026-04-19T05:00:25.906Z] [FFmpeg 다운로드 시도] lecture_01.mp4
+[2026-04-19T05:00:25.908Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=5glb1d6sut4ftki6fl9f43c43i; _ga=GA1.1.1451880823.1776574815; up_last_time_69bab7436a3af=5.966667; SESSION=YjQ4ZmI4Y2EtZjg3Mi00ODQ5LTg4MWQtZjEyYmM0OWJiMjg1; _ga_CYQ6ZQE3GZ=GS2.1.s1776574814$o1$g1$t1776574822$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69a8325a1debf
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69a8325a1debf/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_01.mp4
+[2026-04-19T05:00:25.920Z] [성공] 하드코딩 없는 동적 URL 검증 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/screen.mp4
+[2026-04-19T05:00:25.920Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/screen.mp4
+[2026-04-19T05:00:25.936Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T05:00:25.951Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=5glb1d6sut4ftki6fl9f43c43i; SESSION=YjQ4ZmI4Y2EtZjg3Mi00ODQ5LTg4MWQtZjEyYmM0OWJiMjg1; up_last_time_69bab7436a3af=5.966667; _ga=GA1.1.1451880823.1776574815; _ga_CYQ6ZQE3GZ=GS2.1.s1776574814$o1$g1$t1776574822$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69b1670939a2d
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69b1670939a2d/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_02.mp4
+[2026-04-19T05:00:55.923Z] [성공] lecture_03.mp4 (373.36MB)
+[2026-04-19T05:00:57.214Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69bab77f4a6c3 ===
+[2026-04-19T05:00:57.225Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:01:03.779Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab77f4a6c3/contents/media_files/screen.mp4
+[2026-04-19T05:01:03.790Z] [FFmpeg 다운로드 시도] lecture_04.mp4
+[2026-04-19T05:01:03.793Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1451880823.1776574815; SESSION=YjQ4ZmI4Y2EtZjg3Mi00ODQ5LTg4MWQtZjEyYmM0OWJiMjg1; up_last_time_69bab7436a3af=5.966667; up_last_time_69bab77f4a6c3=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776574814$o1$g1$t1776574857$j17$l0$h0; PHPSESSID=5glb1d6sut4ftki6fl9f43c43i
+Referer: https://kwcommons.kw.ac.kr/em/69bab77f4a6c3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69bab77f4a6c3/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_04.mp4
+[2026-04-19T05:01:43.078Z] [성공] lecture_01.mp4 (896.39MB)
+[2026-04-19T05:01:44.408Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69c3df6d3a73c ===
+[2026-04-19T05:01:44.421Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:01:48.987Z] [성공] lecture_04.mp4 (515.88MB)
+[2026-04-19T05:01:50.297Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69cd13fe675d3 ===
+[2026-04-19T05:01:50.312Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:01:50.964Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69c3df6d3a73c/contents/media_files/screen.mp4
+[2026-04-19T05:01:50.970Z] [FFmpeg 다운로드 시도] lecture_05.mp4
+[2026-04-19T05:01:50.976Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69bab7436a3af=5.966667; _ga=GA1.1.1451880823.1776574815; up_last_time_69c3df6d3a73c=0; up_last_time_69cd13fe675d3=0.45837; up_last_time_69bab77f4a6c3=5.966667; SESSION=YjQ4ZmI4Y2EtZjg3Mi00ODQ5LTg4MWQtZjEyYmM0OWJiMjg1; PHPSESSID=5glb1d6sut4ftki6fl9f43c43i; _ga_CYQ6ZQE3GZ=GS2.1.s1776574814$o1$g1$t1776574910$j53$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69c3df6d3a73c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69c3df6d3a73c/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_05.mp4
+[2026-04-19T05:01:56.857Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69cd13fe675d3/contents/media_files/screen.mp4
+[2026-04-19T05:01:56.863Z] [FFmpeg 다운로드 시도] lecture_06.mp4
+[2026-04-19T05:01:56.865Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69cd13fe675d3=0; up_last_time_69c3df6d3a73c=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776574814$o1$g1$t1776574916$j47$l0$h0; up_last_time_69bab77f4a6c3=5.966667; SESSION=YjQ4ZmI4Y2EtZjg3Mi00ODQ5LTg4MWQtZjEyYmM0OWJiMjg1; PHPSESSID=5glb1d6sut4ftki6fl9f43c43i; up_last_time_69bab7436a3af=5.966667; _ga=GA1.1.1451880823.1776574815
+Referer: https://kwcommons.kw.ac.kr/em/69cd13fe675d3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69cd13fe675d3/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_06.mp4
+[2026-04-19T05:02:41.263Z] [성공] lecture_02.mp4 (867.05MB)
+[2026-04-19T05:02:42.590Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69d660a213cb0 ===
+[2026-04-19T05:02:42.600Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:02:49.145Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69d660a213cb0/contents/media_files/screen.mp4
+[2026-04-19T05:02:49.152Z] [FFmpeg 다운로드 시도] lecture_07.mp4
+[2026-04-19T05:02:49.155Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69bab7436a3af=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776574814$o1$g1$t1776574968$j60$l0$h0; SESSION=YjQ4ZmI4Y2EtZjg3Mi00ODQ5LTg4MWQtZjEyYmM0OWJiMjg1; up_last_time_69cd13fe675d3=0; up_last_time_69c3df6d3a73c=0; up_last_time_69bab77f4a6c3=5.966667; up_last_time_69d660a213cb0=0; _ga=GA1.1.1451880823.1776574815; PHPSESSID=5glb1d6sut4ftki6fl9f43c43i
+Referer: https://kwcommons.kw.ac.kr/em/69d660a213cb0
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69d660a213cb0/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_07.mp4
+[2026-04-19T05:03:16.945Z] [성공] lecture_06.mp4 (866.47MB)
+[2026-04-19T05:03:18.239Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/69df9fae64e4c ===
+[2026-04-19T05:03:18.249Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:03:18.367Z] [성공] lecture_05.mp4 (876.78MB)
+[2026-04-19T05:03:24.802Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/69df9fae64e4c/contents/media_files/screen.mp4
+[2026-04-19T05:03:24.809Z] [FFmpeg 다운로드 시도] lecture_08.mp4
+[2026-04-19T05:03:24.812Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_69c3df6d3a73c=0; up_last_time_69bab77f4a6c3=5.966667; PHPSESSID=5glb1d6sut4ftki6fl9f43c43i; up_last_time_69cd13fe675d3=0; _ga=GA1.1.1451880823.1776574815; up_last_time_69bab7436a3af=5.966667; SESSION=YjQ4ZmI4Y2EtZjg3Mi00ODQ5LTg4MWQtZjEyYmM0OWJiMjg1; up_last_time_69d660a213cb0=0; up_last_time_69df9fae64e4c=0; _ga_CYQ6ZQE3GZ=GS2.1.s1776574814$o1$g1$t1776575004$j24$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/69df9fae64e4c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/69df9fae64e4c/contents/media_files/screen.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/lecture_08.mp4
+[2026-04-19T05:04:14.700Z] [성공] lecture_07.mp4 (871.79MB)
+[2026-04-19T05:04:23.340Z] [성공] lecture_08.mp4 (875.25MB)
+[2026-04-19T05:04:23.504Z] 
+=== [이름 변경 시작] ===
+[2026-04-19T05:04:23.504Z] [이름 변경 성공] lecture_01.mp4 -> 01_[게임영상연출]_강의_1.mp4
+[2026-04-19T05:04:23.524Z] [이름 변경 성공] lecture_02.mp4 -> 02_[게임영상연출]_강의_2.mp4
+[2026-04-19T05:04:23.582Z] [이름 변경 성공] lecture_03.mp4 -> 03_[게임영상연출]_강의_3.mp4
+[2026-04-19T05:04:23.595Z] [이름 변경 성공] lecture_04.mp4 -> 04_[게임영상연출]_강의_4.mp4
+[2026-04-19T05:04:23.651Z] [이름 변경 성공] lecture_05.mp4 -> 05_[게임영상연출]_강의_5.mp4
+[2026-04-19T05:04:23.698Z] [이름 변경 성공] lecture_06.mp4 -> 06_[게임영상연출]_강의_6.mp4
+[2026-04-19T05:04:23.730Z] [이름 변경 성공] lecture_07.mp4 -> 07_[게임영상연출]_강의_7.mp4
+[2026-04-19T05:04:23.759Z] [이름 변경 성공] lecture_08.mp4 -> 08_[게임영상연출]_강의_8.mp4
+[2026-04-19T05:04:23.759Z] 
+=== [MP3 변환 시작] ===
+[2026-04-19T05:07:17.666Z] 
+=== 1차 다운로드 시작 ===
+[2026-04-19T05:07:21.402Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ca7de16eceb ===
+[2026-04-19T05:07:21.403Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/679192d933666 ===
+[2026-04-19T05:07:21.404Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:07:21.405Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:07:21.497Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919529bc743 ===
+[2026-04-19T05:07:21.508Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:07:28.559Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:07:28.573Z] [FFmpeg 다운로드 시도] lecture_03.mp4
+[2026-04-19T05:07:28.611Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1351963475.1776575241; up_last_time_67919529bc743=5.966667; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575241$j59$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67919529bc743
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919529bc743/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_03.mp4
+[2026-04-19T05:07:31.478Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T05:07:31.482Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T05:07:31.485Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T05:07:31.522Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T05:07:31.566Z] [성공] 하드코딩 없는 동적 URL 검증 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:07:31.566Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:07:31.567Z] [성공] 하드코딩 없는 동적 URL 검증 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:07:31.567Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:07:31.570Z] [FFmpeg 다운로드 시도] lecture_01.mp4
+[2026-04-19T05:07:31.572Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; _ga=GA1.1.1351963475.1776575241; up_last_time_67919529bc743=5.966667; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575248$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67ca7de16eceb
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ca7de16eceb/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_01.mp4
+[2026-04-19T05:07:31.583Z] [FFmpeg 다운로드 시도] lecture_02.mp4
+[2026-04-19T05:07:31.585Z] [FFmpeg Command] ffmpeg -headers Cookie: PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; _ga=GA1.1.1351963475.1776575241; up_last_time_67919529bc743=5.966667; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575248$j52$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/679192d933666
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/679192d933666/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_02.mp4
+[2026-04-19T05:08:11.000Z] [성공] lecture_01.mp4 (456.80MB)
+[2026-04-19T05:08:12.255Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67919f52469f3 ===
+[2026-04-19T05:08:12.266Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:08:13.275Z] [성공] lecture_02.mp4 (515.67MB)
+[2026-04-19T05:08:14.359Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6791a18327f8e ===
+[2026-04-19T05:08:14.370Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:08:18.800Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:08:18.807Z] [FFmpeg 다운로드 시도] lecture_04.mp4
+[2026-04-19T05:08:18.811Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575294$j6$l0$h0; up_last_time_67919f52469f3=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_6791a18327f8e=4.197326; _ga=GA1.1.1351963475.1776575241; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc
+Referer: https://kwcommons.kw.ac.kr/em/67919f52469f3
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67919f52469f3/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_04.mp4
+[2026-04-19T05:08:20.911Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:08:20.923Z] [FFmpeg 다운로드 시도] lecture_05.mp4
+[2026-04-19T05:08:20.926Z] [FFmpeg Command] ffmpeg -headers Cookie: SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575298$j2$l0$h0; up_last_time_67919f52469f3=5.966667; _ga=GA1.1.1351963475.1776575241; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc
+Referer: https://kwcommons.kw.ac.kr/em/6791a18327f8e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6791a18327f8e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_05.mp4
+[2026-04-19T05:09:11.146Z] [성공] lecture_04.mp4 (584.18MB)
+[2026-04-19T05:09:12.418Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e56214636 ===
+[2026-04-19T05:09:12.429Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:09:18.968Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:09:18.975Z] [FFmpeg 다운로드 시도] lecture_06.mp4
+[2026-04-19T05:09:18.978Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1351963475.1776575241; up_last_time_67a2e56214636=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_67919f52469f3=5.966667; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575358$j2$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67a2e56214636
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e56214636/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_06.mp4
+[2026-04-19T05:09:20.413Z] [성공] lecture_05.mp4 (823.23MB)
+[2026-04-19T05:09:22.103Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a2e65511153 ===
+[2026-04-19T05:09:22.114Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:09:28.663Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:09:28.678Z] [FFmpeg 다운로드 시도] lecture_07.mp4
+[2026-04-19T05:09:28.681Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1351963475.1776575241; up_last_time_67919529bc743=5.966667; up_last_time_67919f52469f3=5.966667; up_last_time_67a2e65511153=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575362$j59$l0$h0; up_last_time_67a2e56214636=0; up_last_time_6791a18327f8e=5.966667; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc
+Referer: https://kwcommons.kw.ac.kr/em/67a2e65511153
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a2e65511153/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_07.mp4
+[2026-04-19T05:10:09.378Z] [성공] lecture_07.mp4 (475.81MB)
+[2026-04-19T05:10:10.621Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67a970ad52799 ===
+[2026-04-19T05:10:10.633Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:10:14.071Z] [성공] lecture_06.mp4 (702.78MB)
+[2026-04-19T05:10:15.452Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67abe73c69f85 ===
+[2026-04-19T05:10:15.463Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:10:17.169Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:10:17.174Z] [FFmpeg 다운로드 시도] lecture_08.mp4
+[2026-04-19T05:10:17.176Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga=GA1.1.1351963475.1776575241; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; up_last_time_6791a18327f8e=5.966667; up_last_time_67a2e65511153=5.966667; up_last_time_67abe73c69f85=1.54662; up_last_time_67a2e56214636=0; up_last_time_67919f52469f3=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_67a970ad52799=0.011685; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575417$j4$l0$h0
+Referer: https://kwcommons.kw.ac.kr/em/67a970ad52799
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67a970ad52799/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_08.mp4
+[2026-04-19T05:10:21.991Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:10:22.000Z] [FFmpeg 다운로드 시도] lecture_09.mp4
+[2026-04-19T05:10:22.002Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_6791a18327f8e=5.966667; up_last_time_67919f52469f3=5.966667; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; _ga=GA1.1.1351963475.1776575241; up_last_time_67a2e56214636=0; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575417$j4$l0$h0; up_last_time_67919529bc743=5.966667; up_last_time_67a2e65511153=5.966667; up_last_time_67a970ad52799=0.011685; up_last_time_67abe73c69f85=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/67abe73c69f85
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67abe73c69f85/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_09.mp4
+[2026-04-19T05:11:07.840Z] [성공] lecture_08.mp4 (634.37MB)
+[2026-04-19T05:11:08.324Z] [성공] lecture_09.mp4 (545.44MB)
+[2026-04-19T05:11:09.231Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/67ac3bd574f7e ===
+[2026-04-19T05:11:09.236Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:11:09.377Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/682fc1246a2b2 ===
+[2026-04-19T05:11:09.388Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:11:15.926Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:11:15.934Z] [FFmpeg 다운로드 시도] lecture_11.mp4
+[2026-04-19T05:11:15.936Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e56214636=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_67919f52469f3=5.966667; up_last_time_67a2e65511153=5.966667; _ga=GA1.1.1351963475.1776575241; up_last_time_682fc1246a2b2=0; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; up_last_time_67abe73c69f85=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575475$j6$l0$h0; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; up_last_time_67a970ad52799=0.011685
+Referer: https://kwcommons.kw.ac.kr/em/682fc1246a2b2
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/682fc1246a2b2/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_11.mp4
+[2026-04-19T05:11:19.319Z] [경고] 네트워크 스니핑 실패. DOM 내부 변수 파싱 시도...
+[2026-04-19T05:11:19.320Z] [경고] DOM 변수 스니핑 실패. 동적 메타 데이터 기반 경로 추론 시도...
+[2026-04-19T05:11:19.368Z] [성공] 하드코딩 없는 동적 URL 검증 완료: https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:11:19.368Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:11:19.379Z] [FFmpeg 다운로드 시도] lecture_10.mp4
+[2026-04-19T05:11:19.381Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_67a2e65511153=5.966667; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; up_last_time_682fc1246a2b2=0; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; up_last_time_67a970ad52799=0.011685; up_last_time_67abe73c69f85=5.966667; _ga=GA1.1.1351963475.1776575241; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575476$j5$l0$h0; up_last_time_67919f52469f3=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_6791a18327f8e=5.966667; up_last_time_67a2e56214636=0
+Referer: https://kwcommons.kw.ac.kr/em/67ac3bd574f7e
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/67ac3bd574f7e/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_10.mp4
+[2026-04-19T05:11:47.950Z] [성공] lecture_11.mp4 (648.28MB)
+[2026-04-19T05:11:49.458Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/6835585b74e7c ===
+[2026-04-19T05:11:49.470Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:11:56.024Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:11:56.033Z] [FFmpeg 다운로드 시도] lecture_12.mp4
+[2026-04-19T05:11:56.035Z] [FFmpeg Command] ffmpeg -headers Cookie: up_last_time_682fc1246a2b2=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_67919f52469f3=5.966667; _ga=GA1.1.1351963475.1776575241; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; up_last_time_67a2e56214636=0; up_last_time_67abe73c69f85=5.966667; up_last_time_67a970ad52799=0.011685; up_last_time_6835585b74e7c=5.966667; _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575509$j59$l0$h0; up_last_time_67a2e65511153=5.966667; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4
+Referer: https://kwcommons.kw.ac.kr/em/6835585b74e7c
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/6835585b74e7c/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_12.mp4
+[2026-04-19T05:12:34.835Z] [성공] lecture_03.mp4 (585.13MB)
+[2026-04-19T05:12:35.889Z] 
+=== [미디어 추출 시도] https://kwcommons.kw.ac.kr/em/683fddcc109a6 ===
+[2026-04-19T05:12:35.900Z] [액션] 플레이어 강제 재생 이벤트 트리거됨
+[2026-04-19T05:12:42.448Z] [최종 스트림 URL] https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4
+[2026-04-19T05:12:42.454Z] [FFmpeg 다운로드 시도] lecture_13.mp4
+[2026-04-19T05:12:42.456Z] [FFmpeg Command] ffmpeg -headers Cookie: _ga_CYQ6ZQE3GZ=GS2.1.s1776575240$o1$g1$t1776575562$j6$l0$h0; _ga=GA1.1.1351963475.1776575241; up_last_time_67919f52469f3=5.966667; up_last_time_67a2e65511153=5.966667; up_last_time_682fc1246a2b2=0; SESSION=MDgyNGVmM2QtNDFkOC00NjdhLWFkN2UtN2VjMDdkNzlhNTk4; up_last_time_67abe73c69f85=5.966667; up_last_time_67a2e56214636=0; up_last_time_6791a18327f8e=5.966667; up_last_time_67919529bc743=5.966667; up_last_time_683fddcc109a6=0; PHPSESSID=4m0b47get1pj8cstl7n77kc4oc; up_last_time_67a970ad52799=0.011685; up_last_time_6835585b74e7c=5.966667
+Referer: https://kwcommons.kw.ac.kr/em/683fddcc109a6
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+ -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 -loglevel debug -i https://kwcommons.kw.ac.kr/contents5/KW10000001/683fddcc109a6/contents/media_files/mobile/ssmovie.mp4 -y -c copy -bsf:a aac_adtstoasc /Users/woodenshield/Downloads/downloads/downloads/downloads/lecture_13.mp4
+[2026-04-19T05:13:20.030Z] [성공] lecture_13.mp4 (679.02MB)
+[2026-04-19T05:15:41.548Z] [성공] lecture_12.mp4 (642.83MB)
+[2026-04-19T05:16:06.253Z] [성공] lecture_10.mp4 (595.33MB)
+[2026-04-19T05:16:06.399Z] 
+=== [이름 변경 시작] ===
+[2026-04-19T05:16:06.400Z] [이름 변경 성공] lecture_01.mp4 -> 01_[행복한커플그리고가족]_강의_1.mp4
+[2026-04-19T05:16:06.400Z] [이름 변경 성공] lecture_02.mp4 -> 02_[행복한커플그리고가족]_강의_2.mp4
+[2026-04-19T05:16:06.400Z] [이름 변경 성공] lecture_03.mp4 -> 03_[행복한커플그리고가족]_강의_3.mp4
+[2026-04-19T05:16:06.400Z] [이름 변경 성공] lecture_04.mp4 -> 04_[행복한커플그리고가족]_강의_4.mp4
+[2026-04-19T05:16:06.400Z] [이름 변경 성공] lecture_05.mp4 -> 05_[행복한커플그리고가족]_강의_5.mp4
+[2026-04-19T05:16:06.401Z] [이름 변경 성공] lecture_06.mp4 -> 06_[행복한커플그리고가족]_강의_6.mp4
+[2026-04-19T05:16:06.401Z] [이름 변경 성공] lecture_07.mp4 -> 07_[행복한커플그리고가족]_강의_7.mp4
+[2026-04-19T05:16:06.401Z] [이름 변경 성공] lecture_08.mp4 -> 08_[행복한커플그리고가족]_강의_8.mp4
+[2026-04-19T05:16:06.401Z] [이름 변경 성공] lecture_09.mp4 -> 09_[행복한커플그리고가족]_강의_9.mp4
+[2026-04-19T05:16:06.401Z] [이름 변경 성공] lecture_10.mp4 -> 10_[행복한커플그리고가족]_강의_10.mp4
+[2026-04-19T05:16:06.402Z] [이름 변경 성공] lecture_11.mp4 -> 11_[행복한커플그리고가족]_강의_11.mp4
+[2026-04-19T05:16:06.402Z] [이름 변경 성공] lecture_12.mp4 -> 12_[행복한커플그리고가족]_강의_12.mp4
+[2026-04-19T05:16:06.402Z] [이름 변경 성공] lecture_13.mp4 -> 13_[행복한커플그리고가족]_강의_13.mp4
+[2026-05-12T10:57:35.802Z] [RAW JSON Sample] {
+  "userId": "2025903018UA",
+  "grcode": "N000003",
+  "subj": "U2026158240000011",
+  "year": "2026",
+  "hakgi": "1",
+  "bunban": "01",
+  "module": "01",
+  "lesson": "001",
+  "sdesc": "1주차 / 사랑 결혼 부모됨의 이해",
+  "evltnSe": "lesson",
+  "sbjt": "1주차 / 사랑 결혼 부모됨의 이해",
+  "rcognTime": "78",
+  "weeklyseq": 1,
+  "sdate": "202603070000",
+  "edate": "202603112359",
+  "today": "202605121957",
+  "startDate": "2026-03-07 00:00",
+  "endDate": "2026-03-11 23:59",
+  "types": "C",
+  "oid": "C000159444",
+  "connYn": "Y",
+  "ispreview": "N",
+  "isonoff": "ON",
+  "ptype": "L",
+  "pcond1": null,
+  "ptime": "78",
+  "pcond2": null,
+  "totalTime": "78",
+  "bunbanroom": null,
+  "sdate2": null,
+  "edate2": null,
+  "sdateY": "20260307",
+  "sdateH": "00",
+  "sdateM": "00",
+  "edateY": "20260311",
+  "edateH": "23",
+  "edateM": "59",
+  "lrnPd": "2026-03-07 00:00 ~ 2026-03-11 23:59",
+  "starting": "https://kwcommons.kw.ac.kr/em/67ca7de16eceb",
+  "width": 9999,
+  "height": 9999,
+  "learnTime": "78",
+  "prog": 100,
+  "firstEdu": "2026-03-08 19:05",
+  "firstEnd": "2026-03-08 20:23",
+  "achivTime": "78",
+  "weekNo": 1,
+  "moduletitle": "1주차 / 사랑-결혼-부모됨의 의미",
+  "totRcognTime": 78,
+  "totAchivTime": 78
+}

@@ -3,6 +3,7 @@ import {
 	downloadVideos,
 	getClassContents,
 	getOnlineClassList,
+    getLectureList,
     VideoInfo,
 } from './browser';
 
@@ -35,6 +36,7 @@ export default class BridgeHandler
         const channels = [
             'get-online-class-list',
             'get-class-contents',
+            'get-lecture-list',
             'select-download-dir',
             'download-videos',
             'cancel-download'
@@ -54,6 +56,15 @@ export default class BridgeHandler
             'get-class-contents',
             (_, id: string, pw: string, subjectName: string) =>
                 getClassContents(id, pw, subjectName),
+        );
+
+        ipcMain.handle(
+            'get-lecture-list',
+            (_, id: string, pw: string, subjectName: string) =>
+            {
+                console.log(`[Bridge] Invoking getLectureList for: ${subjectName}`);
+                return getLectureList(id, pw, subjectName);
+            }
         );
 
         ipcMain.handle('select-download-dir', async () =>
@@ -79,7 +90,7 @@ export default class BridgeHandler
 
         ipcMain.handle(
             'download-videos',
-            async (_, videoInfos: VideoInfo[], downloadDir: string, options?: { shouldConvert?: boolean }) =>
+            async (_, videoInfos: any[], downloadDir: string, options?: { shouldConvert?: boolean; id?: string; pw?: string; subjectName?: string }) =>
             {
                 this.abortController = new AbortController();
                 try

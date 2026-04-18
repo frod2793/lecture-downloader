@@ -1,7 +1,7 @@
 {
 	"name": "online-class-downloader",
 	"productName": "online-class-downloader",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "My Electron application description",
 	"main": ".vite/build/main.js",
 	"scripts": {
@@ -22,6 +22,15 @@
 		"asarUnpack": [
 			"node_modules/@ffmpeg-installer/**",
 			"node_modules/@ffprobe-installer/**"
+		],
+		"extraResources": [
+			{
+				"from": "bin",
+				"to": "bin",
+				"filter": [
+					"**/*"
+				]
+			}
 		]
 	},
 	"keywords": [],
