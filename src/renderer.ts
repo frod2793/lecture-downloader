@@ -1,12 +1,14 @@
 import './index.css';
-import { OnlineClassDTO } from './models/OnlineClassDTO';
-import { LectureMetadataDTO } from './models/LectureMetadataDTO';
+import type { OnlineClassDTO } from './models/OnlineClassDTO';
+import type { LectureMetadataDTO } from './models/LectureMetadataDTO';
+import type { DownloadResultDTO } from './models/DownloadResultDTO';
 import { LoginViewModel } from './viewmodels/LoginViewModel';
 import { DownloadViewModel } from './viewmodels/DownloadViewModel';
 import { LectureSelectorViewModel } from './viewmodels/LectureSelectorViewModel';
 import { LogView } from './views/LogView';
 import { ProgressView } from './views/ProgressView';
 import { LectureListView } from './views/LectureListView';
+import { handleDownloadResult } from './downloadResultHandler';
 
 /**
  * 전역 브리지 인터페이스 정의
@@ -21,7 +23,7 @@ declare global {
                 lectures: LectureMetadataDTO[],
                 downloadDir: string,
                 options?: { shouldConvert?: boolean; id?: string; pw?: string; subjectName?: string }
-            ) => Promise<void>;
+            ) => Promise<DownloadResultDTO>;
             onDownloadProgress: (
                 callback: (status: string, progress: number, individual?: { index: number; fileName: string; progress: number, eta?: number, totalEta?: number }) => void,
             ) => void;
@@ -209,8 +211,16 @@ class App {
     }
 
     private async startDownloadSequence(id: string, pw: string, subjectName: string) {
+        if (this.downloadVM.isDownloading) {
+            this.logView.addLog('이미 다운로드가 진행 중입니다.', 'warning');
+            return;
+        }
+
         const selected = this.lectureSelectorVM.getSelectedLectures();
         if (selected.length === 0) return;
+
+        const downloadBtn = document.querySelector('#start-download-btn') as HTMLButtonElement | null;
+        if (downloadBtn) downloadBtn.disabled = true;
 
         try {
             this.logView.addLog(`${subjectName} 다운로드 시작 (강의 ${selected.length}개)`, 'info');
@@ -221,7 +231,7 @@ class App {
             this.progressView.reset();
             this.updateGlobalProgress('준비 중...', 0);
 
-            await this.downloadVM.startDownload(
+            const result = await this.downloadVM.startDownload(
                 selected,
                 this.elements.convertMp3Checkbox.checked,
                 id,
@@ -229,8 +239,14 @@ class App {
                 subjectName
             );
 
-            this.logView.addLog('모든 다운로드 및 변환 작업 완료', 'info');
-            alert('모든 작업이 완료되었습니다.');
+            handleDownloadResult(result, {
+                onLog: (msg, type) => this.logView.addLog(msg, type),
+                onProgressUpdate: (status, progress) => this.updateGlobalProgress(status, progress),
+                onAlert: (msg) => alert(msg),
+                onContainerVisibility: (visible) => {
+                    this.elements.progressContainer.style.display = visible ? 'block' : 'none';
+                },
+            });
         } catch (err) {
             const errMsg = err instanceof Error ? err.message : 'Unknown error';
             this.logView.addLog(`다운로드 오류: ${errMsg}`, 'error');
@@ -238,8 +254,10 @@ class App {
                 alert(`오류 발생: ${errMsg}`);
             }
         } finally {
-            this.elements.progressContainer.style.display = 'none';
             this.elements.stopBtn.disabled = true;
+            if (downloadBtn) {
+                downloadBtn.disabled = this.lectureSelectorVM.getSelectionCount() === 0;
+            }
         }
     }
 

@@ -420,6 +420,10 @@ tr:hover td {
 	color: #fb7185; /* rose 400 */
 }
 
+.log-msg-warning {
+	color: #fbbf24; /* amber 400 */
+}
+
 /* Scrollbar styling for log-view */
 .log-view::-webkit-scrollbar {
 	width: 8px;

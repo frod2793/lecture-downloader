@@ -1,3 +1,5 @@
+import type { DownloadResultDTO, DownloadResultItemDTO } from './models/DownloadResultDTO';
+export type { DownloadResultDTO, DownloadResultItemDTO } from './models/DownloadResultDTO';
 import ffmpeg from 'fluent-ffmpeg';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +24,27 @@ export interface LectureMetadataDTO
     index: number;
 }
 
+type VideoUrlExtractionResult = { videoUrl: string; cookies: string; headers: Record<string, string> } | null | void;
+type DownloadPage = { close: () => Promise<void> };
+type DownloadBrowser = { newPage: () => Promise<DownloadPage>; close: () => Promise<void> };
+
+export interface DownloadRuntimeDependencies
+{
+    launch: (...args: Parameters<typeof launch>) => Promise<DownloadBrowser>;
+    loginAndNavigate: (page: unknown, id: string, pw: string) => Promise<void>;
+    fetchRealVideoUrl: (page: unknown, contentPageUrl: string, debugLogPath?: string, signal?: AbortSignal) => Promise<VideoUrlExtractionResult>;
+    createFfmpeg: (input: string) => ReturnType<typeof ffmpeg>;
+}
+
+export interface DownloadVideoOptions
+{
+    shouldConvert?: boolean;
+    id?: string;
+    pw?: string;
+    subjectName?: string;
+    deps?: Partial<DownloadRuntimeDependencies>;
+}
+
 const appendDebugLog = (logPath: string | undefined, message: string) => {
     if (!logPath) return;
     try {
@@ -37,7 +60,7 @@ const appendDebugLog = (logPath: string | undefined, message: string) => {
 const loginAndNavigate = async (page: Page, id: string, pw: string) =>
 {
     await page.goto('https://klas.kw.ac.kr');
-    
+
     if (page.url().includes('/std/cmn/frame/Frame.do')) return;
 
     await page.type('#loginId', id);
@@ -103,7 +126,8 @@ const onlineContentList = async (
 const fetchRealVideoUrl = async (
     page: Page,
     contentPageUrl: string,
-    debugLogPath?: string
+    debugLogPath?: string,
+    signal?: AbortSignal,
 ): Promise<{ videoUrl: string; cookies: string; headers: Record<string, string> } | null> =>
 {
     let discoveredUrl: string | null = null;
@@ -127,15 +151,16 @@ const fetchRealVideoUrl = async (
                 discoveredHeaders = request.headers();
             }
         }
-        
+
         // continue 호출 중 발생할 수 있는 에러를 catch하여 Unhandled Rejection 방지
-        request.continue().catch(() => {});
+        request.continue().catch(() => undefined);
     };
     page.on('request', requestHandler);
 
     try
     {
-        await page.goto(contentPageUrl, { waitUntil: 'networkidle2', timeout: 30000 });
+        if (signal?.aborted) throw new Error('Aborted');
+        await page.goto(contentPageUrl, { waitUntil: 'networkidle2', timeout: 30000, signal });
         appendDebugLog(debugLogPath, `\n=== [미디어 추출 시도] ${contentPageUrl} ===`);
 
         // 1. 페이지 내부에 iframe이 있다면 iframe 안으로 포커스 전환 시도
@@ -146,10 +171,10 @@ const fetchRealVideoUrl = async (
         // 2. 재생 버튼(오버레이)이 존재하면 강제 클릭하여 스트림 로딩 유발
         try {
             await targetFrame.evaluate(() => {
-                const playBtn = document.querySelector('.vjs-big-play-button') as HTMLElement 
+                const playBtn = document.querySelector('.vjs-big-play-button') as HTMLElement
                              || document.querySelector('.vc-front-screen-play-btn') as HTMLElement;
                 if (playBtn) playBtn.click();
-                
+
                 // 만약 html5 비디오 태그가 있다면 강제 재생 시도
                 const videoTag = document.querySelector('video') as HTMLVideoElement;
                 if (videoTag && videoTag.paused) {
@@ -165,7 +190,22 @@ const fetchRealVideoUrl = async (
         let retry = 0;
         while (!discoveredUrl && retry < 20) // 10초 대기
         {
-            await new Promise(res => setTimeout(res, 500));
+            await new Promise<void>((resolve, reject) => {
+                const onAbort = () => {
+                    cleanup();
+                    reject(new Error('Aborted'));
+                };
+                const cleanup = () => {
+                    clearTimeout(timer);
+                    signal?.removeEventListener('abort', onAbort);
+                };
+                const timer = setTimeout(() => {
+                    cleanup();
+                    resolve();
+                }, 500);
+                signal?.addEventListener('abort', onAbort, { once: true });
+                if (signal?.aborted) onAbort();
+            });
             retry++;
         }
 
@@ -176,7 +216,7 @@ const fetchRealVideoUrl = async (
                 // Commons 시스템에 자주 쓰이는 전역 객체 확인
                 if ((window as any).Viewer?.videoInfo?.mediaUrl) return (window as any).Viewer.videoInfo.mediaUrl;
                 if ((window as any).PlayerConfig?.mediaUrl) return (window as any).PlayerConfig.mediaUrl;
-                
+
                 // 페이지 내의 소스코드(스크립트 내용)를 뒤져서 mp4/m3u8 추출
                 const scripts = Array.from(document.querySelectorAll('script'));
                 for (const script of scripts) {
@@ -201,7 +241,7 @@ const fetchRealVideoUrl = async (
                 const basePathMatch = await page.evaluate(() => {
                     const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
                     if (!ogImage) return null;
-                    const match = ogImage.match(/(https?:\/\/[^\/]+\/contents\d*\/[^\/]+\/[^\/]+\/contents\/)/);
+                    const match = ogImage.match(/(https?:\/\/[^/]+\/contents\d*\/[^/]+\/[^/]+\/contents\/)/);
                     return match ? match[1] : null;
                 });
 
@@ -214,18 +254,20 @@ const fetchRealVideoUrl = async (
                     ];
 
                     for (const url of candidates) {
+                        if (signal?.aborted) throw new Error('Aborted');
                         try {
-                            const res = await fetch(url, { method: 'HEAD' });
+                            const res = await fetch(url, { method: 'HEAD', signal });
                             if (res.ok) {
                                 discoveredUrl = url;
                                 appendDebugLog(debugLogPath, `[성공] 하드코딩 없는 동적 URL 검증 완료: ${discoveredUrl}`);
                                 break;
                             }
                         } catch (e) {
-                            // fetch 에러 무시
+                            if (signal?.aborted) throw new Error('Aborted');
                         }
+                        if (signal?.aborted) throw new Error('Aborted');
                     }
-                    
+
                     // HEAD 요청이 실패(CORS, 방화벽 등)했을 수도 있으므로, 못 찾았다면 첫번째를 기본값으로 지정
                     if (!discoveredUrl) {
                         discoveredUrl = candidates[0];
@@ -247,8 +289,8 @@ const fetchRealVideoUrl = async (
         const rawCookies = await page.cookies();
         const cookies = rawCookies.map((c) => `${c.name}=${c.value}`).join('; ');
 
-        return { 
-            videoUrl: discoveredUrl, 
+        return {
+            videoUrl: discoveredUrl,
             cookies,
             headers: discoveredHeaders || {} // DOM 추출 시 헤더가 없을 수 있음
         };
@@ -262,7 +304,7 @@ const fetchRealVideoUrl = async (
     {
         page.off('request', requestHandler);
         // 인터셉션 해제 시에도 안전하게 처리
-        await page.setRequestInterception(false).catch(() => {});
+        await page.setRequestInterception(false).catch(() => undefined);
     }
 };
 
@@ -270,24 +312,58 @@ const fetchRealVideoUrl = async (
  * 임시 파일명 생성 (Senior Dev Rule: Consistency)
  * lecture_01.mp4, lecture_02.mp4 ...
  */
-const getTempFileName = (index: number): string => 
+const getTempFileName = (index: number): string =>
 {
     return `lecture_${String(index + 1).padStart(2, '0')}.mp4`;
 };
 
 /**
- * 다운로드 파일 검증 (파일 존재 여부 및 최소 크기 체크)
+ * 고유 파일 경로 생성 (기존 결과 충돌 시 숫자 접미사로 보존)
  */
-const validateDownload = (filePath: string): boolean =>
+export const getUniqueFilePath = (dir: string, baseName: string, ext: string): string =>
+{
+    let targetPath = path.join(dir, `${baseName}${ext}`);
+    let counter = 1;
+    while (fs.existsSync(targetPath))
+    {
+        targetPath = path.join(dir, `${baseName} (${counter})${ext}`);
+        counter++;
+    }
+    return targetPath;
+};
+
+/**
+ * 다운로드 파일 검증 (파일 존재 여부, ffprobe 메타데이터 및 스트림 검사)
+ */
+export const validateDownload = async (filePath: string): Promise<boolean> =>
 {
     try
     {
         if (!fs.existsSync(filePath)) return false;
         const stats = fs.statSync(filePath);
-        const fileSizeInMB = stats.size / (1024 * 1024);
-        return fileSizeInMB >= 5.0; // 5MB 미만은 누락으로 간주
+        if (stats.size <= 0) return false;
+
+        return await new Promise<boolean>((resolve) =>
+        {
+            ffmpeg.ffprobe(filePath, (err, metadata) =>
+            {
+                if (err)
+                {
+                    return resolve(false);
+                }
+                const hasMediaStream = metadata?.streams?.some(
+                    (s) => s.codec_type === 'video' || s.codec_type === 'audio'
+                );
+                const duration = metadata?.format?.duration;
+                if (hasMediaStream && duration && Number(duration) > 0)
+                {
+                    return resolve(true);
+                }
+                return resolve(false);
+            });
+        });
     }
-    catch (e)
+    catch
     {
         return false;
     }
@@ -300,16 +376,17 @@ const downloadVideo = async (
     downloadDir: string,
     signal?: AbortSignal,
     onProgress?: (percent: number, debugMsg?: string, eta?: number) => void,
+    createFfmpeg: (input: string) => ReturnType<typeof ffmpeg> = ffmpeg,
 ) =>
 {
     const startTime = Date.now();
     const fileName = getTempFileName(index);
     const outputPath = path.join(downloadDir, fileName);
-    let ffmpegLog = ''; 
+    let ffmpegLog = '';
 
-    return new Promise((resolve, reject) =>
+    return new Promise<{ success: boolean; path?: string; file: string }>((resolve) =>
     {
-        if (signal?.aborted) return reject(new Error('Aborted'));
+        if (signal?.aborted) return resolve({ success: false, file: fileName });
 
         const mergedHeaders = {
             'Cookie': videoInfo.cookies,
@@ -322,10 +399,10 @@ const downloadVideo = async (
             .join('\r\n') + '\r\n';
 
         appendDebugLog(videoInfo.debugLogPath, `[FFmpeg 다운로드 시도] ${fileName}`);
-        
+
         if (onProgress) onProgress(0, `다운로드 시도: ${fileName}`);
 
-        const command = ffmpeg(videoInfo.videoUrl)
+        const command: ReturnType<typeof ffmpeg> = createFfmpeg(videoInfo.videoUrl)
             .inputOptions([
                 '-headers', headerString,
                 '-reconnect', '1',
@@ -338,7 +415,7 @@ const downloadVideo = async (
                 '-bsf:a', 'aac_adtstoasc'
             ])
             .on('start', (cmdLine) => appendDebugLog(videoInfo.debugLogPath, `[FFmpeg Command] ${cmdLine}`))
-            .on('stderr', (stderrLine) => 
+            .on('stderr', (stderrLine) =>
             {
                 ffmpegLog += stderrLine + '\n';
                 if (stderrLine.includes('HTTP error') || stderrLine.includes('Forbidden')) {
@@ -358,31 +435,48 @@ const downloadVideo = async (
                     onProgress(percent, undefined, eta);
                 }
             })
-            .on('end', () =>
+            .on('end', async () =>
             {
-                if (validateDownload(outputPath))
+                if (settled) return;
+                const isValid = await validateDownload(outputPath);
+                if (isValid)
                 {
                     const stats = fs.statSync(outputPath);
                     const fileSizeInMB = stats.size / (1024 * 1024);
                     appendDebugLog(videoInfo.debugLogPath, `[성공] ${fileName} (${fileSizeInMB.toFixed(2)}MB)`);
-                    resolve({ success: true, path: outputPath, file: fileName });
+                    settle({ success: true, path: outputPath, file: fileName });
                 }
                 else
                 {
                     const fileSizeInMB = fs.existsSync(outputPath) ? fs.statSync(outputPath).size / (1024 * 1024) : 0;
                     appendDebugLog(videoInfo.debugLogPath, `[검증 실패] ${fileName} 파일이 부적절함 (${fileSizeInMB.toFixed(2)}MB).`);
                     if (onProgress) onProgress(0, `오류: 비정상 파일(${fileSizeInMB.toFixed(2)}MB)`);
-                    resolve({ success: false, file: fileName });
+                    settle({ success: false, file: fileName });
                 }
             })
             .on('error', (err) =>
             {
                 appendDebugLog(videoInfo.debugLogPath, `[다운로드 에러] ${fileName}: ${err.message}`);
                 if (onProgress) onProgress(0, `오류: ${fileName} - ${err.message}`);
-                resolve({ success: false, file: fileName });
+                settle({ success: false, file: fileName });
             });
 
-        if (signal) signal.addEventListener('abort', () => command.kill('SIGKILL'));
+        let settled = false;
+        let killed = false;
+        const cleanup = () => signal?.removeEventListener('abort', onAbort);
+        const settle = (result: { success: boolean; path?: string; file: string }) => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            resolve(result);
+        };
+        const onAbort = () => {
+            if (settled || killed) return;
+            killed = true;
+            command.kill('SIGKILL');
+        };
+
+        signal?.addEventListener('abort', onAbort);
 
         command.save(outputPath);
     });
@@ -394,6 +488,7 @@ const convertToMp3 = (
     convertedDir: string,
     signal?: AbortSignal,
     onProgress?: (percent: number) => void,
+    createFfmpeg: (input: string) => ReturnType<typeof ffmpeg> = ffmpeg,
 ) =>
 {
     return new Promise((resolve, reject) =>
@@ -401,23 +496,45 @@ const convertToMp3 = (
         if (signal?.aborted) return reject(new Error('Aborted'));
 
         const inputFileName = path.basename(filePath);
-        const outputFileName = `${path.parse(inputFileName).name}.mp3`;
-        const outputPath = path.join(convertedDir, outputFileName);
+        const baseName = path.parse(inputFileName).name;
+        const outputPath = getUniqueFilePath(convertedDir, baseName, '.mp3');
+        const outputFileName = path.basename(outputPath);
 
-        const command = ffmpeg(filePath)
+        const command: ReturnType<typeof ffmpeg> = createFfmpeg(filePath)
             .toFormat('mp3')
             .on('progress', (progress) =>
             {
                 if (onProgress) onProgress(progress.percent);
             })
-            .on('end', () => resolve({ success: true, file: outputFileName }))
+            .on('end', () => resolveOnce({ success: true, file: outputFileName }))
             .on('error', (err) =>
             {
-                if (err.message.includes('SIGKILL')) reject(new Error('Aborted'));
-                else reject(err);
+                if (err.message.includes('SIGKILL')) rejectOnce(new Error('Aborted'));
+                else rejectOnce(err);
             });
 
-        if (signal) signal.addEventListener('abort', () => command.kill('SIGKILL'));
+        let settled = false;
+        let killed = false;
+        const cleanup = () => signal?.removeEventListener('abort', onAbort);
+        const resolveOnce = (result: { success: boolean; file: string }) => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            resolve(result);
+        };
+        const rejectOnce = (error: Error) => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            reject(error);
+        };
+        const onAbort = () => {
+            if (settled || killed) return;
+            killed = true;
+            command.kill('SIGKILL');
+        };
+
+        signal?.addEventListener('abort', onAbort);
 
         command.save(outputPath);
     });
@@ -442,43 +559,83 @@ const limitConcurrency = async <T>(tasks: (() => Promise<T>)[], limit: number) =
     return results;
 };
 
+interface PromotedFileEntry {
+    index: number;
+    filePath: string;
+}
+
 /**
- * 최종 파일명 변경 (임시 -> 순차_강의명)
+ * 최종 파일명 변경 (임시 -> 순차_강의명, 기존 결과 충돌 시 숫자 접미사로 보존)
+ * 이번 실행에서 검증된 파일만 최종 경로로 이동하며, 승격된 파일 정보 배열을 반환한다.
  */
-const finalizeNames = (
+const finalizeNames = async (
     lectureList: (VideoInfo | LectureMetadataDTO)[],
+    tempDir: string,
     downloadDir: string,
     debugLogPath?: string,
-    subjectName?: string
-) =>
+    subjectName?: string,
+    signal?: AbortSignal
+): Promise<PromotedFileEntry[]> =>
 {
     appendDebugLog(debugLogPath, '\n=== [이름 변경 시작] ===');
-    
-    lectureList.forEach((item, index) => {
+    const promotedEntries: PromotedFileEntry[] = [];
+
+    for (let index = 0; index < lectureList.length; index++)
+    {
+        if (signal?.aborted) break;
+
+        const item = lectureList[index];
         const tempFileName = getTempFileName(index);
-        const tempPath = path.join(downloadDir, tempFileName);
-        
-        if (fs.existsSync(tempPath)) {
+        const tempPath = path.join(tempDir, tempFileName);
+
+        const isValid = await validateDownload(tempPath);
+        if (isValid)
+        {
             const title = (item as any).title || `강의_${index + 1}`;
             const sanitizedTitle = sanitizeFilename(title);
-            
+
             // 형식: 대상 과목명이 있으면 [과목명]_강의명.mp4
-            const finalFileName = subjectName
-                ? `[${sanitizeFilename(subjectName)}]_${sanitizedTitle}.mp4`
-                : `${sanitizedTitle}.mp4`;
-                
-            const finalPath = path.join(downloadDir, finalFileName);
-            
-            try {
-                fs.renameSync(tempPath, finalPath);
-                appendDebugLog(debugLogPath, `[이름 변경 성공] ${tempFileName} -> ${finalFileName}`);
-            } catch (e) {
-                appendDebugLog(debugLogPath, `[이름 변경 실패] ${tempFileName}: ${e.message}`);
+            const baseFileName = subjectName
+                ? `[${sanitizeFilename(subjectName)}]_${sanitizedTitle}`
+                : `${sanitizedTitle}`;
+
+            const finalPath = getUniqueFilePath(downloadDir, baseFileName, '.mp4');
+
+            try
+            {
+                try
+                {
+                    fs.renameSync(tempPath, finalPath);
+                }
+                catch (e)
+                {
+                    const err = e as NodeJS.ErrnoException;
+                    if (err.code === 'EXDEV')
+                    {
+                        fs.copyFileSync(tempPath, finalPath);
+                        fs.unlinkSync(tempPath);
+                    }
+                    else
+                    {
+                        throw err;
+                    }
+                }
+                promotedEntries.push({ index, filePath: finalPath });
+                appendDebugLog(debugLogPath, `[이름 변경 성공] ${tempFileName} -> ${path.basename(finalPath)}`);
             }
-        } else {
-            appendDebugLog(debugLogPath, `[누락 확인] ${tempFileName} 파일이 존재하지 않아 이름을 변경할 수 없습니다.`);
+            catch (e)
+            {
+                const err = e as Error;
+                appendDebugLog(debugLogPath, `[이름 변경 실패] ${tempFileName}: ${err.message}`);
+            }
         }
-    });
+        else
+        {
+            appendDebugLog(debugLogPath, `[누락/미검증 확인] ${tempFileName} 파일이 유효하지 않아 승격하지 않습니다.`);
+        }
+    }
+
+    return promotedEntries;
 };
 
 export const downloadVideos = async (
@@ -490,40 +647,89 @@ export const downloadVideos = async (
         individual?: { index: number; fileName: string; progress: number, eta?: number, totalEta?: number }
     ) => void,
     signal?: AbortSignal,
-    options?: { shouldConvert?: boolean; id?: string; pw?: string; subjectName?: string }
-) =>
+    options?: DownloadVideoOptions,
+): Promise<DownloadResultDTO> =>
 {
+    const runtime: DownloadRuntimeDependencies = {
+        launch: (...args) => launch(...args),
+        loginAndNavigate: (page, id, pw) => loginAndNavigate(page as Page, id, pw),
+        fetchRealVideoUrl: (page, contentPageUrl, debugLogPath, requestSignal) => fetchRealVideoUrl(page as Page, contentPageUrl, debugLogPath, requestSignal),
+        createFfmpeg: (input) => ffmpeg(input),
+        ...options?.deps,
+    };
+    const total = lectureList.length;
+    const failedMap = new Map<number, { title: string; reason: string }>();
+
+    if (signal?.aborted)
+    {
+        lectureList.forEach((item, i) => {
+            const title = (item as any).title || `강의_${i + 1}`;
+            failedMap.set(i, { title, reason: '작업 취소됨' });
+        });
+        return {
+            total,
+            successCount: 0,
+            failureCount: 0,
+            canceledCount: total,
+            failedItems: Array.from(failedMap.entries()).map(([index, val]) => ({ index, title: val.title, reason: val.reason })),
+            isCanceled: true
+        };
+    }
+
     const downloadsDir = path.join(baseDir, 'downloads');
     const debugLogPath = path.join(process.cwd(), 'lecture-downloader-debug.txt');
 
     if (fs.existsSync(downloadsDir) == false) fs.mkdirSync(downloadsDir, { recursive: true });
 
+    // 실행별 격리 임시 디렉터리 생성
+    const runTempDir = fs.mkdtempSync(path.join(downloadsDir, '.tmp_run_'));
+
     const overallStartTime = Date.now();
     const progressMap = new Map<number, number>();
     const concurrencyLimit = Math.min(3, lectureList.length);
-    
+
     // 진행률 초기화
     lectureList.forEach((_, i) => progressMap.set(i, 0));
 
     let browser: any = null;
-    let browserInitPromise: Promise<void> | null = null;
+    let browserInitPromise: Promise<any> | null = null;
 
     const getOrLaunchBrowser = async () => {
-        if (!browser) {
-            if (!browserInitPromise) {
-                browserInitPromise = (async () => {
-                    browser = await launch({ headless: true, channel: 'chrome', args: ['--no-sandbox', '--disable-setuid-sandbox'] });
-                    const page = await browser.newPage();
-                    if (options?.id && options?.pw) {
-                        await loginAndNavigate(page, options.id, options.pw);
+        if (!browserInitPromise) {
+            const initializationAttempt = (async () => {
+                let launched: any = null;
+                try {
+                    launched = await runtime.launch({
+                        headless: true,
+                        channel: 'chrome',
+                        args: ['--no-sandbox', '--disable-setuid-sandbox']
+                    });
+                    const page = await launched.newPage();
+                    try {
+                        if (options?.id && options?.pw) {
+                            await runtime.loginAndNavigate(page, options.id, options.pw);
+                        }
+                    } finally {
+                        await page.close().catch(() => { /* ignore */ });
                     }
-                    await page.close().catch(() => {}); // 로그인 세션(쿠키)은 브라우저 컨텍스트에 남아있으므로 닫아도 무방함
-                })();
-            }
-            await browserInitPromise;
+                    browser = launched;
+                    return browser;
+                } catch (err) {
+                    if (launched) {
+                        await launched.close().catch(() => { /* ignore */ });
+                    }
+                    browser = null;
+                    if (browserInitPromise === initializationAttempt) browserInitPromise = null;
+                    throw err;
+                }
+            })();
+            browserInitPromise = initializationAttempt;
         }
-        return browser;
+        return await browserInitPromise;
     };
+
+    const promotedIndices = new Set<number>();
+    let promotedEntries: PromotedFileEntry[] = [];
 
     try {
         // [재시도 루프]
@@ -532,6 +738,8 @@ export const downloadVideos = async (
         const MAX_RETRIES = 3;
 
         while (pendingIndices.length > 0 && retryPass <= MAX_RETRIES) {
+            if (signal?.aborted) break;
+
             const passMsg = retryPass === 1 ? '1차 다운로드 시작' : `${retryPass}차 재시도 시작 (누락: ${pendingIndices.length}개)`;
             appendDebugLog(debugLogPath, `\n=== ${passMsg} ===`);
             if (onProgress) onProgress(passMsg, (1 - pendingIndices.length / lectureList.length) * 100);
@@ -542,15 +750,18 @@ export const downloadVideos = async (
                 const fileName = getTempFileName(originalIndex);
 
                 return async () => {
-                    if (signal?.aborted) return { success: false, file: fileName };
+                    if (signal?.aborted) {
+                        failedMap.set(originalIndex, { title, reason: '작업 취소됨' });
+                        return { success: false, file: fileName };
+                    }
 
                     let videoInfo: VideoInfo | null = null;
                     if ('pageUrl' in item) {
-                        let page: Page | null = null;
+                        let page: DownloadPage | null = null;
                         try {
                             const browserInstance = await getOrLaunchBrowser();
                             page = await browserInstance.newPage();
-                            const extractResult = await fetchRealVideoUrl(page, item.pageUrl, debugLogPath);
+                            const extractResult = await runtime.fetchRealVideoUrl(page, item.pageUrl, debugLogPath, signal);
                             if (extractResult) {
                                 videoInfo = {
                                     videoUrl: extractResult.videoUrl,
@@ -561,20 +772,27 @@ export const downloadVideos = async (
                                 };
                             }
                         } catch (e) {
-                            appendDebugLog(debugLogPath, `[추출 실패] ${item.title}: ${e.message}`);
+                            const err = e as Error;
+                            appendDebugLog(debugLogPath, `[추출 실패] ${item.title}: ${err.message}`);
+                            failedMap.set(originalIndex, { title, reason: `추출 실패: ${err.message}` });
                         } finally {
-                            if (page) await page.close().catch(() => {});
+                            if (page) await page.close().catch(() => { /* ignore */ });
                         }
                     } else {
                         videoInfo = item as VideoInfo;
                     }
 
-                    if (videoInfo == null) return { success: false, file: fileName };
+                    if (videoInfo == null) {
+                        if (!failedMap.has(originalIndex)) {
+                            failedMap.set(originalIndex, { title, reason: '비디오 정보 추출 실패' });
+                        }
+                        return { success: false, file: fileName };
+                    }
 
-                    return await downloadVideo(
+                    const dlResult: any = await downloadVideo(
                         videoInfo,
                         originalIndex,
-                        downloadsDir,
+                        runTempDir,
                         signal,
                         (percent, debugMsg, eta) => {
                             progressMap.set(originalIndex, percent);
@@ -587,7 +805,6 @@ export const downloadVideos = async (
                                     totalEta = Math.max(0, Math.round((100 - totalProgress) / totalSpeed));
                                 }
 
-                                // Senior Dev Tip: 오류 발생 시 '진행 중' 메시지로 덮어씌우지 않고 실제 오류를 사용자에게 알립니다.
                                 const statusMsg = (debugMsg && debugMsg.startsWith('오류:'))
                                     ? debugMsg
                                     : `총 ${lectureList.length}개 대상 다운로드 진행 중... (현재 ${retryPass}차 시도)`;
@@ -598,18 +815,38 @@ export const downloadVideos = async (
                                     { index: originalIndex, fileName: title, progress: percent, eta, totalEta }
                                 );
                             }
-                        }
+                        },
+                        runtime.createFfmpeg,
                     );
+
+                    if (!dlResult?.success) {
+                        if (signal?.aborted) {
+                            failedMap.set(originalIndex, { title, reason: '작업 취소됨' });
+                        } else {
+                            failedMap.set(originalIndex, { title, reason: '다운로드 또는 검증 실패' });
+                        }
+                    } else {
+                        failedMap.delete(originalIndex);
+                    }
+
+                    return dlResult;
                 };
             });
 
             await limitConcurrency(currentTasks, concurrencyLimit);
 
-            // 검수 후 대기 목록 업데이트
-            pendingIndices = pendingIndices.filter(idx => {
-                const filePath = path.join(downloadsDir, getTempFileName(idx));
-                return !validateDownload(filePath);
-            });
+            if (signal?.aborted) break;
+
+            // 검수 후 대기 목록 업데이트 (비동기 검증)
+            const unvalidated: number[] = [];
+            for (const idx of pendingIndices) {
+                const filePath = path.join(runTempDir, getTempFileName(idx));
+                const isValid = await validateDownload(filePath);
+                if (!isValid) {
+                    unvalidated.push(idx);
+                }
+            }
+            pendingIndices = unvalidated;
 
             if (pendingIndices.length > 0) {
                 appendDebugLog(debugLogPath, `[검수] ${pendingIndices.length}개 파일 누락 또는 손상됨.`);
@@ -619,49 +856,121 @@ export const downloadVideos = async (
 
         // 브라우저 리소스 해제 (정상 종료 시)
         if (browser != null) {
-            await browser.close();
+            await browser.close().catch(() => { /* ignore */ });
             browser = null;
         }
 
-        // [이름 변경]
-        finalizeNames(lectureList, downloadsDir, debugLogPath, options?.subjectName);
+        // [이름 변경 및 승격] 이번 실행에서 검증된 파일만 최종 이동 (충돌 시 숫자 접미사 보존)
+        if (!signal?.aborted) {
+            promotedEntries = await finalizeNames(
+                lectureList,
+                runTempDir,
+                downloadsDir,
+                debugLogPath,
+                options?.subjectName,
+                signal
+            );
+
+            for (const entry of promotedEntries) {
+                promotedIndices.add(entry.index);
+                failedMap.delete(entry.index);
+            }
+        }
 
         if (onProgress) onProgress(`다운로드 및 이름 변경 완료`, 100);
 
-        // [MP3 변환]
-        if (options?.shouldConvert) {
+        // [MP3 변환] 이번 실행에서 성공적으로 승격된 파일만 변환 (취소 시 실행 금지)
+        if (options?.shouldConvert && !signal?.aborted && promotedEntries.length > 0) {
             const convertedDir = path.join(baseDir, 'converted_mp3s');
             if (fs.existsSync(convertedDir) == false) fs.mkdirSync(convertedDir, { recursive: true });
 
             appendDebugLog(debugLogPath, '\n=== [MP3 변환 시작] ===');
             const conversionProgressMap = new Map<number, number>();
-            
-            const finalFiles = fs.readdirSync(downloadsDir).filter(f => f.endsWith('.mp4'));
-            const conversionTasks = finalFiles.map((fileName, index) => {
-                const filePath = path.join(downloadsDir, fileName);
+
+            const conversionTasks = promotedEntries.map((entry, taskIdx) => {
                 return async () => {
-                    if (signal?.aborted) return { success: false };
-                    conversionProgressMap.set(index, 0);
+                    const title = (lectureList[entry.index] as any)?.title || `강의_${entry.index + 1}`;
+                    if (signal?.aborted) return { success: false, index: entry.index, title, reason: '작업 취소됨' };
+                    conversionProgressMap.set(taskIdx, 0);
                     try {
-                        await convertToMp3(filePath, convertedDir, signal, (percent) => {
-                            conversionProgressMap.set(index, percent);
+                        await convertToMp3(entry.filePath, convertedDir, signal, (percent) => {
+                            conversionProgressMap.set(taskIdx, percent);
                             if (onProgress) {
-                                const totalProgress = (Array.from(conversionProgressMap.values()).reduce((sum, p) => sum + p, 0) / finalFiles.length);
-                                onProgress(`MP3 변환 중 (${index + 1}/${finalFiles.length})`, totalProgress, { index, fileName: `변환: ${fileName}`, progress: percent });
+                                const totalProgress = (Array.from(conversionProgressMap.values()).reduce((sum, p) => sum + p, 0) / promotedEntries.length);
+                                onProgress(
+                                    `MP3 변환 중 (${taskIdx + 1}/${promotedEntries.length})`,
+                                    totalProgress,
+                                    { index: entry.index, fileName: `변환: ${path.basename(entry.filePath)}`, progress: percent }
+                                );
                             }
-                        });
-                        conversionProgressMap.set(index, 100);
-                        return { success: true };
-                    } catch (e) { return { success: false }; }
+                        }, runtime.createFfmpeg);
+                        conversionProgressMap.set(taskIdx, 100);
+                        return { success: true, index: entry.index, title };
+                    } catch (e) {
+                        const err = e as Error;
+                        return { success: false, index: entry.index, title, reason: `MP3 변환 실패: ${err.message}` };
+                    }
                 };
             });
 
-            await limitConcurrency(conversionTasks, concurrencyLimit);
+            const conversionResults = await limitConcurrency(conversionTasks, concurrencyLimit);
+            for (const cRes of conversionResults) {
+                if (!cRes.success) {
+                    promotedIndices.delete(cRes.index);
+                    failedMap.set(cRes.index, { title: cRes.title, reason: cRes.reason || 'MP3 변환 실패' });
+                }
+            }
         }
+
+        const successCount = promotedIndices.size;
+        let canceledCount = 0;
+        let failureCount = 0;
+
+        for (let i = 0; i < total; i++) {
+            if (!promotedIndices.has(i)) {
+                const item = lectureList[i];
+                const title = (item as any).title || `강의_${i + 1}`;
+                if (signal?.aborted) {
+                    canceledCount++;
+                    if (!failedMap.has(i)) {
+                        failedMap.set(i, { title, reason: '작업 취소됨' });
+                    }
+                } else {
+                    failureCount++;
+                    if (!failedMap.has(i)) {
+                        failedMap.set(i, { title, reason: '다운로드 또는 검증 실패' });
+                    }
+                }
+            }
+        }
+
+        const failedItems: DownloadResultItemDTO[] = Array.from(failedMap.entries()).map(([index, info]) => ({
+            index,
+            title: info.title,
+            reason: info.reason
+        }));
+
+        return {
+            total,
+            successCount,
+            failureCount,
+            canceledCount,
+            failedItems,
+            isCanceled: !!signal?.aborted
+        };
     } finally {
         if (browser != null) {
-            await browser.close().catch(() => {});
+            await browser.close().catch(() => { /* ignore */ });
             browser = null;
+        }
+        // 이번 실행의 격리 임시 디렉터리만 정리 (실패/취소 파일 포함)
+        try {
+            if (fs.existsSync(runTempDir)) {
+                fs.rmSync(runTempDir, { recursive: true, force: true });
+            }
+        } catch (e) {
+            const err = e as Error;
+            appendDebugLog(debugLogPath, `[임시 디렉터리 정리 실패]: ${err.message}`);
         }
     }
 };
@@ -669,11 +978,24 @@ export const downloadVideos = async (
 export const getOnlineClassList = async (id: string, pw: string) =>
 {
     const browser = await launch({ headless: true, channel: 'chrome', args: ['--no-sandbox', '--disable-setuid-sandbox'] });
-    const page = await browser.newPage();
-    await loginAndNavigate(page, id, pw);
-    const subjects = await searchYearHakgi(page);
-    await browser.close();
-    return subjects.atnlcSbjectList;
+    try
+    {
+        const page = await browser.newPage();
+        try
+        {
+            await loginAndNavigate(page, id, pw);
+            const subjects = await searchYearHakgi(page);
+            return subjects.atnlcSbjectList;
+        }
+        finally
+        {
+            await page.close().catch(() => { /* ignore */ });
+        }
+    }
+    finally
+    {
+        await browser.close().catch(() => { /* ignore */ });
+    }
 };
 
 export async function getLectureList(id: string, pw: string, subjectName: string)
@@ -689,14 +1011,14 @@ export async function getLectureList(id: string, pw: string, subjectName: string
         if (!selectedSubj) return [];
 
         const onlineContents = await onlineContentList(page, selectedSubj.subj, selectedSubj.yearhakgi, 'Y');
-        
+
         const metadataList: LectureMetadataDTO[] = (onlineContents || [])
-            .filter((content: any) => content.starting || content.linkUrl) 
+            .filter((content: any) => content.starting || content.linkUrl)
             .map((content: any, index: number) => ({
                 // Senior Dev Tip: KLAS API에서는 sbjt 또는 sdesc에 'N주차 / 강의명' 형태의 완성된 제목이 들어있습니다.
                 title: content.sbjt || content.sdesc || content.cntntsNm || content.title || `강의_${index + 1}`,
-                pageUrl: (content.starting || content.linkUrl).startsWith('http') 
-                    ? (content.starting || content.linkUrl) 
+                pageUrl: (content.starting || content.linkUrl).startsWith('http')
+                    ? (content.starting || content.linkUrl)
                     : `https://klas.kw.ac.kr${content.starting || content.linkUrl}`,
                 index: index
             }));
@@ -714,29 +1036,42 @@ export const getClassContents = async (id: string, pw: string, subjectName: stri
 {
     const metadata = await getLectureList(id, pw, subjectName);
     const browser = await launch({ headless: true, channel: 'chrome', args: ['--no-sandbox', '--disable-setuid-sandbox'] });
-    const page = await browser.newPage();
-    await loginAndNavigate(page, id, pw);
-
-    const videoUrlList: VideoInfo[] = [];
-    const debugLogPath = path.join(process.cwd(), 'lecture-downloader-debug.txt');
-
-    for (const item of metadata)
+    try
     {
-        const extractResult = await fetchRealVideoUrl(page, item.pageUrl, debugLogPath);
-        if (extractResult)
+        const page = await browser.newPage();
+        try
         {
-            videoUrlList.push({
-                videoUrl: extractResult.videoUrl,
-                refererUrl: item.pageUrl,
-                cookies: extractResult.cookies,
-                headers: extractResult.headers,
-                debugLogPath: debugLogPath
-            });
+            await loginAndNavigate(page, id, pw);
+
+            const videoUrlList: VideoInfo[] = [];
+            const debugLogPath = path.join(process.cwd(), 'lecture-downloader-debug.txt');
+
+            for (const item of metadata)
+            {
+                const extractResult = await fetchRealVideoUrl(page, item.pageUrl, debugLogPath);
+                if (extractResult)
+                {
+                    videoUrlList.push({
+                        videoUrl: extractResult.videoUrl,
+                        refererUrl: item.pageUrl,
+                        cookies: extractResult.cookies,
+                        headers: extractResult.headers,
+                        debugLogPath: debugLogPath
+                    });
+                }
+            }
+
+            return videoUrlList;
+        }
+        finally
+        {
+            await page.close().catch(() => { /* ignore */ });
         }
     }
-
-    await browser.close();
-    return videoUrlList;
+    finally
+    {
+        await browser.close().catch(() => { /* ignore */ });
+    }
 };
 
 

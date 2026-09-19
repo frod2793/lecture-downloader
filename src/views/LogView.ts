@@ -2,11 +2,14 @@
  * 디버그 로그 뷰 (Senior Dev Rule: View - Only Visualization)
  */
 export class LogView {
-    private m_logEntries: { time: string; msg: string; type: 'info' | 'error' }[] = [];
+    private viewElement: HTMLElement;
+    private m_logEntries: { time: string; msg: string; type: 'info' | 'error' | 'warning' }[] = [];
 
-    constructor(private viewElement: HTMLElement) {}
+    constructor(viewElement: HTMLElement) {
+        this.viewElement = viewElement;
+    }
 
-    public addLog(message: string, type: 'info' | 'error' = 'info') {
+    public addLog(message: string, type: 'info' | 'error' | 'warning' = 'info') {
         const now = new Date();
         const timeStr = now.toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
         
@@ -20,7 +23,7 @@ export class LogView {
         timeSpan.textContent = `[${timeStr}]`;
 
         const msgSpan = document.createElement('span');
-        msgSpan.className = type === 'error' ? 'log-msg-error' : 'log-msg-info';
+        msgSpan.className = type === 'error' ? 'log-msg-error' : type === 'warning' ? 'log-msg-warning' : 'log-msg-info';
         msgSpan.textContent = message;
 
         entryDiv.appendChild(timeSpan);

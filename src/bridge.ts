@@ -4,7 +4,6 @@ import {
 	getClassContents,
 	getOnlineClassList,
     getLectureList,
-    VideoInfo,
 } from './browser';
 
 
@@ -12,6 +11,7 @@ export default class BridgeHandler
 {
     private static activeWindow: BrowserWindow | null = null;
     private static abortController: AbortController | null = null;
+    private static isDownloading = false;
     private static isHandlersRegistered = false;
 
     /**
@@ -92,15 +92,21 @@ export default class BridgeHandler
             'download-videos',
             async (_, videoInfos: any[], downloadDir: string, options?: { shouldConvert?: boolean; id?: string; pw?: string; subjectName?: string }) =>
             {
+                if (this.isDownloading)
+                {
+                    throw new Error('이미 다운로드 작업이 진행 중입니다.');
+                }
+
+                this.isDownloading = true;
                 this.abortController = new AbortController();
                 try
                 {
-                    await downloadVideos(
+                    return await downloadVideos(
                         videoInfos,
                         downloadDir,
                         (status, progress, individual) =>
                         {
-                            if (this.activeWindow != null)
+                            if (this.activeWindow != null && !this.activeWindow.isDestroyed())
                             {
                                 this.activeWindow.webContents.send(
                                     'download-progress',
@@ -120,13 +126,11 @@ export default class BridgeHandler
                     {
                         console.log('Download cancelled');
                     }
-                    else
-                    {
-                        throw error;
-                    }
+                    throw error;
                 }
                 finally
                 {
+                    this.isDownloading = false;
                     this.abortController = null;
                 }
             },

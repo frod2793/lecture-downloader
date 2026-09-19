@@ -2,6 +2,7 @@
 // https://www.electronjs.org/docs/latest/tutorial/process-model#preload-scripts
 
 import { contextBridge, ipcRenderer } from 'electron';
+import type { DownloadResultDTO } from './models/DownloadResultDTO';
 
 contextBridge.exposeInMainWorld('bridge', {
 	getOnlineClassList: (id: string, pw: string) =>
@@ -11,7 +12,7 @@ contextBridge.exposeInMainWorld('bridge', {
 	getLectureList: (id: string, pw: string, subjectName: string) =>
 		ipcRenderer.invoke('get-lecture-list', id, pw, subjectName),
 	selectDownloadDir: () => ipcRenderer.invoke('select-download-dir'),
-	downloadVideos: (videoInfos: any[], downloadDir: string, options?: any) =>
+	downloadVideos: (videoInfos: any[], downloadDir: string, options?: any): Promise<DownloadResultDTO> =>
 		ipcRenderer.invoke('download-videos', videoInfos, downloadDir, options),
 	onDownloadProgress: (
 		callback: (status: string, progress: number, individual?: any) => void,
