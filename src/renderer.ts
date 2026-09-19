@@ -41,6 +41,7 @@ class App {
         pwInput: document.getElementById('password') as HTMLInputElement,
         loginBtn: document.getElementById('login-btn') as HTMLButtonElement,
         saveLoginCheckbox: document.getElementById('save-login') as HTMLInputElement,
+        showPasswordCheckbox: document.getElementById('show-password') as HTMLInputElement,
         convertMp3Checkbox: document.getElementById('convert-mp3') as HTMLInputElement,
         classListContainer: document.getElementById('class-list-container') as HTMLElement,
         selectDirBtn: document.getElementById('select-dir-btn') as HTMLButtonElement,
@@ -88,6 +89,11 @@ class App {
     private bindEvents() {
         // 로그인 및 목록 조회
         this.elements.loginBtn.onclick = () => this.handleLogin();
+        this.elements.showPasswordCheckbox.onchange = () => {
+            this.elements.pwInput.type = this.loginVM.getPasswordInputType(
+                this.elements.showPasswordCheckbox.checked
+            );
+        };
 
         // 다운로드 설정
         this.elements.selectDirBtn.onclick = async () => {
@@ -150,8 +156,10 @@ class App {
             this.renderClasses(id, pw);
         } catch (err) {
             const errMsg = err instanceof Error ? err.message : 'Unknown error';
+            const userMessage = this.loginVM.getLoginFailureMessage(err);
             this.logView.addLog(`로그인 실패: ${errMsg}`, 'error');
-            this.listView.showMessage(`로그인 실패: ${errMsg}`, 'error');
+            this.listView.showMessage(userMessage, 'error');
+            alert(userMessage);
         }
     }
 
