@@ -43,4 +43,15 @@ export class LoginViewModel {
         }
         return null;
     }
+
+    public getPasswordInputType(isVisible: boolean): 'text' | 'password' {
+        return isVisible ? 'text' : 'password';
+    }
+
+    public getLoginFailureMessage(error: unknown): string {
+        const message = error instanceof Error ? error.message : String(error);
+        return /net::ERR|ECONN|ENOTFOUND|ETIMEDOUT/i.test(message)
+            ? '네트워크 연결을 확인한 후 다시 시도해주세요.'
+            : '아이디와 비밀번호를 확인한 후 다시 시도해주세요.';
+    }
 }
