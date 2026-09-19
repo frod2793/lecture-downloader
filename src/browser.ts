@@ -414,7 +414,15 @@ const downloadVideo = async (
                 '-c', 'copy',
                 '-bsf:a', 'aac_adtstoasc'
             ])
-            .on('start', (cmdLine) => appendDebugLog(videoInfo.debugLogPath, `[FFmpeg Command] ${cmdLine}`))
+            .on('start', (cmdLine) =>
+            {
+                if (signal?.aborted) {
+                    command.kill('SIGKILL');
+                    settle({ success: false, file: fileName });
+                    return;
+                }
+                appendDebugLog(videoInfo.debugLogPath, `[FFmpeg Command] ${cmdLine}`);
+            })
             .on('stderr', (stderrLine) =>
             {
                 ffmpegLog += stderrLine + '\n';
@@ -502,6 +510,13 @@ const convertToMp3 = (
 
         const command: ReturnType<typeof ffmpeg> = createFfmpeg(filePath)
             .toFormat('mp3')
+            .on('start', () =>
+            {
+                if (signal?.aborted) {
+                    command.kill('SIGKILL');
+                    rejectOnce(new Error('Aborted'));
+                }
+            })
             .on('progress', (progress) =>
             {
                 if (onProgress) onProgress(progress.percent);
@@ -589,6 +604,7 @@ const finalizeNames = async (
         const tempPath = path.join(tempDir, tempFileName);
 
         const isValid = await validateDownload(tempPath);
+        if (signal?.aborted) break;
         if (isValid)
         {
             const title = (item as any).title || `강의_${index + 1}`;

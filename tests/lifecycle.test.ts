@@ -457,7 +457,111 @@ describe('P0-2 Lifecycle, IPC Bridge, Concurrency & Result Delivery Tests', () =
         }
     });
 
-    it('9. pageUrl 추출의 pending goto와 HEAD는 취소되고 page를 각각 한 번 닫으며 하위 FFmpeg를 시작하지 않는다', async () => {
+    it('9. 승격 직전 검증 중 취소되면 최종 파일로 이동하지 않고 성공으로 집계하지 않는다', async () => {
+        const baseDir = path.join(testTmpDir, 'finalize_validation_abort_test');
+        const controller = new AbortController();
+        const originalFfprobe = ffmpeg.ffprobe;
+        let validationCount = 0;
+        const createFfmpeg = () => {
+            const handlers = new Map<string, (...args: unknown[]) => void>();
+            const command = {
+                inputOptions: () => command,
+                outputOptions: () => command,
+                on: (event: string, handler: (...args: unknown[]) => void) => {
+                    handlers.set(event, handler);
+                    return command;
+                },
+                save: (outputPath: string) => {
+                    fs.copyFileSync(sampleVideoPath, outputPath);
+                    queueMicrotask(() => {
+                        handlers.get('start')?.('fake ffmpeg');
+                        handlers.get('end')?.();
+                    });
+                    return command;
+                },
+                kill: () => command
+            };
+            return command as unknown as ReturnType<typeof ffmpeg>;
+        };
+
+        ffmpeg.ffprobe = function(filePath: string, callback: Parameters<typeof ffmpeg.ffprobe>[1]) {
+            validationCount++;
+            if (validationCount === 3) controller.abort();
+            return originalFfprobe.call(this, filePath, callback);
+        } as typeof ffmpeg.ffprobe;
+
+        try {
+            const result = await downloadVideos(
+                [{ title: '승격직전취소', videoUrl: 'fake://video', refererUrl: '', cookies: '' }],
+                baseDir,
+                undefined,
+                controller.signal,
+                { subjectName: '취소과목', shouldConvert: false, deps: { createFfmpeg } }
+            );
+
+            assert.strictEqual(validationCount, 3, '승격 직전 검증에서 취소를 발생시켜야 한다');
+            assert.strictEqual(result.isCanceled, true);
+            assert.strictEqual(result.successCount, 0, '취소된 항목은 성공으로 집계하면 안 된다');
+            assert.strictEqual(result.canceledCount, 1);
+            assert.strictEqual(fs.existsSync(path.join(baseDir, 'downloads', '[취소과목]_승격직전취소.mp4')), false, '취소 후 최종 파일을 만들면 안 된다');
+        } finally {
+            ffmpeg.ffprobe = originalFfprobe;
+        }
+    });
+
+    it('10. FFmpeg 프로세스 생성 전 취소는 start에서 종료되어 후속 작업을 막는다', async () => {
+        const baseDir = path.join(testTmpDir, 'pre_start_abort_test');
+        const controller = new AbortController();
+        let started = false;
+        let killAfterStartCount = 0;
+        const createFfmpeg = () => {
+            const handlers = new Map<string, (...args: unknown[]) => void>();
+            const command = {
+                inputOptions: () => command,
+                outputOptions: () => command,
+                on: (event: string, handler: (...args: unknown[]) => void) => {
+                    handlers.set(event, handler);
+                    return command;
+                },
+                save: () => {
+                    queueMicrotask(() => {
+                        started = true;
+                        handlers.get('start')?.('fake ffmpeg');
+                    });
+                    return command;
+                },
+                kill: () => {
+                    if (started) {
+                        killAfterStartCount++;
+                        handlers.get('error')?.(new Error('SIGKILL'));
+                    }
+                    return command;
+                }
+            };
+            return command as unknown as ReturnType<typeof ffmpeg>;
+        };
+
+        const downloadPromise = downloadVideos(
+            [{ title: '시작전취소', videoUrl: 'fake://video', refererUrl: '', cookies: '' }],
+            baseDir,
+            undefined,
+            controller.signal,
+            { subjectName: '취소과목', shouldConvert: false, deps: { createFfmpeg } }
+        );
+        controller.abort();
+        const result = await Promise.race([
+            downloadPromise,
+            new Promise<never>((_, reject) => setTimeout(() => reject(new Error('start 전 취소 뒤 다운로드가 종료되지 않았습니다.')), 200))
+        ]);
+
+        assert.strictEqual(killAfterStartCount, 1, 'start 뒤 생성된 FFmpeg 프로세스를 종료해야 한다');
+        assert.strictEqual(result.isCanceled, true);
+        assert.strictEqual(result.successCount, 0);
+        assert.strictEqual(result.canceledCount, 1);
+        assert.strictEqual(fs.existsSync(path.join(baseDir, 'downloads', '[취소과목]_시작전취소.mp4')), false, '후속 승격을 시작하면 안 된다');
+    });
+
+    it('11. pageUrl 추출의 pending goto와 HEAD는 취소되고 page를 각각 한 번 닫으며 하위 FFmpeg를 시작하지 않는다', async () => {
         const headBaseDir = path.join(testTmpDir, 'extract_head_abort_test');
         const headController = new AbortController();
         let headInitPageClosedCount = 0;
@@ -623,7 +727,7 @@ describe('P0-2 Lifecycle, IPC Bridge, Concurrency & Result Delivery Tests', () =
         }
     });
 
-    it('10. 동시 항목은 각 초기화 attempt를 공유하고, login 실패와 launch 실패에서 자원을 각각 정확히 닫는다', async () => {
+    it('12. 동시 항목은 각 초기화 attempt를 공유하고, login 실패와 launch 실패에서 자원을 각각 정확히 닫는다', async () => {
         const baseDir = path.join(testTmpDir, 'init_fail_test');
         let launchCount = 0;
         let loginCount = 0;
