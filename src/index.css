@@ -1253,6 +1253,88 @@ progress::-webkit-progress-value {
 	flex-shrink: 0;
 }
 
+/* Header Version & In-App Update UI */
+.header-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.version-badge {
+	display: inline-block;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: var(--ink);
+	background-color: var(--accent-gold);
+	border: 2px solid var(--ink);
+	box-shadow: 2px 2px 0 var(--ink);
+	padding: 0.12rem 0.45rem;
+}
+
+.btn.tiny {
+	padding: 0.22rem 0.55rem;
+	font-size: 0.72rem;
+	box-shadow: 2px 2px 0 var(--ink);
+}
+
+.update-banner {
+	background-color: #fff6df;
+	padding: 0.85rem 1rem;
+	margin-bottom: 1rem;
+}
+
+.update-banner-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.update-banner-title {
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+.update-banner-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+}
+
+.update-notes-details {
+	margin-top: 0.5rem;
+	font-size: 0.75rem;
+}
+
+.update-notes-details > summary {
+	cursor: pointer;
+	font-weight: 700;
+	color: var(--primary-dark);
+}
+
+.update-notes-pre {
+	margin: 0.4rem 0 0;
+	padding: 0.5rem 0.65rem;
+	max-height: 120px;
+	overflow-y: auto;
+	background-color: var(--card-bg);
+	border: 2px solid var(--ink);
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.update-progress-row {
+	margin-top: 0.65rem;
+	padding-top: 0.55rem;
+	border-top: 2px dashed var(--secondary-dark);
+}
+
 .whisper-download-row {
 	margin-top: 0.5rem;
 }

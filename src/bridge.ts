@@ -22,6 +22,11 @@ import {
 	WhisperModelPreset,
 } from './models/SummaryDTO';
 import {
+	checkForAppUpdate,
+	downloadAppUpdate,
+	prepareAndLaunchUpdate,
+} from './updater';
+import {
 	downloadWhisperModel,
 	listDownloadedFiles,
 	listLocalModels,
@@ -35,6 +40,8 @@ export default class BridgeHandler
     private static abortController: AbortController | null = null;
     private static summaryAbortController: AbortController | null = null;
     private static modelDownloadAbortController: AbortController | null = null;
+    private static updateDownloadAbortController: AbortController | null = null;
+    private static downloadedUpdatePath: string | null = null;
     private static defaultModelsPromise: Promise<ModelDownloadResultDTO> | null = null;
     private static isHandlersRegistered = false;
 
@@ -91,6 +98,11 @@ export default class BridgeHandler
             'download-whisper-model',
             'cancel-model-download',
             'open-external',
+            'get-app-version',
+            'check-app-update',
+            'download-app-update',
+            'cancel-app-update',
+            'install-app-update',
         ];
         
         for (const channel of channels)
@@ -467,6 +479,86 @@ export default class BridgeHandler
             }
             await shell.openExternal(url);
         });
+
+        ipcMain.handle('get-app-version', () =>
+        {
+            return app.getVersion();
+        });
+
+        ipcMain.handle('check-app-update', () =>
+        {
+            return checkForAppUpdate(
+                app.getVersion(),
+                process.platform,
+                process.arch
+            );
+        });
+
+        ipcMain.handle(
+            'download-app-update',
+            async (_, assetUrl: string, assetName: string) =>
+            {
+                this.updateDownloadAbortController = new AbortController();
+                try
+                {
+                    const updatesDir = path.join(app.getPath('userData'), 'updates');
+                    const result = await downloadAppUpdate(
+                        assetUrl,
+                        assetName,
+                        updatesDir,
+                        (progress) =>
+                        {
+                            if (this.activeWindow != null)
+                            {
+                                this.activeWindow.webContents.send(
+                                    'app-update-progress',
+                                    progress
+                                );
+                            }
+                        },
+                        this.updateDownloadAbortController.signal
+                    );
+                    if (result.success && result.filePath)
+                    {
+                        this.downloadedUpdatePath = result.filePath;
+                    }
+                    return result;
+                }
+                finally
+                {
+                    this.updateDownloadAbortController = null;
+                }
+            }
+        );
+
+        ipcMain.handle('cancel-app-update', () =>
+        {
+            if (this.updateDownloadAbortController)
+            {
+                this.updateDownloadAbortController.abort();
+            }
+        });
+
+        ipcMain.handle(
+            'install-app-update',
+            async (_, filePath?: string) =>
+            {
+                const targetFile = filePath || this.downloadedUpdatePath || '';
+                const result = await prepareAndLaunchUpdate(targetFile, {
+                    isPackaged: app.isPackaged,
+                    execPath: process.execPath,
+                    pid: process.pid,
+                    openPath: (p) => shell.openPath(p),
+                    showItemInFolder: (p) => shell.showItemInFolder(p),
+                });
+                if (result.willRestart)
+                {
+                    BridgeHandler.cleanup();
+                    setTimeout(() => app.quit(), 250);
+                }
+                return result;
+            }
+        );
 
         this.isHandlersRegistered = true;
         console.log('[BridgeHandler] IPC Handlers registered successfully.');

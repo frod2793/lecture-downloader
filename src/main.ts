@@ -2,7 +2,6 @@ import { app, BrowserWindow, ipcMain } from 'electron';
 import started from 'electron-squirrel-startup';
 import path from 'node:path';
 import ffmpeg from 'fluent-ffmpeg';
-import { updateElectronApp, UpdateSourceType } from 'update-electron-app';
 import BridgeHandler from './bridge';
 
 // Vite 전역 변수 선언
@@ -99,16 +98,6 @@ app.whenReady().then(() =>
     BridgeHandler.registerIpcHandlers(ipcMain);
 
     createWindow();
-
-    // 애플리케이션 업데이트 로직 설정
-
-    updateElectronApp({
-        updateSource: {
-            type: UpdateSourceType.ElectronPublicUpdateService,
-            repo: 'seodaun/lecture-downloader',
-        },
-        updateInterval: '1 hour',
-    });
 
     // macOS에서는 독(dock) 아이콘이 클릭되고 열려 있는 창이 없을 때
     // 앱을 다시 활성화하는 것이 일반적입니다.

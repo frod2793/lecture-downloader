@@ -16,6 +16,12 @@ import {
 	SummaryTargetFileDTO,
 	WhisperModelPreset,
 } from './models/SummaryDTO';
+import {
+	AppUpdateDownloadResultDTO,
+	AppUpdateInfoDTO,
+	AppUpdateInstallResultDTO,
+	AppUpdateProgressDTO,
+} from './models/UpdateDTO';
 import { LoginViewModel } from './viewmodels/LoginViewModel';
 import { DownloadViewModel } from './viewmodels/DownloadViewModel';
 import { LectureSelectorViewModel } from './viewmodels/LectureSelectorViewModel';
@@ -99,6 +105,19 @@ declare global {
 			) => void;
 			cancelModelDownload: () => Promise<void>;
 			openExternal: (url: string) => Promise<void>;
+			getAppVersion: () => Promise<string>;
+			checkAppUpdate: () => Promise<AppUpdateInfoDTO>;
+			downloadAppUpdate: (
+				assetUrl: string,
+				assetName: string,
+			) => Promise<AppUpdateDownloadResultDTO>;
+			cancelAppUpdate: () => Promise<void>;
+			installAppUpdate: (
+				filePath?: string,
+			) => Promise<AppUpdateInstallResultDTO>;
+			onAppUpdateProgress: (
+				callback: (progress: AppUpdateProgressDTO) => void,
+			) => () => void;
 		};
 	}
 }
@@ -108,6 +127,51 @@ declare global {
  */
 class App {
 	private elements = {
+		appVersionBadge: document.getElementById(
+			'app-version-badge',
+		) as HTMLSpanElement,
+		checkUpdateBtn: document.getElementById(
+			'check-update-btn',
+		) as HTMLButtonElement,
+		appUpdateBanner: document.getElementById(
+			'app-update-banner',
+		) as HTMLElement,
+		appUpdateTitle: document.getElementById(
+			'app-update-title',
+		) as HTMLSpanElement,
+		startAppUpdateBtn: document.getElementById(
+			'start-app-update-btn',
+		) as HTMLButtonElement,
+		installAppUpdateBtn: document.getElementById(
+			'install-app-update-btn',
+		) as HTMLButtonElement,
+		openReleasePageBtn: document.getElementById(
+			'open-release-page-btn',
+		) as HTMLButtonElement,
+		dismissAppUpdateBtn: document.getElementById(
+			'dismiss-app-update-btn',
+		) as HTMLButtonElement,
+		appUpdateNotesDetails: document.getElementById(
+			'app-update-notes-details',
+		) as HTMLDetailsElement,
+		appUpdateNotes: document.getElementById(
+			'app-update-notes',
+		) as HTMLPreElement,
+		appUpdateProgressRow: document.getElementById(
+			'app-update-progress-row',
+		) as HTMLDivElement,
+		appUpdateProgressStatus: document.getElementById(
+			'app-update-progress-status',
+		) as HTMLSpanElement,
+		appUpdateProgressPercent: document.getElementById(
+			'app-update-progress-percent',
+		) as HTMLSpanElement,
+		appUpdateProgressBar: document.getElementById(
+			'app-update-progress-bar',
+		) as HTMLProgressElement,
+		cancelAppUpdateBtn: document.getElementById(
+			'cancel-app-update-btn',
+		) as HTMLButtonElement,
 		tabDownloadBtn: document.getElementById(
 			'tab-download-btn',
 		) as HTMLButtonElement,
@@ -330,6 +394,8 @@ class App {
 	private lastOnlineClassList: OnlineClassDTO[] | null = null;
 	private localRuntimeStatus: LocalRuntimeStatusDTO | null = null;
 	private isDefaultInstallActive = false;
+	private pendingUpdateInfo: AppUpdateInfoDTO | null = null;
+	private downloadedUpdateFilePath: string | null = null;
 
 	constructor() {
 		this.init();
@@ -367,6 +433,7 @@ class App {
 		this.bindEvents();
 		this.setupBridgeListeners();
 		void this.checkAndAutoInstallDefaultLocalModels();
+		void this.initAppUpdater();
 	}
 
 	private populateSummaryModels(
@@ -514,6 +581,28 @@ class App {
 	}
 
 	private bindEvents() {
+		// 인앱 업데이트 제어
+		this.elements.checkUpdateBtn.onclick = () =>
+			void this.handleCheckAppUpdate(false);
+		this.elements.startAppUpdateBtn.onclick = () =>
+			void this.handleDownloadAppUpdate();
+		this.elements.installAppUpdateBtn.onclick = () =>
+			void this.handleInstallAppUpdate();
+		this.elements.cancelAppUpdateBtn.onclick = async () => {
+			this.elements.cancelAppUpdateBtn.disabled = true;
+			this.elements.appUpdateProgressStatus.textContent = '다운로드 취소 중...';
+			await window.bridge.cancelAppUpdate();
+		};
+		this.elements.openReleasePageBtn.onclick = async () => {
+			const url =
+				this.pendingUpdateInfo?.releaseUrl ||
+				'https://github.com/frod2793/lecture-downloader/releases/latest';
+			await window.bridge.openExternal(url);
+		};
+		this.elements.dismissAppUpdateBtn.onclick = () => {
+			this.elements.appUpdateBanner.style.display = 'none';
+		};
+
 		// 탭 전환
 		this.elements.tabDownloadBtn.onclick = () => this.switchTab('download');
 		this.elements.tabSummaryBtn.onclick = () => this.switchTab('summary');
@@ -853,6 +942,170 @@ class App {
 		window.bridge.onModelDownloadProgress((progress) => {
 			this.updateModelDownloadProgress(progress);
 		});
+
+		window.bridge.onAppUpdateProgress((progress) => {
+			this.updateAppUpdateProgress(progress);
+		});
+	}
+
+	private async initAppUpdater() {
+		try {
+			const version = await window.bridge.getAppVersion();
+			if (version) {
+				this.elements.appVersionBadge.textContent = `v${version}`;
+			}
+		} catch {
+			// ignore version read error
+		}
+
+		setTimeout(() => {
+			void this.handleCheckAppUpdate(true);
+		}, 2500);
+	}
+
+	private updateAppUpdateProgress(progress: AppUpdateProgressDTO) {
+		this.elements.appUpdateProgressRow.style.display = 'block';
+		this.elements.appUpdateProgressStatus.textContent = progress.status;
+		const clamped = Math.max(0, Math.min(100, Math.round(progress.progress)));
+		const sizeSuffix =
+			progress.downloadedMB !== undefined && progress.totalMB !== undefined
+				? ` (${progress.downloadedMB}/${progress.totalMB} MB)`
+				: progress.downloadedMB !== undefined
+					? ` (${progress.downloadedMB} MB)`
+					: '';
+		this.elements.appUpdateProgressPercent.textContent = `${clamped}%${sizeSuffix}`;
+		this.elements.appUpdateProgressBar.value = clamped;
+	}
+
+	private async handleCheckAppUpdate(silent: boolean) {
+		this.elements.checkUpdateBtn.disabled = true;
+		if (!silent) {
+			this.elements.checkUpdateBtn.textContent = '확인 중...';
+		}
+
+		try {
+			const info = await window.bridge.checkAppUpdate();
+			if (info.error) {
+				this.logView.addLog(`[업데이트] ${info.error}`, silent ? 'info' : 'error');
+				if (!silent) {
+					alert(info.error);
+				}
+				return;
+			}
+
+			if (!info.hasUpdate) {
+				this.logView.addLog(
+					`[업데이트] 최신 버전(v${info.currentVersion})을 사용 중입니다.`,
+					'info',
+				);
+				if (!silent) {
+					alert(`현재 최신 버전(v${info.currentVersion})을 사용 중입니다.`);
+				}
+				return;
+			}
+
+			this.pendingUpdateInfo = info;
+			this.downloadedUpdateFilePath = null;
+			const sizeText = info.assetSizeMB ? ` (${info.assetSizeMB} MB)` : '';
+			this.elements.appUpdateTitle.textContent = `새 버전 v${info.latestVersion} 업데이트 가능${sizeText}`;
+			this.elements.appUpdateNotes.textContent =
+				info.releaseNotes || '릴리스 노트가 없습니다.';
+			this.elements.appUpdateNotesDetails.style.display = info.releaseNotes
+				? 'block'
+				: 'none';
+			this.elements.startAppUpdateBtn.style.display = info.assetUrl
+				? 'inline-flex'
+				: 'none';
+			this.elements.startAppUpdateBtn.disabled = false;
+			this.elements.installAppUpdateBtn.style.display = 'none';
+			this.elements.appUpdateProgressRow.style.display = 'none';
+			this.elements.appUpdateBanner.style.display = 'block';
+			this.logView.addLog(
+				`[업데이트] 새 버전 발견: v${info.latestVersion} (현재 v${info.currentVersion})`,
+				'info',
+			);
+		} finally {
+			this.elements.checkUpdateBtn.disabled = false;
+			this.elements.checkUpdateBtn.textContent = '업데이트 확인';
+		}
+	}
+
+	private async handleDownloadAppUpdate() {
+		const info = this.pendingUpdateInfo;
+		if (!info?.assetUrl || !info.assetName) {
+			alert('다운로드할 업데이트 파일이 없습니다. 릴리스 페이지에서 직접 받아주세요.');
+			return;
+		}
+
+		this.elements.startAppUpdateBtn.disabled = true;
+		this.elements.cancelAppUpdateBtn.disabled = false;
+		this.updateAppUpdateProgress({
+			status: `업데이트 다운로드 준비 중: ${info.assetName}`,
+			progress: 0,
+		});
+		this.logView.addLog(`[업데이트] 다운로드 시작: ${info.assetName}`, 'info');
+
+		try {
+			const res = await window.bridge.downloadAppUpdate(
+				info.assetUrl,
+				info.assetName,
+			);
+			if (!res.success || !res.filePath) {
+				this.logView.addLog(
+					`[업데이트] ${res.error || '다운로드 실패'}`,
+					'error',
+				);
+				alert(res.error || '업데이트 다운로드에 실패했습니다.');
+				this.elements.appUpdateProgressRow.style.display = 'none';
+				this.elements.startAppUpdateBtn.disabled = false;
+				return;
+			}
+
+			this.downloadedUpdateFilePath = res.filePath;
+			this.elements.startAppUpdateBtn.style.display = 'none';
+			this.elements.installAppUpdateBtn.style.display = 'inline-flex';
+			this.elements.installAppUpdateBtn.disabled = false;
+			this.elements.appUpdateTitle.textContent = `다운로드 완료! 재시작하여 v${info.latestVersion} 적용`;
+			this.elements.appUpdateProgressRow.style.display = 'none';
+			this.logView.addLog(`[업데이트] 다운로드 완료: ${res.filePath}`, 'info');
+		} catch (err) {
+			const msg = err instanceof Error ? err.message : String(err);
+			this.logView.addLog(`[업데이트] 오류: ${msg}`, 'error');
+			alert(`업데이트 다운로드 오류: ${msg}`);
+			this.elements.appUpdateProgressRow.style.display = 'none';
+			this.elements.startAppUpdateBtn.disabled = false;
+		}
+	}
+
+	private async handleInstallAppUpdate() {
+		if (!this.downloadedUpdateFilePath) {
+			alert('먼저 업데이트 파일을 다운로드해주세요.');
+			return;
+		}
+		this.elements.installAppUpdateBtn.disabled = true;
+		this.elements.installAppUpdateBtn.textContent = '적용 중...';
+
+		try {
+			const res = await window.bridge.installAppUpdate(
+				this.downloadedUpdateFilePath,
+			);
+			if (!res.success) {
+				this.logView.addLog(
+					`[업데이트] ${res.error || '설치 준비 실패'}`,
+					res.fallbackOpened ? 'info' : 'error',
+				);
+				if (res.error) {
+					alert(res.error);
+				}
+				this.elements.installAppUpdateBtn.disabled = false;
+				this.elements.installAppUpdateBtn.textContent = '재시작하여 적용';
+			}
+		} catch (err) {
+			const msg = err instanceof Error ? err.message : String(err);
+			alert(`업데이트 적용 오류: ${msg}`);
+			this.elements.installAppUpdateBtn.disabled = false;
+			this.elements.installAppUpdateBtn.textContent = '재시작하여 적용';
+		}
 	}
 
 	private setModelDownloadBusy(busy: boolean) {

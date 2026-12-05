@@ -97,6 +97,7 @@ jobs:
           body: |
             ## 🎨 AI 강의 내용 요약 & 16-Bit 픽셀 아트 UI (${{ github.ref_name }})
 
+            - **인앱 자동 업데이트**: 상단 `업데이트 확인` 및 새 버전 배너를 통해 macOS(`.zip` 자동 교체·재시작) 및 Windows(`Setup.exe` 자동 실행) 원클릭 업데이트 지원
             - **간소화된 2단 탭 & 접이식 UI**: `강의 다운로드` / `AI 강의 요약` 탭 전환, `고급 설정` 아코디언, 접이식 `디버그 로그` 바
             - **AI 강의 내용 요약 (`AI_SUMMARY.EXE`)**:
               - **기본 내장 로컬 AI 모델 (권장 · 무료/오프라인)**: `llama.cpp` + `whisper.cpp` 런타임 내장, 첫 실행 시 `Qwen2.5 1.5B` + `Whisper base` 자동 설치(API 키/Ollama 불필요) 및 `Gemma 3 1B/4B/12B` · `Qwen2.5 3B` 선택 지원

@@ -9,6 +9,7 @@ import {
 	SummaryRequestOptions,
 	WhisperModelPreset,
 } from './models/SummaryDTO';
+import { AppUpdateProgressDTO } from './models/UpdateDTO';
 
 contextBridge.exposeInMainWorld('bridge', {
 	getOnlineClassList: (id: string, pw: string) =>
@@ -70,4 +71,20 @@ contextBridge.exposeInMainWorld('bridge', {
 	},
 	cancelModelDownload: () => ipcRenderer.invoke('cancel-model-download'),
 	openExternal: (url: string) => ipcRenderer.invoke('open-external', url),
+	getAppVersion: () => ipcRenderer.invoke('get-app-version'),
+	checkAppUpdate: () => ipcRenderer.invoke('check-app-update'),
+	downloadAppUpdate: (assetUrl: string, assetName: string) =>
+		ipcRenderer.invoke('download-app-update', assetUrl, assetName),
+	cancelAppUpdate: () => ipcRenderer.invoke('cancel-app-update'),
+	installAppUpdate: (filePath?: string) =>
+		ipcRenderer.invoke('install-app-update', filePath),
+	onAppUpdateProgress: (
+		callback: (progress: AppUpdateProgressDTO) => void,
+	) =>
+	{
+		const listener = (_event: any, progress: AppUpdateProgressDTO) =>
+			callback(progress);
+		ipcRenderer.on('app-update-progress', listener);
+		return () => ipcRenderer.removeListener('app-update-progress', listener);
+	},
 });

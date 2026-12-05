@@ -1,6 +1,6 @@
 # 🎓 온라인 강의 다운로더 (online-class-downloader)
 
-광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(기본 내장 로컬 모델 · Gemini · OpenAI)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.5.0`)
+광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(기본 내장 로컬 모델 · Gemini · OpenAI)** 과 **인앱 자동 업데이트**까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.6.0`)
 
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
 - **릴리스 다운로드**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
@@ -118,6 +118,20 @@
 
 ---
 
+### 6단계: 인앱 자동 업데이트 (macOS / Windows)
+
+앱 실행 시 자동으로 최신 GitHub Release를 확인하며, 상단 헤더의 **`업데이트 확인`** 버튼으로 언제든 수동 확인할 수 있습니다.
+
+1. 새 버전이 감지되면 상단에 업데이트 배너가 표시되며 **`변경 사항 보기`** 로 릴리스 노트를 확인할 수 있습니다.
+2. **`지금 업데이트`** 를 누르면 운영체제에 맞는 설치 파일(`arm64-mac.zip` / `Setup.exe`)을 앱 내에서 바로 다운로드합니다.
+3. 다운로드가 끝나면 **`재시작하여 적용`** 을 눌러 macOS에서는 `.app` 자동 교체·재시작, Windows에서는 설치 프로그램 자동 실행으로 즉시 업데이트됩니다.
+
+<p align="center">
+  <img src="./assets/screenshots/07-in-app-update.png" alt="6단계: 인앱 자동 업데이트 배너 및 진행률" width="520" />
+</p>
+
+---
+
 ## 🛠️ 개발 환경 실행 및 빌드
 
 ### 1. 사전 요구사항
@@ -161,6 +175,7 @@ lecture-downloader/
 │   ├── browser.ts              # Puppeteer 기반 KLAS 로그인, 강의 조회, 다운로드 및 MP3 변환
 │   ├── summarizer.ts           # Gemini / OpenAI / 로컬(내장·Ollama) 강의 요약 및 STT 엔진
 │   ├── localRuntime.ts         # 내장 llama.cpp / whisper.cpp 런타임 및 기본 모델 자동 설치기
+│   ├── updater.ts              # GitHub Releases 기반 인앱 업데이트 확인·다운로드·적용(macOS/Windows)
 │   ├── preload.ts              # Renderer에 window.bridge API 노출
 │   ├── renderer.ts             # UI 엔트리포인트 및 이벤트 바인딩
 │   ├── index.css               # 16-bit 픽셀 아트 스타일시트

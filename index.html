@@ -34,9 +34,92 @@
 				</div>
 				<div class="header-text">
 					<h1>KLAS DOWNLOADER</h1>
-					<p>온라인 강의 다운로더 · 16-BIT EDITION</p>
+					<div class="header-meta">
+						<p>온라인 강의 다운로더 · 16-BIT EDITION</p>
+						<span id="app-version-badge" class="version-badge">v1.6.0</span>
+						<button
+							type="button"
+							id="check-update-btn"
+							class="btn btn-secondary tiny"
+						>
+							업데이트 확인
+						</button>
+					</div>
 				</div>
 			</header>
+
+			<section
+				id="app-update-banner"
+				class="card update-banner"
+				style="display: none"
+			>
+				<div class="update-banner-top">
+					<span id="app-update-title" class="update-banner-title">
+						새 버전 업데이트 가능
+					</span>
+					<div class="update-banner-actions">
+						<button
+							type="button"
+							id="start-app-update-btn"
+							class="btn btn-primary tiny"
+						>
+							지금 업데이트
+						</button>
+						<button
+							type="button"
+							id="install-app-update-btn"
+							class="btn btn-primary tiny"
+							style="display: none"
+						>
+							재시작하여 적용
+						</button>
+						<button
+							type="button"
+							id="open-release-page-btn"
+							class="btn btn-secondary tiny"
+						>
+							릴리스 보기
+						</button>
+						<button
+							type="button"
+							id="dismiss-app-update-btn"
+							class="btn btn-secondary tiny"
+						>
+							닫기
+						</button>
+					</div>
+				</div>
+				<details id="app-update-notes-details" class="update-notes-details">
+					<summary>변경 사항 보기</summary>
+					<pre id="app-update-notes" class="update-notes-pre"></pre>
+				</details>
+				<div
+					id="app-update-progress-row"
+					class="update-progress-row"
+					style="display: none"
+				>
+					<div class="progress-header">
+						<span id="app-update-progress-status">업데이트 다운로드 준비 중...</span>
+						<span id="app-update-progress-percent">0%</span>
+					</div>
+					<div class="model-download-progress-row">
+						<div class="progress-bar-container">
+							<progress
+								id="app-update-progress-bar"
+								value="0"
+								max="100"
+							></progress>
+						</div>
+						<button
+							type="button"
+							id="cancel-app-update-btn"
+							class="btn btn-danger tiny"
+						>
+							취소
+						</button>
+					</div>
+				</div>
+			</section>
 
 			<nav class="app-tabs" role="tablist" aria-label="기능 전환">
 				<button
