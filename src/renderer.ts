@@ -2,7 +2,10 @@ import './index.css';
 import { OnlineClassDTO } from './models/OnlineClassDTO';
 import { LectureMetadataDTO } from './models/LectureMetadataDTO';
 import {
+	EmbeddedLlmModelId,
+	LocalBackendMode,
 	LocalModelListDTO,
+	LocalRuntimeStatusDTO,
 	LocalSttMode,
 	ModelDownloadProgressDTO,
 	ModelDownloadResultDTO,
@@ -17,6 +20,8 @@ import { LoginViewModel } from './viewmodels/LoginViewModel';
 import { DownloadViewModel } from './viewmodels/DownloadViewModel';
 import { LectureSelectorViewModel } from './viewmodels/LectureSelectorViewModel';
 import {
+	EMBEDDED_LOCAL_MODELS,
+	EXTERNAL_LOCAL_MODELS,
 	LocalSummaryConfig,
 	SUMMARY_MODELS,
 	SummaryViewModel,
@@ -76,6 +81,11 @@ declare global {
 			readSummaryFile: (filePath: string) => Promise<string>;
 			openPath: (targetPath: string) => Promise<string>;
 			listLocalModels: (baseUrl: string) => Promise<LocalModelListDTO>;
+			getLocalRuntimeStatus: () => Promise<LocalRuntimeStatusDTO>;
+			ensureDefaultLocalModels: () => Promise<ModelDownloadResultDTO>;
+			downloadEmbeddedLlm: (
+				modelId: EmbeddedLlmModelId,
+			) => Promise<ModelDownloadResultDTO>;
 			selectWhisperModel: () => Promise<string | null>;
 			pullOllamaModel: (
 				baseUrl: string,
@@ -162,6 +172,21 @@ class App {
 		) as HTMLButtonElement,
 		localSummarySettings: document.getElementById(
 			'local-summary-settings',
+		) as HTMLDivElement,
+		localDefaultStatusBox: document.getElementById(
+			'local-default-status-box',
+		) as HTMLDivElement,
+		localDefaultStatusText: document.getElementById(
+			'local-default-status-text',
+		) as HTMLSpanElement,
+		installDefaultLocalBtn: document.getElementById(
+			'install-default-local-btn',
+		) as HTMLButtonElement,
+		localBackendMode: document.getElementById(
+			'local-backend-mode',
+		) as HTMLSelectElement,
+		externalOllamaControls: document.getElementById(
+			'external-ollama-controls',
 		) as HTMLDivElement,
 		localLlmUrl: document.getElementById('local-llm-url') as HTMLInputElement,
 		localCustomModel: document.getElementById(
@@ -303,6 +328,8 @@ class App {
 	);
 
 	private lastOnlineClassList: OnlineClassDTO[] | null = null;
+	private localRuntimeStatus: LocalRuntimeStatusDTO | null = null;
+	private isDefaultInstallActive = false;
 
 	constructor() {
 		this.init();
@@ -320,7 +347,13 @@ class App {
 		// AI 요약 설정 초기화
 		const summarySaved = this.summaryVM.loadSettings();
 		this.elements.summaryProvider.value = summarySaved.provider;
-		this.populateSummaryModels(summarySaved.provider, summarySaved.model);
+		this.elements.localBackendMode.value = summarySaved.local.localBackend;
+		this.populateSummaryModels(
+			summarySaved.provider,
+			summarySaved.model,
+			[],
+			summarySaved.local.localBackend,
+		);
 		this.elements.summaryApiKey.value = summarySaved.apiKey;
 		this.elements.saveApiKeyCheckbox.checked = summarySaved.saveApiKey;
 		this.elements.localLlmUrl.value = summarySaved.local.localBaseUrl;
@@ -333,12 +366,15 @@ class App {
 
 		this.bindEvents();
 		this.setupBridgeListeners();
+		void this.checkAndAutoInstallDefaultLocalModels();
 	}
 
 	private populateSummaryModels(
 		provider: SummaryProvider,
 		selectedModel?: string,
 		extraModels: string[] = [],
+		localBackend: LocalBackendMode = (this.elements.localBackendMode?.value as LocalBackendMode) ||
+			'embedded',
 	) {
 		this.elements.summaryModel.innerHTML = '';
 		const seen = new Set<string>();
@@ -352,12 +388,29 @@ class App {
 			this.elements.summaryModel.appendChild(optionEl);
 		}
 
-		SUMMARY_MODELS[provider].forEach((opt) => {
+		const baseList =
+			provider === 'local'
+				? localBackend === 'external'
+					? EXTERNAL_LOCAL_MODELS
+					: EMBEDDED_LOCAL_MODELS
+				: SUMMARY_MODELS[provider];
+
+		const installedEmbedded = new Set<string>(
+			this.localRuntimeStatus?.installedLlmIds || [],
+		);
+
+		baseList.forEach((opt) => {
 			if (seen.has(opt.value)) return;
 			seen.add(opt.value);
 			const optionEl = document.createElement('option');
 			optionEl.value = opt.value;
-			optionEl.textContent = opt.label;
+			const isInstalledEmbedded =
+				provider === 'local' &&
+				localBackend === 'embedded' &&
+				installedEmbedded.has(opt.value);
+			optionEl.textContent = isInstalledEmbedded
+				? `${opt.label} · 설치됨`
+				: opt.label;
 			this.elements.summaryModel.appendChild(optionEl);
 		});
 
@@ -375,11 +428,17 @@ class App {
 	private updateSummaryProviderUI() {
 		const provider = this.elements.summaryProvider.value as SummaryProvider;
 		const isLocal = provider === 'local';
+		const backend =
+			(this.elements.localBackendMode.value as LocalBackendMode) || 'embedded';
+		const isExternalLocal = isLocal && backend === 'external';
 		const sttMode = this.elements.localSttMode.value as LocalSttMode;
 
 		this.elements.localSummarySettings.style.display = isLocal ? 'block' : 'none';
-		this.elements.refreshLocalModelsBtn.style.display = isLocal
+		this.elements.refreshLocalModelsBtn.style.display = isExternalLocal
 			? 'inline-flex'
+			: 'none';
+		this.elements.externalOllamaControls.style.display = isExternalLocal
+			? 'block'
 			: 'none';
 
 		if (isLocal) {
@@ -402,6 +461,7 @@ class App {
 				'OpenAI API 키 (Whisper 전사용)';
 			this.elements.summaryApiKeyHint.textContent =
 				'※ OpenAI Platform에서 Whisper 음성인식용 API 키를 발급받을 수 있습니다.';
+			this.updateLocalStatusBanner();
 		} else {
 			this.elements.summaryApiKeyGroup.style.display = 'block';
 			this.elements.saveApiKeyCheckbox.parentElement!.style.display =
@@ -423,6 +483,8 @@ class App {
 
 	private getLocalSummaryConfig(): LocalSummaryConfig {
 		return {
+			localBackend:
+				(this.elements.localBackendMode.value as LocalBackendMode) || 'embedded',
 			localBaseUrl: this.elements.localLlmUrl.value,
 			localCustomModel: this.elements.localCustomModel.value,
 			localSttMode: this.elements.localSttMode.value as LocalSttMode,
@@ -492,9 +554,13 @@ class App {
 		// AI 요약 엔진/키 제어
 		this.elements.summaryProvider.onchange = () => {
 			const provider = this.elements.summaryProvider.value as SummaryProvider;
+			const backend =
+				(this.elements.localBackendMode.value as LocalBackendMode) || 'embedded';
 			this.populateSummaryModels(
 				provider,
-				this.summaryVM.getSavedModel(provider),
+				this.summaryVM.getSavedModel(provider, backend),
+				[],
+				backend,
 			);
 			if (this.elements.saveApiKeyCheckbox.checked) {
 				const keyProvider = provider === 'gemini' ? 'gemini' : 'openai';
@@ -502,6 +568,49 @@ class App {
 					this.summaryVM.getSavedApiKey(keyProvider);
 			}
 			this.updateSummaryProviderUI();
+		};
+
+		this.elements.localBackendMode.onchange = () => {
+			const backend =
+				(this.elements.localBackendMode.value as LocalBackendMode) || 'embedded';
+			this.populateSummaryModels(
+				'local',
+				this.summaryVM.getSavedModel('local', backend),
+				[],
+				backend,
+			);
+			this.updateSummaryProviderUI();
+		};
+
+		this.elements.summaryModel.onchange = () => {
+			this.updateLocalStatusBanner();
+		};
+
+		this.elements.installDefaultLocalBtn.onclick = async () => {
+			localStorage.removeItem('local-auto-install-dismissed');
+			const backend =
+				(this.elements.localBackendMode.value as LocalBackendMode) || 'embedded';
+			const selectedId = this.elements.summaryModel.value as EmbeddedLlmModelId;
+			if (backend === 'embedded' && selectedId !== 'qwen2.5-1.5b') {
+				if (
+					this.localRuntimeStatus &&
+					this.localRuntimeStatus.installedWhisperPresets.length === 0
+				) {
+					this.setModelDownloadBusy(true);
+					try {
+						const wRes = await window.bridge.downloadWhisperModel('base');
+						if (!wRes.success) {
+							alert(wRes.error || 'Whisper 기본 모델 다운로드 실패');
+							return;
+						}
+					} finally {
+						this.setModelDownloadBusy(false);
+					}
+				}
+				await this.runEmbeddedLlmInstall(selectedId);
+				return;
+			}
+			await this.runDefaultLocalModelInstall(false);
 		};
 
 		this.elements.localSttMode.onchange = () => {
@@ -626,6 +735,9 @@ class App {
 		this.elements.cancelModelDownloadBtn.onclick = async () => {
 			this.elements.cancelModelDownloadBtn.disabled = true;
 			this.elements.modelDownloadStatus.textContent = '다운로드 취소 중...';
+			if (this.isDefaultInstallActive) {
+				localStorage.setItem('local-auto-install-dismissed', 'true');
+			}
 			await window.bridge.cancelModelDownload();
 		};
 
@@ -744,6 +856,7 @@ class App {
 	}
 
 	private setModelDownloadBusy(busy: boolean) {
+		this.elements.installDefaultLocalBtn.disabled = busy;
 		this.elements.pullOllamaModelBtn.disabled = busy;
 		this.elements.downloadWhisperModelBtn.disabled = busy;
 		this.elements.refreshLocalModelsBtn.disabled = busy;
@@ -751,6 +864,9 @@ class App {
 		this.elements.modelDownloadProgressContainer.style.display = busy
 			? 'block'
 			: 'none';
+		if (!busy) {
+			this.elements.tabSummaryBtn.textContent = 'AI 강의 요약';
+		}
 	}
 
 	private updateModelDownloadProgress(progress: ModelDownloadProgressDTO) {
@@ -765,6 +881,170 @@ class App {
 					: '';
 		this.elements.modelDownloadPercent.textContent = `${clamped}%${sizeSuffix}`;
 		this.elements.modelDownloadBar.value = clamped;
+		if (progress.kind === 'default-bundle' || progress.kind === 'embedded-llm') {
+			this.elements.tabSummaryBtn.textContent = `AI 강의 요약 · 설치 ${clamped}%`;
+		}
+	}
+
+	private updateLocalStatusBanner() {
+		const box = this.elements.localDefaultStatusBox;
+		const textEl = this.elements.localDefaultStatusText;
+		const btn = this.elements.installDefaultLocalBtn;
+		const backend =
+			(this.elements.localBackendMode.value as LocalBackendMode) || 'embedded';
+
+		if (backend === 'external') {
+			box.className = 'local-status-banner ready';
+			textEl.textContent = '외부 로컬 서버 모드 (Ollama · LM Studio 연동)';
+			btn.style.display = 'none';
+			return;
+		}
+
+		const status = this.localRuntimeStatus;
+		if (!status) {
+			box.className = 'local-status-banner pending';
+			textEl.textContent = '기본 로컬 모델 상태 확인 중...';
+			btn.style.display = 'inline-flex';
+			btn.textContent = '기본 모델 설치';
+			return;
+		}
+
+		if (this.isDefaultInstallActive) {
+			box.className = 'local-status-banner installing';
+			textEl.textContent = '기본 로컬 모델(Qwen2.5 1.5B + Whisper base) 자동 설치 중...';
+			btn.style.display = 'none';
+			return;
+		}
+
+		const selectedModel = this.elements.summaryModel.value as EmbeddedLlmModelId;
+		const isSelectedInstalled = status.installedLlmIds.includes(selectedModel);
+		const hasWhisper = status.installedWhisperPresets.length > 0;
+
+		if (isSelectedInstalled && hasWhisper) {
+			const selectedOpt = EMBEDDED_LOCAL_MODELS.find(
+				(m) => m.value === selectedModel,
+			);
+			const shortName = selectedOpt
+				? selectedOpt.label.split(' (')[0]
+				: selectedModel;
+			box.className = 'local-status-banner ready';
+			textEl.textContent = `로컬 모델 준비 완료 (${shortName} + Whisper)`;
+			btn.style.display = 'none';
+			return;
+		}
+
+		if (selectedModel !== 'qwen2.5-1.5b') {
+			box.className = 'local-status-banner pending';
+			textEl.textContent = `선택한 모델(${selectedModel}) 다운로드가 필요합니다.`;
+			btn.style.display = 'inline-flex';
+			btn.textContent = '선택 모델 받기';
+			return;
+		}
+
+		box.className = 'local-status-banner pending';
+		textEl.textContent =
+			'기본 로컬 모델 설치 필요 (Qwen2.5 1.5B + Whisper base · 약 1.2GB)';
+		btn.style.display = 'inline-flex';
+		btn.textContent = '기본 모델 설치';
+	}
+
+	private async refreshLocalRuntimeStatus() {
+		try {
+			this.localRuntimeStatus = await window.bridge.getLocalRuntimeStatus();
+			if (this.elements.summaryProvider.value === 'local') {
+				const backend =
+					(this.elements.localBackendMode.value as LocalBackendMode) || 'embedded';
+				this.populateSummaryModels(
+					'local',
+					this.elements.summaryModel.value,
+					[],
+					backend,
+				);
+			}
+			this.updateLocalStatusBanner();
+		} catch (err) {
+			const msg = err instanceof Error ? err.message : String(err);
+			this.logView.addLog(`[로컬 런타임] 상태 확인 실패: ${msg}`, 'error');
+		}
+	}
+
+	private async checkAndAutoInstallDefaultLocalModels() {
+		await this.refreshLocalRuntimeStatus();
+		if (
+			this.localRuntimeStatus &&
+			!this.localRuntimeStatus.defaultReady &&
+			localStorage.getItem('local-auto-install-dismissed') !== 'true'
+		) {
+			await this.runDefaultLocalModelInstall(true);
+		}
+	}
+
+	private async runDefaultLocalModelInstall(isAuto: boolean) {
+		if (this.isDefaultInstallActive) return;
+		this.isDefaultInstallActive = true;
+		this.setModelDownloadBusy(true);
+		this.updateLocalStatusBanner();
+		this.updateModelDownloadProgress({
+			kind: 'default-bundle',
+			modelName: 'qwen2.5-1.5b',
+			status: '기본 로컬 모델(Qwen2.5 1.5B + Whisper base) 설치 준비 중...',
+			progress: 0,
+		});
+
+		try {
+			this.logView.addLog(
+				isAuto
+					? '[로컬 모델] 첫 실행 기본 모델(Qwen2.5 1.5B + Whisper base) 자동 설치 시작'
+					: '[로컬 모델] 기본 모델(Qwen2.5 1.5B + Whisper base) 설치 시작',
+				'info',
+			);
+			const res = await window.bridge.ensureDefaultLocalModels();
+			if (!res.success) {
+				this.logView.addLog(
+					`[로컬 모델] 기본 모델 설치 중단/실패: ${res.error || '알 수 없는 오류'}`,
+					'error',
+				);
+				if (!isAuto) {
+					alert(res.error || '기본 로컬 모델 설치에 실패했습니다.');
+				}
+				return;
+			}
+			localStorage.removeItem('local-auto-install-dismissed');
+			this.logView.addLog(
+				'[로컬 모델] 기본 로컬 모델(Qwen2.5 1.5B + Whisper base) 설치 완료',
+				'info',
+			);
+		} finally {
+			this.isDefaultInstallActive = false;
+			this.setModelDownloadBusy(false);
+			this.elements.modelDownloadProgressContainer.style.display = 'none';
+			await this.refreshLocalRuntimeStatus();
+		}
+	}
+
+	private async runEmbeddedLlmInstall(modelId: EmbeddedLlmModelId) {
+		this.setModelDownloadBusy(true);
+		this.updateModelDownloadProgress({
+			kind: 'embedded-llm',
+			modelName: modelId,
+			status: `내장 모델 다운로드 준비 중: ${modelId}`,
+			progress: 0,
+		});
+
+		try {
+			this.logView.addLog(`[로컬 모델] 내장 모델 다운로드 시작: ${modelId}`, 'info');
+			const res = await window.bridge.downloadEmbeddedLlm(modelId);
+			if (!res.success) {
+				this.logView.addLog(`[로컬 모델] ${res.error || '실패'}`, 'error');
+				alert(res.error || '모델 다운로드에 실패했습니다.');
+				return;
+			}
+			this.logView.addLog(`[로컬 모델] 다운로드 완료: ${res.modelName}`, 'info');
+		} finally {
+			this.setModelDownloadBusy(false);
+			this.elements.modelDownloadProgressContainer.style.display = 'none';
+			await this.refreshLocalRuntimeStatus();
+		}
 	}
 
 	private async loadDownloadedFilesForSummary(baseDir: string) {
@@ -823,7 +1103,9 @@ class App {
 		const provider = this.elements.summaryProvider.value as SummaryProvider;
 		const localConfig = this.getLocalSummaryConfig();
 		const model =
-			provider === 'local' && localConfig.localCustomModel.trim()
+			provider === 'local' &&
+			localConfig.localBackend === 'external' &&
+			localConfig.localCustomModel.trim()
 				? localConfig.localCustomModel.trim()
 				: this.elements.summaryModel.value;
 		const apiKey = this.elements.summaryApiKey.value;

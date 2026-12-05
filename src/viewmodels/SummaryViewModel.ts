@@ -1,4 +1,5 @@
 import {
+	LocalBackendMode,
 	LocalSttMode,
 	SummaryProvider,
 	SummaryResultDTO,
@@ -10,6 +11,22 @@ export interface SummaryModelOption {
 	label: string;
 }
 
+export const EMBEDDED_LOCAL_MODELS: SummaryModelOption[] = [
+	{ value: 'qwen2.5-1.5b', label: 'Qwen2.5 1.5B (~1.0GB · 기본 권장)' },
+	{ value: 'gemma-3-1b', label: 'Gemma 3 1B (~769MB · 초경량)' },
+	{ value: 'qwen2.5-3b', label: 'Qwen2.5 3B (~2.0GB · 균형)' },
+	{ value: 'gemma-3-4b', label: 'Gemma 3 4B (~2.4GB · 고품질)' },
+	{ value: 'gemma-3-12b', label: 'Gemma 3 12B (~6.8GB · 최고품질)' },
+];
+
+export const EXTERNAL_LOCAL_MODELS: SummaryModelOption[] = [
+	{ value: 'gemma3:4b', label: 'gemma3:4b (Gemma 3 · 권장)' },
+	{ value: 'gemma3:12b', label: 'gemma3:12b (Gemma 3 고품질)' },
+	{ value: 'gemma2:9b', label: 'gemma2:9b (Gemma 2)' },
+	{ value: 'qwen2.5:7b', label: 'qwen2.5:7b (한국어 우수)' },
+	{ value: 'llama3.1:8b', label: 'llama3.1:8b' },
+];
+
 export const SUMMARY_MODELS: Record<SummaryProvider, SummaryModelOption[]> = {
 	gemini: [
 		{ value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (권장)' },
@@ -19,16 +36,11 @@ export const SUMMARY_MODELS: Record<SummaryProvider, SummaryModelOption[]> = {
 		{ value: 'gpt-4o-mini', label: 'whisper-1 + gpt-4o-mini (권장)' },
 		{ value: 'gpt-4o', label: 'whisper-1 + gpt-4o (고품질)' },
 	],
-	local: [
-		{ value: 'gemma3:4b', label: 'gemma3:4b (Gemma 3 · 권장)' },
-		{ value: 'gemma3:12b', label: 'gemma3:12b (Gemma 3 고품질)' },
-		{ value: 'gemma2:9b', label: 'gemma2:9b (Gemma 2)' },
-		{ value: 'qwen2.5:7b', label: 'qwen2.5:7b (한국어 우수)' },
-		{ value: 'llama3.1:8b', label: 'llama3.1:8b' },
-	],
+	local: EMBEDDED_LOCAL_MODELS,
 };
 
 export interface LocalSummaryConfig {
+	localBackend: LocalBackendMode;
 	localBaseUrl: string;
 	localCustomModel: string;
 	localSttMode: LocalSttMode;
@@ -42,9 +54,11 @@ export class SummaryViewModel {
 		MODEL_GEMINI: 'summary-model-gemini',
 		MODEL_OPENAI: 'summary-model-openai',
 		MODEL_LOCAL: 'summary-model-local',
+		MODEL_LOCAL_EXTERNAL: 'summary-model-local-external',
 		SAVE_KEY: 'summary-save-api-key',
 		KEY_GEMINI: 'summary-api-key-gemini',
 		KEY_OPENAI: 'summary-api-key-openai',
+		LOCAL_BACKEND: 'summary-local-backend',
 		LOCAL_URL: 'summary-local-base-url',
 		LOCAL_CUSTOM_MODEL: 'summary-local-custom-model',
 		LOCAL_STT_MODE: 'summary-local-stt-mode',
@@ -80,14 +94,19 @@ export class SummaryViewModel {
 			SummaryViewModel.STORAGE_KEYS.PROVIDER,
 		);
 		const provider: SummaryProvider =
-			rawProvider === 'openai'
-				? 'openai'
-				: rawProvider === 'local'
-					? 'local'
-					: 'gemini';
+			rawProvider === 'gemini'
+				? 'gemini'
+				: rawProvider === 'openai'
+					? 'openai'
+					: 'local';
+		const rawBackend = localStorage.getItem(
+			SummaryViewModel.STORAGE_KEYS.LOCAL_BACKEND,
+		);
+		const localBackend: LocalBackendMode =
+			rawBackend === 'external' ? 'external' : 'embedded';
 		const saveApiKey =
 			localStorage.getItem(SummaryViewModel.STORAGE_KEYS.SAVE_KEY) === 'true';
-		const model = this.getSavedModel(provider);
+		const model = this.getSavedModel(provider, localBackend);
 		const keyProvider = provider === 'gemini' ? 'gemini' : 'openai';
 		const apiKey =
 			(provider === 'gemini' || provider === 'openai' || provider === 'local') &&
@@ -111,6 +130,7 @@ export class SummaryViewModel {
 			apiKey,
 			saveApiKey,
 			local: {
+				localBackend,
 				localBaseUrl:
 					localStorage.getItem(SummaryViewModel.STORAGE_KEYS.LOCAL_URL) ||
 					'http://localhost:11434',
@@ -130,13 +150,28 @@ export class SummaryViewModel {
 		};
 	}
 
-	public getSavedModel(provider: SummaryProvider): string {
+	public getSavedModel(
+		provider: SummaryProvider,
+		localBackend: LocalBackendMode = 'embedded',
+	): string {
+		if (provider === 'local') {
+			if (localBackend === 'external') {
+				return (
+					localStorage.getItem(
+						SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL_EXTERNAL,
+					) || EXTERNAL_LOCAL_MODELS[0].value
+				);
+			}
+			const saved = localStorage.getItem(
+				SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL,
+			);
+			const valid = EMBEDDED_LOCAL_MODELS.some((m) => m.value === saved);
+			return valid && saved ? saved : EMBEDDED_LOCAL_MODELS[0].value;
+		}
 		const key =
 			provider === 'gemini'
 				? SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI
-				: provider === 'openai'
-					? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
-					: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
+				: SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI;
 		return localStorage.getItem(key) || SUMMARY_MODELS[provider][0].value;
 	}
 
@@ -167,7 +202,9 @@ export class SummaryViewModel {
 				? SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI
 				: provider === 'openai'
 					? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
-					: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
+					: local?.localBackend === 'external'
+						? SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL_EXTERNAL
+						: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
 		localStorage.setItem(modelKey, model);
 		localStorage.setItem(
 			SummaryViewModel.STORAGE_KEYS.SAVE_KEY,
@@ -175,6 +212,10 @@ export class SummaryViewModel {
 		);
 
 		if (local) {
+			localStorage.setItem(
+				SummaryViewModel.STORAGE_KEYS.LOCAL_BACKEND,
+				local.localBackend,
+			);
 			localStorage.setItem(
 				SummaryViewModel.STORAGE_KEYS.LOCAL_URL,
 				local.localBaseUrl.trim() || 'http://localhost:11434',
@@ -272,13 +313,14 @@ export class SummaryViewModel {
 			return '요약할 강의 파일(MP4/MP3/TXT/SRT/VTT)을 1개 이상 선택해주세요.';
 		}
 		if (provider === 'local') {
-			if (!local?.localBaseUrl.trim()) {
+			const backend = local?.localBackend || 'embedded';
+			if (backend === 'external' && !local?.localBaseUrl.trim()) {
 				return '로컬 LLM 서버 URL(예: http://localhost:11434)을 입력해주세요.';
 			}
 			if (!model.trim()) {
-				return '사용할 로컬 모델명(예: gemma3:4b)을 선택하거나 입력해주세요.';
+				return '사용할 로컬 모델명을 선택하거나 입력해주세요.';
 			}
-			if (local.localSttMode === 'openai-whisper' && !apiKey.trim()) {
+			if (local?.localSttMode === 'openai-whisper' && !apiKey.trim()) {
 				return 'OpenAI Whisper 하이브리드 모드에는 OpenAI API 키가 필요합니다.';
 			}
 			return null;
@@ -304,6 +346,7 @@ export class SummaryViewModel {
 				apiKey: apiKey.trim(),
 				model: model.trim(),
 				outputDir,
+				localBackend: local?.localBackend || 'embedded',
 				localBaseUrl: local?.localBaseUrl,
 				localSttMode: local?.localSttMode,
 				localWhisperModelPath: local?.localWhisperModelPath,

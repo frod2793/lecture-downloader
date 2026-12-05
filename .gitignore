@@ -92,3 +92,7 @@ typings/
 out/
 
 dist/
+
+# Embedded local AI runtimes (populated at build time)
+bin/llama/
+bin/whisper/

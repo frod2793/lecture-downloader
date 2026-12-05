@@ -3,6 +3,7 @@
 
 import { contextBridge, ipcRenderer } from 'electron';
 import {
+	EmbeddedLlmModelId,
 	ModelDownloadProgressDTO,
 	SummaryProgressDTO,
 	SummaryRequestOptions,
@@ -47,6 +48,12 @@ contextBridge.exposeInMainWorld('bridge', {
 	openPath: (targetPath: string) => ipcRenderer.invoke('open-path', targetPath),
 	listLocalModels: (baseUrl: string) =>
 		ipcRenderer.invoke('list-local-models', baseUrl),
+	getLocalRuntimeStatus: () =>
+		ipcRenderer.invoke('get-local-runtime-status'),
+	ensureDefaultLocalModels: () =>
+		ipcRenderer.invoke('ensure-default-local-models'),
+	downloadEmbeddedLlm: (modelId: EmbeddedLlmModelId) =>
+		ipcRenderer.invoke('download-embedded-llm', modelId),
 	selectWhisperModel: () => ipcRenderer.invoke('select-whisper-model'),
 	pullOllamaModel: (baseUrl: string, modelName: string) =>
 		ipcRenderer.invoke('pull-ollama-model', baseUrl, modelName),

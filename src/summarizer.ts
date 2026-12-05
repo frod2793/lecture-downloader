@@ -4,6 +4,17 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
+	DEFAULT_EMBEDDED_LLM_ID,
+	DEFAULT_WHISPER_PRESET,
+	downloadEmbeddedLlmModel,
+	downloadWhisperModel,
+	embeddedLlamaManager,
+	getEmbeddedLlmPath,
+	getWhisperModelsDir,
+	isEmbeddedLlmModelId,
+	resolveBundledBinary,
+} from './localRuntime';
+import {
 	LocalModelListDTO,
 	LocalSttMode,
 	ModelDownloadProgressDTO,
@@ -12,8 +23,9 @@ import {
 	SummaryRequestOptions,
 	SummaryResultDTO,
 	SummaryTargetFileDTO,
-	WhisperModelPreset,
 } from './models/SummaryDTO';
+
+export { downloadWhisperModel };
 
 const SUPPORTED_MEDIA_EXTENSIONS = new Set(['.mp4', '.mp3', '.m4a', '.wav']);
 const SUPPORTED_TEXT_EXTENSIONS = new Set(['.txt', '.srt', '.vtt']);
@@ -172,6 +184,41 @@ function extractSpeechAudio(
 					reject(new Error('Aborted'));
 				} else {
 					reject(new Error(`오디오 추출 실패: ${err.message}`));
+				}
+			});
+
+		const onAbort = () => command.kill('SIGKILL');
+		if (signal) {
+			signal.addEventListener('abort', onAbort, { once: true });
+		}
+		command.save(outputPath);
+	});
+}
+
+function extractSpeechWav(
+	inputPath: string,
+	tempDir: string,
+	signal?: AbortSignal,
+): Promise<string> {
+	return new Promise((resolve, reject) => {
+		if (signal?.aborted) {
+			reject(new Error('Aborted'));
+			return;
+		}
+
+		const outputPath = path.join(tempDir, 'speech.wav');
+		const command = ffmpeg(inputPath)
+			.noVideo()
+			.audioChannels(1)
+			.audioFrequency(16000)
+			.audioCodec('pcm_s16le')
+			.toFormat('wav')
+			.on('end', () => resolve(outputPath))
+			.on('error', (err: Error) => {
+				if (signal?.aborted || err.message.includes('SIGKILL')) {
+					reject(new Error('Aborted'));
+				} else {
+					reject(new Error(`WAV 오디오 추출 실패: ${err.message}`));
 				}
 			});
 
@@ -357,6 +404,7 @@ function runProcess(
 	bin: string,
 	args: string[],
 	signal?: AbortSignal,
+	options?: { cwd?: string; env?: NodeJS.ProcessEnv },
 ): Promise<{ stdout: string; stderr: string }> {
 	return new Promise((resolve, reject) => {
 		if (signal?.aborted) {
@@ -364,7 +412,11 @@ function runProcess(
 			return;
 		}
 
-		const child = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+		const child = spawn(bin, args, {
+			stdio: ['ignore', 'pipe', 'pipe'],
+			cwd: options?.cwd,
+			env: options?.env,
+		});
 		let stdout = '';
 		let stderr = '';
 
@@ -505,7 +557,12 @@ async function transcribeLocally(
 		);
 	}
 
-	const whisperCliBin = findExecutable('whisper-cli');
+	const whisperCliBin =
+		options.bundledWhisperCliPath &&
+		fs.existsSync(options.bundledWhisperCliPath)
+			? options.bundledWhisperCliPath
+			: resolveBundledBinary('whisper', 'whisper-cli', options.bundledBinDir) ||
+				findExecutable('whisper-cli');
 	const ggmlModel = findWhisperGgmlModel(
 		options.localWhisperModelPath,
 		options.extraWhisperDirs || [],
@@ -516,6 +573,16 @@ async function transcribeLocally(
 			0.4,
 		);
 		const outBase = path.join(tempDir, 'transcript');
+		const binDir = path.dirname(whisperCliBin);
+		const procEnv =
+			process.platform === 'darwin'
+				? {
+						...process.env,
+						DYLD_LIBRARY_PATH: process.env.DYLD_LIBRARY_PATH
+							? `${binDir}:${process.env.DYLD_LIBRARY_PATH}`
+							: binDir,
+					}
+				: process.env;
 		await runProcess(
 			whisperCliBin,
 			[
@@ -531,6 +598,7 @@ async function transcribeLocally(
 				audioPath,
 			],
 			signal,
+			{ cwd: binDir, env: procEnv },
 		);
 		const txtPath = `${outBase}.txt`;
 		if (!fs.existsSync(txtPath)) {
@@ -932,11 +1000,13 @@ async function summarizeWithLocalModel(
 	model: string,
 	onStage: (msg: string, ratio: number) => void,
 	signal?: AbortSignal,
+	chunkChars: number = LOCAL_TRANSCRIPT_CHUNK_CHARS,
 ): Promise<string> {
 	const systemPrompt =
 		'당신은 대학 온라인 강의를 학생이 복습하기 좋게 한국어 Markdown 노트로 정리하는 조교입니다.';
+	const singleShotLimit = Math.max(chunkChars + 2000, Math.round(chunkChars * 1.2));
 
-	if (transcript.length <= 18000) {
+	if (transcript.length <= singleShotLimit) {
 		onStage(`로컬 모델(${model})로 요약 생성 중...`, 0.78);
 		return callLocalLlm(
 			baseUrl,
@@ -948,8 +1018,8 @@ async function summarizeWithLocalModel(
 	}
 
 	const chunks: string[] = [];
-	for (let pos = 0; pos < transcript.length; pos += LOCAL_TRANSCRIPT_CHUNK_CHARS) {
-		chunks.push(transcript.slice(pos, pos + LOCAL_TRANSCRIPT_CHUNK_CHARS));
+	for (let pos = 0; pos < transcript.length; pos += chunkChars) {
+		chunks.push(transcript.slice(pos, pos + chunkChars));
 	}
 
 	const partials: string[] = [];
@@ -1138,164 +1208,6 @@ export async function pullOllamaModel(
 	}
 }
 
-const WHISPER_PRESET_FILES: Record<WhisperModelPreset, string> = {
-	tiny: 'ggml-tiny.bin',
-	base: 'ggml-base.bin',
-	small: 'ggml-small.bin',
-	medium: 'ggml-medium.bin',
-};
-
-export async function downloadWhisperModel(
-	preset: WhisperModelPreset,
-	targetDir: string,
-	onProgress?: (progress: ModelDownloadProgressDTO) => void,
-	signal?: AbortSignal,
-): Promise<ModelDownloadResultDTO> {
-	const fileName = WHISPER_PRESET_FILES[preset];
-	if (!fileName) {
-		return {
-			success: false,
-			kind: 'whisper',
-			modelName: String(preset),
-			error: '지원하지 않는 Whisper 모델 프리셋입니다.',
-		};
-	}
-
-	fs.mkdirSync(targetDir, { recursive: true });
-	const finalPath = path.join(targetDir, fileName);
-	const partPath = `${finalPath}.part`;
-
-	if (fs.existsSync(finalPath) && fs.statSync(finalPath).size > 1024 * 1024) {
-		if (onProgress) {
-			onProgress({
-				kind: 'whisper',
-				modelName: fileName,
-				status: `${fileName} 이미 다운로드됨`,
-				progress: 100,
-			});
-		}
-		return {
-			success: true,
-			kind: 'whisper',
-			modelName: fileName,
-			filePath: finalPath,
-		};
-	}
-
-	const url = `https://huggingface.co/ggerganov/whisper.cpp/resolve/main/${fileName}`;
-	let writeStream: fs.WriteStream | null = null;
-
-	try {
-		if (onProgress) {
-			onProgress({
-				kind: 'whisper',
-				modelName: fileName,
-				status: `Whisper 모델 연결 중: ${fileName}`,
-				progress: 0,
-			});
-		}
-
-		const res = await fetch(url, { redirect: 'follow', signal });
-		if (!res.ok || !res.body) {
-			return {
-				success: false,
-				kind: 'whisper',
-				modelName: fileName,
-				error: `Whisper 모델 다운로드 실패 (${res.status})`,
-			};
-		}
-
-		const totalBytes = Number(res.headers.get('content-length') || '0');
-		let downloadedBytes = 0;
-		let lastEmitTime = 0;
-
-		writeStream = fs.createWriteStream(partPath);
-		const reader = res.body.getReader();
-
-		let doneReading = false;
-		while (!doneReading) {
-			throwIfAborted(signal);
-			const chunk = await reader.read();
-			doneReading = chunk.done;
-			if (chunk.value) {
-				downloadedBytes += chunk.value.byteLength;
-				const canContinue = writeStream.write(Buffer.from(chunk.value));
-				if (!canContinue) {
-					await new Promise<void>((resolve) => {
-						writeStream?.once('drain', () => resolve());
-					});
-				}
-
-				const now = Date.now();
-				if (onProgress && (now - lastEmitTime > 150 || doneReading)) {
-					lastEmitTime = now;
-					const progress =
-						totalBytes > 0
-							? Math.min(100, Math.round((downloadedBytes / totalBytes) * 100))
-							: 0;
-					onProgress({
-						kind: 'whisper',
-						modelName: fileName,
-						status: `Whisper 다운로드 중: ${fileName}`,
-						progress,
-						downloadedMB: Number((downloadedBytes / (1024 * 1024)).toFixed(1)),
-						totalMB:
-							totalBytes > 0
-								? Number((totalBytes / (1024 * 1024)).toFixed(1))
-								: undefined,
-					});
-				}
-			}
-		}
-
-		await new Promise<void>((resolve, reject) => {
-			writeStream?.on('error', reject);
-			writeStream?.end(() => resolve());
-		});
-		writeStream = null;
-
-		fs.renameSync(partPath, finalPath);
-		if (onProgress) {
-			onProgress({
-				kind: 'whisper',
-				modelName: fileName,
-				status: `${fileName} 다운로드 완료`,
-				progress: 100,
-			});
-		}
-
-		return {
-			success: true,
-			kind: 'whisper',
-			modelName: fileName,
-			filePath: finalPath,
-		};
-	} catch (err) {
-		if (writeStream) {
-			writeStream.destroy();
-			writeStream = null;
-		}
-		if (fs.existsSync(partPath)) {
-			fs.rmSync(partPath, { force: true });
-		}
-		const msg = err instanceof Error ? err.message : String(err);
-		if (signal?.aborted || msg === 'Aborted' || msg.includes('abort')) {
-			return {
-				success: false,
-				kind: 'whisper',
-				modelName: fileName,
-				error: 'Whisper 모델 다운로드가 취소되었습니다.',
-			};
-		}
-		return {
-			success: false,
-			kind: 'whisper',
-			modelName: fileName,
-			error: `Whisper 모델 다운로드 오류: ${msg}`,
-		};
-	}
-}
-
 export async function listLocalModels(
 	rawBaseUrl: string,
 ): Promise<LocalModelListDTO> {
@@ -1418,9 +1330,74 @@ export async function summarizeLectures(
 			? 'gemini-2.5-flash'
 			: options.provider === 'openai'
 				? 'gpt-4o-mini'
-				: 'gemma3:4b';
+				: options.localBackend === 'external'
+					? 'gemma3:4b'
+					: DEFAULT_EMBEDDED_LLM_ID;
 	const model = options.model?.trim() || defaultModel;
 	const apiKey = options.apiKey?.trim() || '';
+	const isEmbeddedLocal =
+		options.provider === 'local' &&
+		(options.localBackend || 'embedded') === 'embedded';
+
+	const resolveLocalEndpoint = async (
+		onStage: (msg: string, ratio: number) => void,
+	): Promise<{ baseUrl: string; modelName: string; chunkChars: number }> => {
+		if (!isEmbeddedLocal) {
+			return {
+				baseUrl: options.localBaseUrl || 'http://localhost:11434',
+				modelName: model,
+				chunkChars: LOCAL_TRANSCRIPT_CHUNK_CHARS,
+			};
+		}
+
+		if (!options.userDataDir) {
+			throw new Error('내장 로컬 모델 경로(userDataDir)가 설정되지 않았습니다.');
+		}
+		const embeddedModelId = isEmbeddedLlmModelId(model)
+			? model
+			: DEFAULT_EMBEDDED_LLM_ID;
+		const ggufPath = getEmbeddedLlmPath(embeddedModelId, options.userDataDir);
+		if (!fs.existsSync(ggufPath) || fs.statSync(ggufPath).size < 50 * 1024 * 1024) {
+			onStage(`기본 로컬 모델(${embeddedModelId}) 자동 설치 중...`, 0.55);
+			const dlRes = await downloadEmbeddedLlmModel(
+				embeddedModelId,
+				options.userDataDir,
+				(p) => {
+					onStage(
+						`기본 로컬 모델 설치 중 (${p.progress}%): ${p.modelName}`,
+						0.55 + (p.progress / 100) * 0.15,
+					);
+				},
+				signal,
+			);
+			if (!dlRes.success) {
+				throw new Error(dlRes.error || '기본 로컬 모델 설치 실패');
+			}
+		}
+
+		const llamaServerBin = resolveBundledBinary(
+			'llama',
+			'llama-server',
+			options.bundledBinDir,
+		);
+		if (!llamaServerBin) {
+			throw new Error(
+				'내장 로컬 AI 엔진(llama-server)을 찾을 수 없습니다. 앱을 다시 설치하거나 고급 설정에서 외부 Ollama 서버를 선택해주세요.',
+			);
+		}
+
+		onStage(`내장 로컬 모델(${embeddedModelId}) 시작 중...`, 0.72);
+		const running = await embeddedLlamaManager.ensureRunning(
+			ggufPath,
+			llamaServerBin,
+			signal,
+		);
+		return {
+			baseUrl: running.baseUrl,
+			modelName: running.modelName,
+			chunkChars: 6000,
+		};
+	};
 
 	for (let i = 0; i < total; i++) {
 		if (signal?.aborted) {
@@ -1482,22 +1459,55 @@ export async function summarizeLectures(
 						signal,
 					);
 				} else {
+					const localEndpoint = await resolveLocalEndpoint((msg, ratio) =>
+						emit(`[${i + 1}/${total}] ${msg}`, ratio),
+					);
 					summaryMarkdown = await summarizeWithLocalModel(
 						transcript,
 						lectureTitle,
-						options.localBaseUrl || 'http://localhost:11434',
-						model,
+						localEndpoint.baseUrl,
+						localEndpoint.modelName,
 						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
+						localEndpoint.chunkChars,
 					);
 				}
 			} else {
-				emit(`[${i + 1}/${total}] 오디오 추출 중: ${fileName}`, 0.1);
-				const speechAudioPath = await extractSpeechAudio(
-					filePath,
-					tempDir,
-					signal,
-				);
+				const sttMode: LocalSttMode = options.localSttMode || 'auto';
+				const needsLocalWav =
+					options.provider === 'local' &&
+					(sttMode === 'auto' || sttMode === 'whisper-cli');
+
+				if (
+					isEmbeddedLocal &&
+					needsLocalWav &&
+					options.userDataDir &&
+					!findWhisperGgmlModel(
+						options.localWhisperModelPath,
+						options.extraWhisperDirs || [],
+					)
+				) {
+					emit(`[${i + 1}/${total}] 기본 Whisper 음성인식 모델 설치 중...`, 0.05);
+					const whisperDl = await downloadWhisperModel(
+						DEFAULT_WHISPER_PRESET,
+						getWhisperModelsDir(options.userDataDir),
+						(p) => {
+							emit(
+								`[${i + 1}/${total}] Whisper base 설치 중 (${p.progress}%)`,
+								0.05 + (p.progress / 100) * 0.08,
+							);
+						},
+						signal,
+					);
+					if (!whisperDl.success) {
+						throw new Error(whisperDl.error || 'Whisper 모델 설치 실패');
+					}
+				}
+
+				emit(`[${i + 1}/${total}] 오디오 추출 중: ${fileName}`, 0.14);
+				const speechAudioPath = needsLocalWav
+					? await extractSpeechWav(filePath, tempDir, signal)
+					: await extractSpeechAudio(filePath, tempDir, signal);
 
 				if (options.provider === 'gemini') {
 					summaryMarkdown = await summarizeWithGemini(
@@ -1533,13 +1543,17 @@ export async function summarizeLectures(
 						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
 					);
+					const localEndpoint = await resolveLocalEndpoint((msg, ratio) =>
+						emit(`[${i + 1}/${total}] ${msg}`, ratio),
+					);
 					summaryMarkdown = await summarizeWithLocalModel(
 						transcript,
 						lectureTitle,
-						options.localBaseUrl || 'http://localhost:11434',
-						model,
+						localEndpoint.baseUrl,
+						localEndpoint.modelName,
 						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
+						localEndpoint.chunkChars,
 					);
 				}
 			}

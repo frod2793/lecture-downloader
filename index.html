@@ -180,9 +180,9 @@
 						<div class="form-group">
 							<label for="summary-provider">AI 엔진</label>
 							<select id="summary-provider" class="pixel-select">
-								<option value="gemini">Google Gemini (무료 API 키 · 권장)</option>
+								<option value="local">로컬 모델 (기본 내장 · Qwen / Gemma)</option>
+								<option value="gemini">Google Gemini (무료 API 키)</option>
 								<option value="openai">OpenAI (Whisper + GPT)</option>
-								<option value="local">로컬 모델 (Ollama · Gemma 등)</option>
 							</select>
 						</div>
 						<div class="form-group">
@@ -206,36 +206,16 @@
 						class="local-settings-box"
 						style="display: none"
 					>
-						<div class="local-download-toolbar">
+						<div id="local-default-status-box" class="local-status-banner pending">
+							<span id="local-default-status-text" class="local-status-text">
+								기본 로컬 모델 상태 확인 중...
+							</span>
 							<button
 								type="button"
-								id="pull-ollama-model-btn"
+								id="install-default-local-btn"
 								class="btn btn-primary small"
 							>
-								모델 다운로드
-							</button>
-							<button
-								type="button"
-								id="open-ollama-site-btn"
-								class="btn btn-secondary small"
-							>
-								Ollama 설치
-							</button>
-						</div>
-
-						<div class="select-with-btn whisper-download-row">
-							<select id="whisper-download-preset" class="pixel-select">
-								<option value="base">Whisper base (~142MB · 권장)</option>
-								<option value="tiny">Whisper tiny (~75MB · 초고속)</option>
-								<option value="small">Whisper small (~466MB · 균형)</option>
-								<option value="medium">Whisper medium (~1.5GB · 고정확도)</option>
-							</select>
-							<button
-								type="button"
-								id="download-whisper-model-btn"
-								class="btn btn-secondary small"
-							>
-								Whisper 받기
+								기본 모델 설치
 							</button>
 						</div>
 
@@ -267,31 +247,77 @@
 						</div>
 
 						<details id="local-advanced-settings" class="pixel-details">
-							<summary>고급 설정 (서버 URL · 직접 모델명 · STT)</summary>
+							<summary>고급 설정 (외부 Ollama · Whisper · STT)</summary>
 							<div class="pixel-details-body">
-								<div class="summary-grid">
-									<div class="form-group">
-										<label for="local-llm-url">로컬 서버 URL</label>
-										<input
-											type="text"
-											id="local-llm-url"
-											placeholder="http://localhost:11434 또는 http://localhost:1234/v1"
-										/>
+								<div class="form-group">
+									<label for="local-backend-mode">로컬 실행 엔진</label>
+									<select id="local-backend-mode" class="pixel-select">
+										<option value="embedded">앱 기본 내장 엔진 (권장 · Ollama 불필요)</option>
+										<option value="external">외부 로컬 서버 (Ollama · LM Studio)</option>
+									</select>
+								</div>
+
+								<div id="external-ollama-controls" style="display: none">
+									<div class="local-download-toolbar">
+										<button
+											type="button"
+											id="pull-ollama-model-btn"
+											class="btn btn-primary small"
+										>
+											모델 다운로드
+										</button>
+										<button
+											type="button"
+											id="open-ollama-site-btn"
+											class="btn btn-secondary small"
+										>
+											Ollama 설치
+										</button>
 									</div>
-									<div class="form-group">
-										<label for="local-custom-model">직접 모델명 입력 (선택)</label>
-										<input
-											type="text"
-											id="local-custom-model"
-											placeholder="예: gemma3:4b, gemma3:12b"
-										/>
+
+									<div class="summary-grid">
+										<div class="form-group">
+											<label for="local-llm-url">로컬 서버 URL</label>
+											<input
+												type="text"
+												id="local-llm-url"
+												placeholder="http://localhost:11434 또는 http://localhost:1234/v1"
+											/>
+										</div>
+										<div class="form-group">
+											<label for="local-custom-model">직접 모델명 입력 (선택)</label>
+											<input
+												type="text"
+												id="local-custom-model"
+												placeholder="예: gemma3:4b, gemma3:12b"
+											/>
+										</div>
+									</div>
+								</div>
+
+								<div class="form-group">
+									<label for="whisper-download-preset">추가 Whisper 음성인식 모델</label>
+									<div class="select-with-btn whisper-download-row">
+										<select id="whisper-download-preset" class="pixel-select">
+											<option value="base">Whisper base (~142MB · 기본)</option>
+											<option value="tiny">Whisper tiny (~75MB · 초고속)</option>
+											<option value="small">Whisper small (~466MB · 균형)</option>
+											<option value="medium">Whisper medium (~1.5GB · 고정확도)</option>
+										</select>
+										<button
+											type="button"
+											id="download-whisper-model-btn"
+											class="btn btn-secondary small"
+										>
+											Whisper 받기
+										</button>
 									</div>
 								</div>
 
 								<div class="form-group">
 									<label for="local-stt-mode">로컬 음성인식(STT) 방식</label>
 									<select id="local-stt-mode" class="pixel-select">
-										<option value="auto">자동 감지 (whisper-cli / mlx_whisper / whisper)</option>
+										<option value="auto">자동 감지 (내장 whisper-cli · 권장)</option>
 										<option value="whisper-cli">whisper-cli (GGML .bin 모델)</option>
 										<option value="whisper-server">로컬 Whisper 서버 (HTTP)</option>
 										<option value="openai-whisper">OpenAI Whisper + 로컬 모델 요약</option>
@@ -304,7 +330,7 @@
 										<input
 											type="text"
 											id="local-whisper-model-path"
-											placeholder="자동 탐색 또는 ggml-base.bin 선택"
+											placeholder="자동 탐색 (기본 ggml-base.bin) 또는 직접 선택"
 										/>
 										<button
 											type="button"

@@ -1,6 +1,6 @@
 # 🎓 온라인 강의 다운로더 (online-class-downloader)
 
-광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(Gemini · OpenAI · 로컬 Ollama/Gemma)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.5.0`)
+광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(기본 내장 로컬 모델 · Gemini · OpenAI)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.5.0`)
 
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
 - **릴리스 다운로드**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
@@ -92,27 +92,27 @@
 
 ---
 
-### 5단계-B: AI 강의 내용 요약 (로컬 모델: Ollama · Gemma 3 · LM Studio)
+### 5단계-B: AI 강의 내용 요약 (기본 내장 로컬 모델 · Ollama/LM Studio)
 
-API 키 없이 내 PC의 로컬 LLM으로 무료·비공개 요약을 수행할 수 있습니다.
+**API 키나 Ollama 별도 설치 없이** 앱에 내장된 로컬 AI 엔진(`llama.cpp` + `whisper.cpp`)으로 무료·오프라인 요약을 바로 사용할 수 있습니다.
 
-1. Ollama 또는 OpenAI 호환 로컬 서버(예: LM Studio `http://localhost:1234/v1`)를 실행합니다. (`Ollama 설치 페이지` 버튼으로 바로 설치 가능)
-2. **AI 엔진**에서 `로컬 모델 (Ollama · Gemma 등)`을 선택한 뒤:
-   - 원하는 모델(`gemma3:4b`, `gemma3:12b`, `qwen2.5:7b` 등)을 고르고 **`모델 다운로드`** 버튼으로 앱 안에서 바로 다운로드할 수 있습니다. (이미 받은 모델은 `조회`로 불러옵니다.)
-3. **음성인식(Whisper)** 도 **`Whisper 받기`**(`tiny` / `base` / `small` / `medium`)로 1클릭 다운로드할 수 있으며, 서버 URL·직접 모델명 입력·STT 방식 변경은 **`고급 설정`** 을 펼쳐 조정할 수 있습니다. (`.txt`/`.srt`/`.vtt` 자막 파일은 음성인식 없이 바로 요약됩니다.)
+1. 앱 첫 실행 시 기본 로컬 모델(**Qwen2.5 1.5B + Whisper base**, 약 1.2GB)이 자동으로 다운로드 및 설치됩니다.
+2. **AI 엔진** 기본값인 `로컬 모델 (기본 내장 · Qwen / Gemma)` 상태에서 강의를 고르고 **`선택한 강의 요약 시작`** 을 누르면 즉시 전사 및 요약이 진행됩니다. (`요약 모델`에서 `Qwen2.5 1.5B/3B` 또는 `Gemma 3 1B/4B/12B` 선택 가능)
+3. 필요 시 `고급 설정`을 펼쳐 외부 로컬 서버(Ollama · LM Studio), 추가 Whisper 모델(`tiny` / `base` / `small` / `medium`), STT 방식을 변경할 수 있습니다. (`.txt`/`.srt`/`.vtt` 자막 파일은 음성인식 없이 바로 요약됩니다.)
 4. 요약이 완료되면 하단 **강의 요약 노트** 영역에서 탭으로 이동하며 바로 읽고, `요약 복사` 또는 `파일 열기`로 활용할 수 있습니다. (이미 요약된 파일은 `요약 보기` 버튼으로 즉시 열 수 있습니다.)
 
 <p align="center">
-  <img src="./assets/screenshots/05-ai-summary.png" alt="5단계-B: 로컬 모델(Ollama/Gemma) AI 요약 및 노트 뷰어" width="520" />
+  <img src="./assets/screenshots/05-ai-summary.png" alt="5단계-B: 기본 내장 로컬 모델 AI 요약 및 노트 뷰어" width="520" />
 </p>
 
 ### AI 요약 엔진 비교
 
 | AI 엔진 | 대표 모델 | API 키 | 처리 방식 | 추천 용도 |
 | :--- | :--- | :---: | :--- | :--- |
-| **Google Gemini** | `gemini-2.5-flash`, `gemini-2.5-pro` | 필요 (무료 발급) | 앱 내 Gemini Files API 호출 | 구글 로그인만으로 무료 키 발급·가장 간편한 요약 |
-| **OpenAI** | `whisper-1` + `gpt-4o-mini` / `gpt-4o` | 필요 | 20MB 단위 분할 전사 후 GPT 요약 | 안정적인 음성 전사 + 정밀 요약 |
-| **로컬 모델** | `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b` 등 | 불필요* | 로컬 Whisper(`whisper-cli` 등) 또는 자막 직접 입력 | 완전 오프라인·무료·개인정보 보호 |
+| **로컬 모델 (기본 내장)** | `Qwen2.5 1.5B/3B`, `Gemma 3 1B/4B/12B` | 불필요 | 앱 내장 `llama.cpp` + `whisper.cpp` (첫 실행 자동 설치) | 별도 설정 없는 완전 무료·오프라인 요약 (권장) |
+| **Google Gemini** | `gemini-2.5-flash`, `gemini-2.5-pro` | 필요 (무료 발급) | 앱 내 Gemini Files API 호출 | 구글 로그인만으로 무료 키 발급·대용량 고속 요약 |
+| **OpenAI** | `whisper-1` + `gpt-4o-mini` / `gpt-4o` | 필요 | 20MB 단위 분할 전사 후 GPT 요약 | 안정적인 클라우드 음성 전사 + 정밀 요약 |
+| **외부 로컬 서버** | Ollama (`gemma3:4b` 등) · LM Studio | 불필요* | 외부 로컬 서버 HTTP 연동 (`고급 설정`) | 이미 Ollama 등을 운영 중인 고급 사용자 |
 
 > \* `OpenAI Whisper + 로컬 모델 요약` 하이브리드 STT 모드 선택 시에만 OpenAI API 키가 필요합니다.
 
@@ -159,7 +159,8 @@ lecture-downloader/
 │   ├── main.ts                 # Electron 메인 프로세스 (윈도우 생성, FFmpeg 경로, 자동 업데이트)
 │   ├── bridge.ts               # IPC 핸들러 및 다운로드/요약 취소(AbortController) 관리
 │   ├── browser.ts              # Puppeteer 기반 KLAS 로그인, 강의 조회, 다운로드 및 MP3 변환
-│   ├── summarizer.ts           # Gemini / OpenAI / 로컬(Ollama·Gemma) 강의 요약, 모델 다운로드 및 STT 엔진
+│   ├── summarizer.ts           # Gemini / OpenAI / 로컬(내장·Ollama) 강의 요약 및 STT 엔진
+│   ├── localRuntime.ts         # 내장 llama.cpp / whisper.cpp 런타임 및 기본 모델 자동 설치기
 │   ├── preload.ts              # Renderer에 window.bridge API 노출
 │   ├── renderer.ts             # UI 엔트리포인트 및 이벤트 바인딩
 │   ├── index.css               # 16-bit 픽셀 아트 스타일시트

@@ -1216,6 +1216,43 @@ progress::-webkit-progress-value {
 	margin-bottom: 0.85rem;
 }
 
+.local-status-banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	padding: 0.6rem 0.75rem;
+	margin-bottom: 0.75rem;
+	border: 2px solid var(--ink);
+	background-color: var(--card-bg);
+	box-shadow: 2px 2px 0 var(--ink);
+}
+
+.local-status-banner.ready {
+	background-color: #e9f9ee;
+}
+
+.local-status-banner.pending {
+	background-color: #fff6df;
+}
+
+.local-status-banner.installing {
+	background-color: #e7eeff;
+}
+
+.local-status-text {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--ink);
+	flex: 1;
+	min-width: 0;
+}
+
+.local-status-banner .btn {
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
 .whisper-download-row {
 	margin-top: 0.5rem;
 }

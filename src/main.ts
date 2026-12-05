@@ -85,6 +85,11 @@ app.on('window-all-closed', () =>
     }
 });
 
+app.on('before-quit', () =>
+{
+    BridgeHandler.cleanup();
+});
+
 // 이 메서드는 Electron이 초기화를 마치고 브라우저 창을 생성할 준비가 되었을 때 호출됩니다.
 
 // 일부 API는 이 이벤트가 발생한 이후에만 사용할 수 있습니다.

@@ -8,6 +8,16 @@ import {
 	getLectureList,
 } from './browser';
 import {
+	downloadEmbeddedLlmModel,
+	embeddedLlamaManager,
+	ensureDefaultLocalModels,
+	getLocalRuntimeStatus,
+	getWhisperModelsDir,
+	resolveBundledBinary,
+} from './localRuntime';
+import {
+	EmbeddedLlmModelId,
+	ModelDownloadResultDTO,
 	SummaryRequestOptions,
 	WhisperModelPreset,
 } from './models/SummaryDTO';
@@ -25,7 +35,20 @@ export default class BridgeHandler
     private static abortController: AbortController | null = null;
     private static summaryAbortController: AbortController | null = null;
     private static modelDownloadAbortController: AbortController | null = null;
+    private static defaultModelsPromise: Promise<ModelDownloadResultDTO> | null = null;
     private static isHandlersRegistered = false;
+
+    private static getBundledBinDir(): string
+    {
+        return app.isPackaged
+            ? path.join(process.resourcesPath, 'bin')
+            : path.join(app.getAppPath(), 'bin');
+    }
+
+    public static cleanup(): void
+    {
+        void embeddedLlamaManager.stop();
+    }
 
     /**
      * BridgeHandler 초기화 (창이 생성될 때마다 호출)
@@ -60,6 +83,9 @@ export default class BridgeHandler
             'read-summary-file',
             'open-path',
             'list-local-models',
+            'get-local-runtime-status',
+            'ensure-default-local-models',
+            'download-embedded-llm',
             'select-whisper-model',
             'pull-ollama-model',
             'download-whisper-model',
@@ -202,9 +228,17 @@ export default class BridgeHandler
                 this.summaryAbortController = new AbortController();
                 try
                 {
-                    const whisperModelsDir = path.join(app.getPath('userData'), 'whisper-models');
+                    const userDataDir = app.getPath('userData');
+                    const bundledBinDir = this.getBundledBinDir();
+                    const whisperModelsDir = getWhisperModelsDir(userDataDir);
+                    const bundledWhisperCliPath =
+                        resolveBundledBinary('whisper', 'whisper-cli', bundledBinDir) ||
+                        undefined;
                     const mergedOptions: SummaryRequestOptions = {
                         ...options,
+                        userDataDir,
+                        bundledBinDir,
+                        bundledWhisperCliPath,
                         extraWhisperDirs: [whisperModelsDir],
                     };
                     return await summarizeLectures(
@@ -264,6 +298,73 @@ export default class BridgeHandler
         {
             return listLocalModels(baseUrl);
         });
+
+        ipcMain.handle('get-local-runtime-status', () =>
+        {
+            return getLocalRuntimeStatus(
+                app.getPath('userData'),
+                this.getBundledBinDir()
+            );
+        });
+
+        ipcMain.handle('ensure-default-local-models', async () =>
+        {
+            if (this.defaultModelsPromise)
+            {
+                return this.defaultModelsPromise;
+            }
+            this.modelDownloadAbortController = new AbortController();
+            const run = ensureDefaultLocalModels(
+                app.getPath('userData'),
+                (progress) =>
+                {
+                    if (this.activeWindow != null)
+                    {
+                        this.activeWindow.webContents.send(
+                            'model-download-progress',
+                            progress
+                        );
+                    }
+                },
+                this.modelDownloadAbortController.signal
+            ).finally(() =>
+            {
+                this.defaultModelsPromise = null;
+                this.modelDownloadAbortController = null;
+            });
+            this.defaultModelsPromise = run;
+            return run;
+        });
+
+        ipcMain.handle(
+            'download-embedded-llm',
+            async (_, modelId: EmbeddedLlmModelId) =>
+            {
+                this.modelDownloadAbortController = new AbortController();
+                try
+                {
+                    return await downloadEmbeddedLlmModel(
+                        modelId,
+                        app.getPath('userData'),
+                        (progress) =>
+                        {
+                            if (this.activeWindow != null)
+                            {
+                                this.activeWindow.webContents.send(
+                                    'model-download-progress',
+                                    progress
+                                );
+                            }
+                        },
+                        this.modelDownloadAbortController.signal
+                    );
+                }
+                finally
+                {
+                    this.modelDownloadAbortController = null;
+                }
+            }
+        );
 
         ipcMain.handle('select-whisper-model', async () =>
         {
