@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { summarizeWithChromeWeb } from './chromeAi';
+import { getValidGoogleOAuthToken } from './googleOAuth';
 import {
 	LocalModelListDTO,
 	LocalSttMode,
@@ -20,7 +20,16 @@ const SUPPORTED_MEDIA_EXTENSIONS = new Set(['.mp4', '.mp3', '.m4a', '.wav']);
 const SUPPORTED_TEXT_EXTENSIONS = new Set(['.txt', '.srt', '.vtt']);
 const WHISPER_MAX_BYTES = 20 * 1024 * 1024;
 const WHISPER_SEGMENT_SECONDS = 900;
+const OAUTH_INLINE_MAX_BYTES = 12 * 1024 * 1024;
+const OAUTH_SEGMENT_SECONDS = 900;
 const LOCAL_TRANSCRIPT_CHUNK_CHARS = 15000;
+
+function getGeminiApiBase(): string {
+	return (
+		process.env.GEMINI_API_BASE?.trim() ||
+		'https://generativelanguage.googleapis.com'
+	).replace(/\/+$/, '');
+}
 
 interface GeminiFileResource {
 	name?: string;
@@ -184,13 +193,16 @@ function extractSpeechAudio(
 	});
 }
 
-function splitAudioForWhisper(
+function splitAudioBySize(
 	mp3Path: string,
 	tempDir: string,
+	maxBytes: number,
+	segmentSeconds: number,
+	prefix: string,
 	signal?: AbortSignal,
 ): Promise<string[]> {
 	const stats = fs.statSync(mp3Path);
-	if (stats.size <= WHISPER_MAX_BYTES) {
+	if (stats.size <= maxBytes) {
 		return Promise.resolve([mp3Path]);
 	}
 
@@ -200,20 +212,21 @@ function splitAudioForWhisper(
 			return;
 		}
 
-		const pattern = path.join(tempDir, 'chunk_%03d.mp3');
+		const pattern = path.join(tempDir, `${prefix}_%03d.mp3`);
+		const regex = new RegExp(`^${prefix}_\\d+\\.mp3$`);
 		const command = ffmpeg(mp3Path)
 			.outputOptions([
 				'-f',
 				'segment',
 				'-segment_time',
-				String(WHISPER_SEGMENT_SECONDS),
+				String(segmentSeconds),
 				'-c',
 				'copy',
 			])
 			.on('end', () => {
 				const chunks = fs
 					.readdirSync(tempDir)
-					.filter((f) => /^chunk_\d+\.mp3$/.test(f))
+					.filter((f) => regex.test(f))
 					.sort()
 					.map((f) => path.join(tempDir, f));
 				if (chunks.length === 0) {
@@ -236,6 +249,21 @@ function splitAudioForWhisper(
 		}
 		command.save(pattern);
 	});
+}
+
+function splitAudioForWhisper(
+	mp3Path: string,
+	tempDir: string,
+	signal?: AbortSignal,
+): Promise<string[]> {
+	return splitAudioBySize(
+		mp3Path,
+		tempDir,
+		WHISPER_MAX_BYTES,
+		WHISPER_SEGMENT_SECONDS,
+		'chunk',
+		signal,
+	);
 }
 
 function buildMultipartBody(
@@ -738,6 +766,153 @@ async function summarizeWithGemini(
 			).catch(() => {});
 		}
 	}
+}
+
+async function callGeminiGenerateWithOAuth(
+	model: string,
+	accessToken: string,
+	projectId: string | undefined,
+	parts: Array<Record<string, unknown>>,
+	signal?: AbortSignal,
+): Promise<string> {
+	const headers: Record<string, string> = {
+		'Content-Type': 'application/json',
+		Authorization: `Bearer ${accessToken}`,
+	};
+	if (projectId) {
+		headers['x-goog-user-project'] = projectId;
+	}
+
+	const genRes = await fetch(
+		`${getGeminiApiBase()}/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+		{
+			method: 'POST',
+			headers,
+			body: JSON.stringify({
+				contents: [{ parts }],
+			}),
+			signal,
+		},
+	);
+
+	const genJson = (await genRes.json()) as GeminiGenerateResponse;
+	if (!genRes.ok) {
+		throw new Error(
+			genJson.error?.message ||
+				`Google OAuth Gemini 호출 실패 (${genRes.status})`,
+		);
+	}
+
+	const text =
+		genJson.candidates?.[0]?.content?.parts
+			?.map((part) => part.text || '')
+			.join('')
+			.trim() || '';
+	if (!text) {
+		throw new Error('Gemini OAuth 응답이 비어 있습니다.');
+	}
+	return text;
+}
+
+async function summarizeWithGeminiOAuth(
+	params: {
+		audioPath?: string;
+		transcript?: string;
+		tempDir: string;
+		lectureTitle: string;
+		model: string;
+		storePath: string;
+	},
+	onStage: (msg: string, ratio: number) => void,
+	signal?: AbortSignal,
+): Promise<string> {
+	onStage('Google OAuth 인증 토큰 확인 중...', 0.25);
+	const { accessToken, projectId } = await getValidGoogleOAuthToken(
+		params.storePath,
+		process.env.GOOGLE_OAUTH_TOKEN_URL,
+	);
+
+	if (params.transcript) {
+		onStage(`Google 계정 인증으로 강의 요약 중 (${params.model})...`, 0.7);
+		return callGeminiGenerateWithOAuth(
+			params.model,
+			accessToken,
+			projectId,
+			[{ text: buildSummaryPrompt(params.lectureTitle, params.transcript) }],
+			signal,
+		);
+	}
+
+	if (!params.audioPath) {
+		throw new Error('요약할 오디오 또는 텍스트가 없습니다.');
+	}
+
+	const chunks = await splitAudioBySize(
+		params.audioPath,
+		params.tempDir,
+		OAUTH_INLINE_MAX_BYTES,
+		OAUTH_SEGMENT_SECONDS,
+		'oauth_chunk',
+		signal,
+	);
+
+	if (chunks.length === 1) {
+		onStage(`Google 계정 인증으로 오디오 직접 요약 중 (${params.model})...`, 0.72);
+		const audioBase64 = fs.readFileSync(chunks[0]).toString('base64');
+		return callGeminiGenerateWithOAuth(
+			params.model,
+			accessToken,
+			projectId,
+			[
+				{
+					inline_data: {
+						mime_type: 'audio/mpeg',
+						data: audioBase64,
+					},
+				},
+				{ text: buildSummaryPrompt(params.lectureTitle) },
+			],
+			signal,
+		);
+	}
+
+	const partials: string[] = [];
+	for (let i = 0; i < chunks.length; i++) {
+		throwIfAborted(signal);
+		const ratio = 0.35 + ((i + 1) / (chunks.length + 1)) * 0.5;
+		onStage(
+			`Google 계정 인증으로 구간 오디오 요약 중 (${i + 1}/${chunks.length})...`,
+			ratio,
+		);
+		const audioBase64 = fs.readFileSync(chunks[i]).toString('base64');
+		const partial = await callGeminiGenerateWithOAuth(
+			params.model,
+			accessToken,
+			projectId,
+			[
+				{
+					inline_data: {
+						mime_type: 'audio/mpeg',
+						data: audioBase64,
+					},
+				},
+				{
+					text: `강의 "${params.lectureTitle}"의 ${i + 1}/${chunks.length}번째 구간 오디오입니다. 빠진 개념 없이 핵심 내용과 용어를 한국어 불릿 포인트로 상세히 정리해주세요.`,
+				},
+			],
+			signal,
+		);
+		partials.push(`[구간 ${i + 1}]\n${partial}`);
+	}
+
+	onStage('최종 강의 요약 노트 통합 중...', 0.92);
+	return callGeminiGenerateWithOAuth(
+		params.model,
+		accessToken,
+		projectId,
+		[{ text: buildSummaryPrompt(params.lectureTitle, partials.join('\n\n')) }],
+		signal,
+	);
 }
 
 async function summarizeTextWithGemini(
@@ -1396,15 +1571,11 @@ export async function summarizeLectures(
 	const results: SummaryResultDTO[] = [];
 	const total = filePaths.length;
 	const defaultModel =
-		options.provider === 'gemini'
+		options.provider === 'gemini' || options.provider === 'google-oauth'
 			? 'gemini-2.5-flash'
 			: options.provider === 'openai'
 				? 'gpt-4o-mini'
-				: options.provider === 'chrome-gemini'
-					? 'gemini-web'
-					: options.provider === 'chrome-chatgpt'
-						? 'chatgpt-web'
-						: 'gemma3:4b';
+				: 'gemma3:4b';
 	const model = options.model?.trim() || defaultModel;
 	const apiKey = options.apiKey?.trim() || '';
 
@@ -1467,20 +1638,20 @@ export async function summarizeLectures(
 						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
 					);
-				} else if (
-					options.provider === 'chrome-gemini' ||
-					options.provider === 'chrome-chatgpt'
-				) {
-					summaryMarkdown = await summarizeWithChromeWeb({
-						service: options.provider === 'chrome-gemini' ? 'gemini' : 'chatgpt',
-						lectureTitle,
-						promptText: buildSummaryPrompt(lectureTitle, transcript),
-						profileDir:
-							options.chromeProfileDir ||
-							path.join(os.tmpdir(), 'klas-chrome-ai-profile'),
-						onStage: (msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+				} else if (options.provider === 'google-oauth') {
+					summaryMarkdown = await summarizeWithGeminiOAuth(
+						{
+							transcript,
+							tempDir,
+							lectureTitle,
+							model,
+							storePath:
+								options.googleOAuthStorePath ||
+								path.join(os.tmpdir(), 'klas-google-oauth.json'),
+						},
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
-					});
+					);
 				} else {
 					summaryMarkdown = await summarizeWithLocalModel(
 						transcript,
@@ -1525,43 +1696,20 @@ export async function summarizeLectures(
 						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
 					);
-				} else if (options.provider === 'chrome-gemini') {
-					summaryMarkdown = await summarizeWithChromeWeb({
-						service: 'gemini',
-						lectureTitle,
-						promptText: buildSummaryPrompt(lectureTitle),
-						audioFilePath: speechAudioPath,
-						profileDir:
-							options.chromeProfileDir ||
-							path.join(os.tmpdir(), 'klas-chrome-ai-profile'),
-						onStage: (msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
-						signal,
-					});
-				} else if (options.provider === 'chrome-chatgpt') {
-					let localTranscript: string | undefined;
-					try {
-						localTranscript = await transcribeLocally(
-							speechAudioPath,
+				} else if (options.provider === 'google-oauth') {
+					summaryMarkdown = await summarizeWithGeminiOAuth(
+						{
+							audioPath: speechAudioPath,
 							tempDir,
-							{ ...options, localSttMode: 'auto' },
-							(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
-							signal,
-						);
-					} catch {
-						localTranscript = undefined;
-					}
-
-					summaryMarkdown = await summarizeWithChromeWeb({
-						service: 'chatgpt',
-						lectureTitle,
-						promptText: buildSummaryPrompt(lectureTitle, localTranscript),
-						audioFilePath: localTranscript ? undefined : speechAudioPath,
-						profileDir:
-							options.chromeProfileDir ||
-							path.join(os.tmpdir(), 'klas-chrome-ai-profile'),
-						onStage: (msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+							lectureTitle,
+							model,
+							storePath:
+								options.googleOAuthStorePath ||
+								path.join(os.tmpdir(), 'klas-google-oauth.json'),
+						},
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
-					});
+					);
 				} else {
 					const transcript = await transcribeLocally(
 						speechAudioPath,

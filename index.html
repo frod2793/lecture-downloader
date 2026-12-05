@@ -151,9 +151,8 @@
 						<label for="summary-provider">AI 엔진</label>
 						<select id="summary-provider" class="pixel-select">
 							<option value="gemini">Google Gemini (API 키)</option>
+							<option value="google-oauth">Google 계정 OAuth 인증 (앱 내 요약)</option>
 							<option value="openai">OpenAI (API 키)</option>
-							<option value="chrome-gemini">Chrome 계정 인증 · Google Gemini</option>
-							<option value="chrome-chatgpt">Chrome 계정 인증 · ChatGPT</option>
 							<option value="local">로컬 모델 (Ollama · Gemma 등)</option>
 						</select>
 					</div>
@@ -174,42 +173,74 @@
 				</div>
 
 				<div
-					id="chrome-auth-settings"
+					id="google-oauth-settings"
 					class="chrome-auth-box"
 					style="display: none"
 				>
 					<div class="chrome-auth-status-row">
-						<span id="chrome-auth-badge" class="chrome-status-badge">미연결</span>
-						<span id="chrome-auth-message" class="chrome-auth-message"
-							>크롬 창에서 계정 로그인 후 바로 요약할 수 있습니다.</span
+						<span id="oauth-status-badge" class="chrome-status-badge">미인증</span>
+						<span id="oauth-status-message" class="chrome-auth-message"
+							>Google OAuth Client ID를 입력한 뒤 Chrome으로 로그인해주세요.</span
 						>
+					</div>
+					<div class="form-group">
+						<label for="oauth-client-id">OAuth Client ID</label>
+						<input
+							type="text"
+							id="oauth-client-id"
+							placeholder="xxxx.apps.googleusercontent.com"
+						/>
+					</div>
+					<div class="summary-grid">
+						<div class="form-group">
+							<label for="oauth-client-secret">Client Secret (선택)</label>
+							<input
+								type="password"
+								id="oauth-client-secret"
+								placeholder="데스크톱 OAuth Secret"
+							/>
+						</div>
+						<div class="form-group">
+							<label for="oauth-project-id">GCP Project ID (선택)</label>
+							<input
+								type="text"
+								id="oauth-project-id"
+								placeholder="my-gcp-project-id"
+							/>
+						</div>
 					</div>
 					<div class="chrome-auth-actions">
 						<button
 							type="button"
-							id="chrome-ai-login-btn"
+							id="import-oauth-json-btn"
+							class="btn btn-secondary small"
+						>
+							client_secret.json 불러오기
+						</button>
+						<button
+							type="button"
+							id="google-oauth-login-btn"
 							class="btn btn-primary small"
 						>
-							크롬으로 계정 로그인
+							Chrome으로 Google 로그인
 						</button>
 						<button
 							type="button"
-							id="chrome-ai-complete-btn"
+							id="google-oauth-logout-btn"
 							class="btn btn-secondary small"
-							style="display: none"
 						>
-							로그인 완료
+							로그아웃
 						</button>
 						<button
 							type="button"
-							id="chrome-ai-logout-btn"
+							id="open-gcp-console-btn"
 							class="btn btn-secondary small"
 						>
-							세션 초기화
+							Google Cloud 콘솔
 						</button>
 					</div>
 					<p class="summary-hint">
-						※ '크롬으로 계정 로그인'은 일반 크롬 창으로 열려 Google 로그인을 정상 지원합니다. 로그인 후 '로그인 완료'를 눌러 세션을 저장하세요.
+						※ Chrome에서 공식 Google OAuth 인증 후 토큰으로 앱 내에서 직접 Gemini API를 호출합니다. (웹 업로드 없음)
 					</p>
 				</div>
 

@@ -8,16 +8,16 @@ import {
 	getLectureList,
 } from './browser';
 import {
-	ChromeAiService,
+	GoogleOAuthConfigDTO,
 	SummaryRequestOptions,
 	WhisperModelPreset,
 } from './models/SummaryDTO';
 import {
-	completeChromeAiLogin,
-	getChromeAiStatus,
-	openChromeAiLogin,
-	resetChromeAiProfile,
-} from './chromeAi';
+	getGoogleOAuthStatus,
+	logoutGoogleOAuth,
+	parseGoogleClientSecretFile,
+	startGoogleOAuthLogin,
+} from './googleOAuth';
 import {
 	downloadWhisperModel,
 	listDownloadedFiles,
@@ -72,10 +72,10 @@ export default class BridgeHandler
             'download-whisper-model',
             'cancel-model-download',
             'open-external',
-            'chrome-ai-login',
-            'chrome-ai-login-complete',
-            'chrome-ai-status',
-            'chrome-ai-logout',
+            'google-oauth-status',
+            'google-oauth-login',
+            'google-oauth-logout',
+            'select-google-client-json',
         ];
         
         for (const channel of channels)
@@ -214,11 +214,11 @@ export default class BridgeHandler
                 try
                 {
                     const whisperModelsDir = path.join(app.getPath('userData'), 'whisper-models');
-                    const chromeProfileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
+                    const googleOAuthStorePath = path.join(app.getPath('userData'), 'google-oauth.json');
                     const mergedOptions: SummaryRequestOptions = {
                         ...options,
                         extraWhisperDirs: [whisperModelsDir],
-                        chromeProfileDir,
+                        googleOAuthStorePath,
                     };
                     return await summarizeLectures(
                         filePaths,
@@ -380,28 +380,44 @@ export default class BridgeHandler
             await shell.openExternal(url);
         });
 
-        ipcMain.handle('chrome-ai-status', (_, service: ChromeAiService) =>
+        ipcMain.handle('google-oauth-status', () =>
         {
-            const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
-            return getChromeAiStatus(service, profileDir);
+            const storePath = path.join(app.getPath('userData'), 'google-oauth.json');
+            return getGoogleOAuthStatus(storePath);
         });
 
-        ipcMain.handle('chrome-ai-login', (_, service: ChromeAiService) =>
+        ipcMain.handle('google-oauth-login', (_, config: GoogleOAuthConfigDTO) =>
         {
-            const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
-            return openChromeAiLogin(service, profileDir);
+            const storePath = path.join(app.getPath('userData'), 'google-oauth.json');
+            return startGoogleOAuthLogin(config, storePath);
         });
 
-        ipcMain.handle('chrome-ai-login-complete', (_, service: ChromeAiService) =>
+        ipcMain.handle('google-oauth-logout', () =>
         {
-            const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
-            return completeChromeAiLogin(service, profileDir);
+            const storePath = path.join(app.getPath('userData'), 'google-oauth.json');
+            return logoutGoogleOAuth(storePath);
         });
 
-        ipcMain.handle('chrome-ai-logout', (_, service: ChromeAiService) =>
+        ipcMain.handle('select-google-client-json', async () =>
         {
-            const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
-            return resetChromeAiProfile(service, profileDir);
+            if (this.activeWindow == null)
+            {
+                return null;
+            }
+            const result = await dialog.showOpenDialog(this.activeWindow, {
+                properties: ['openFile'],
+                filters: [
+                    {
+                        name: 'Google OAuth Client JSON',
+                        extensions: ['json'],
+                    },
+                ],
+            });
+            if (result.canceled || result.filePaths.length === 0)
+            {
+                return null;
+            }
+            return parseGoogleClientSecretFile(result.filePaths[0]);
         });
 
         this.isHandlersRegistered = true;

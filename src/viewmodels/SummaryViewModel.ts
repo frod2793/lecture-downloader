@@ -15,6 +15,10 @@ export const SUMMARY_MODELS: Record<SummaryProvider, SummaryModelOption[]> = {
 		{ value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (권장)' },
 		{ value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (고품질)' },
 	],
+	'google-oauth': [
+		{ value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (OAuth · 권장)' },
+		{ value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (OAuth · 고품질)' },
+	],
 	openai: [
 		{ value: 'gpt-4o-mini', label: 'whisper-1 + gpt-4o-mini (권장)' },
 		{ value: 'gpt-4o', label: 'whisper-1 + gpt-4o (고품질)' },
@@ -25,12 +29,6 @@ export const SUMMARY_MODELS: Record<SummaryProvider, SummaryModelOption[]> = {
 		{ value: 'gemma2:9b', label: 'gemma2:9b (Gemma 2)' },
 		{ value: 'qwen2.5:7b', label: 'qwen2.5:7b (한국어 우수)' },
 		{ value: 'llama3.1:8b', label: 'llama3.1:8b' },
-	],
-	'chrome-gemini': [
-		{ value: 'gemini-web', label: 'Gemini 웹 (Chrome 계정 인증)' },
-	],
-	'chrome-chatgpt': [
-		{ value: 'chatgpt-web', label: 'ChatGPT 웹 (Chrome 계정 인증)' },
 	],
 };
 
@@ -46,6 +44,7 @@ export class SummaryViewModel {
 	private static readonly STORAGE_KEYS = {
 		PROVIDER: 'summary-provider',
 		MODEL_GEMINI: 'summary-model-gemini',
+		MODEL_OAUTH: 'summary-model-oauth',
 		MODEL_OPENAI: 'summary-model-openai',
 		MODEL_LOCAL: 'summary-model-local',
 		SAVE_KEY: 'summary-save-api-key',
@@ -90,11 +89,9 @@ export class SummaryViewModel {
 				? 'openai'
 				: rawProvider === 'local'
 					? 'local'
-					: rawProvider === 'chrome-gemini'
-						? 'chrome-gemini'
-						: rawProvider === 'chrome-chatgpt'
-							? 'chrome-chatgpt'
-							: 'gemini';
+					: rawProvider === 'google-oauth'
+						? 'google-oauth'
+						: 'gemini';
 		const saveApiKey =
 			localStorage.getItem(SummaryViewModel.STORAGE_KEYS.SAVE_KEY) === 'true';
 		const model = this.getSavedModel(provider);
@@ -141,15 +138,14 @@ export class SummaryViewModel {
 	}
 
 	public getSavedModel(provider: SummaryProvider): string {
-		if (provider === 'chrome-gemini' || provider === 'chrome-chatgpt') {
-			return SUMMARY_MODELS[provider][0].value;
-		}
 		const key =
 			provider === 'gemini'
 				? SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI
-				: provider === 'openai'
-					? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
-					: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
+				: provider === 'google-oauth'
+					? SummaryViewModel.STORAGE_KEYS.MODEL_OAUTH
+					: provider === 'openai'
+						? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
+						: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
 		return localStorage.getItem(key) || SUMMARY_MODELS[provider][0].value;
 	}
 
@@ -178,9 +174,11 @@ export class SummaryViewModel {
 		const modelKey =
 			provider === 'gemini'
 				? SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI
-				: provider === 'openai'
-					? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
-					: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
+				: provider === 'google-oauth'
+					? SummaryViewModel.STORAGE_KEYS.MODEL_OAUTH
+					: provider === 'openai'
+						? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
+						: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
 		localStorage.setItem(modelKey, model);
 		localStorage.setItem(
 			SummaryViewModel.STORAGE_KEYS.SAVE_KEY,
@@ -284,7 +282,7 @@ export class SummaryViewModel {
 		if (filePaths.length === 0) {
 			return '요약할 강의 파일(MP4/MP3/TXT/SRT/VTT)을 1개 이상 선택해주세요.';
 		}
-		if (provider === 'chrome-gemini' || provider === 'chrome-chatgpt') {
+		if (provider === 'google-oauth') {
 			return null;
 		}
 		if (provider === 'local') {

@@ -1,6 +1,6 @@
 # 🎓 온라인 강의 다운로더 (online-class-downloader)
 
-광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(Gemini · OpenAI · 로컬 Ollama/Gemma)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.3.1`)
+광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(Gemini · OpenAI · 로컬 Ollama/Gemma)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.4.0`)
 
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
 - **릴리스 다운로드**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
@@ -112,25 +112,25 @@ API 키 없이 내 PC의 로컬 LLM으로 무료·비공개 요약을 수행할 
 
 ---
 
-### 5단계-C: AI 강의 내용 요약 (Chrome 계정 직접 인증: Gemini 웹 / ChatGPT 웹)
+### 5단계-C: AI 강의 내용 요약 (Google 계정 OAuth 인증 — 앱 내 직접 실행)
 
-API 키 발급 없이 평소 사용하는 **Google 계정(Gemini 웹)** 또는 **OpenAI 계정(ChatGPT 웹)** 에 크롬 브라우저로 직접 로그인해 요약할 수 있습니다.
+API 키 대신 **Chrome에서 공식 Google OAuth 2.0(PKCE) 로그인**으로 계정을 인증한 뒤, 웹 브라우저에 파일을 올리지 않고 **앱 내부에서 직접 Gemini API를 호출**해 요약할 수 있습니다.
 
-1. **AI 엔진**에서 `Chrome 계정 인증 · Google Gemini` 또는 `Chrome 계정 인증 · ChatGPT`를 선택합니다.
-2. **`크롬으로 계정 로그인`** 버튼을 클릭하면 Google 로그인이 정상 동작하는 **일반 Chrome 창**이 열립니다. 로그인을 완료한 뒤 창을 닫거나 앱의 **`로그인 완료`** 버튼을 누르면 세션이 저장됩니다. (`세션 초기화`로 언제든 로그아웃 가능)
-3. 요약할 강의를 선택하고 **`선택한 강의 요약 시작`** 을 누르면 크롬 창을 통해 자동으로 강의를 첨부·요청하고 결과를 Markdown 노트로 저장합니다.
+1. **AI 엔진**에서 `Google 계정 OAuth 인증 (앱 내 요약)`을 선택합니다.
+2. Google Cloud 콘솔에서 데스크톱 앱용 OAuth 클라이언트(`client_secret_*.json`)를 받아 **`client_secret.json 불러오기`** 또는 `OAuth Client ID` 입력 후 **`Chrome으로 Google 로그인`**을 클릭합니다.
+3. Chrome에서 Google 계정 인증을 완료하면 토큰이 앱에 안전하게 저장되며, 이후 **`선택한 강의 요약 시작`** 클릭 시 오디오 추출 및 구간 요약을 앱 내에서 직접 수행해 Markdown 노트로 저장합니다.
 
 <p align="center">
-  <img src="./assets/screenshots/07-ai-summary-chrome.png" alt="5단계-C: Chrome 계정 인증 AI 요약 화면" width="520" />
+  <img src="./assets/screenshots/07-ai-summary-oauth.png" alt="5단계-C: Google 계정 OAuth 인증 앱 내 요약 화면" width="520" />
 </p>
 
 ### AI 요약 엔진 비교
 
-| AI 엔진 | 대표 모델 | API 키 | 오디오 처리 방식 | 추천 용도 |
+| AI 엔진 | 대표 모델 | API 키 | 처리 방식 | 추천 용도 |
 | :--- | :--- | :---: | :--- | :--- |
-| **Google Gemini (API)** | `gemini-2.5-flash`, `gemini-2.5-pro` | 필요 | 오디오 직접 업로드 및 이해 | 가장 빠르고 안정적인 API 자동화 |
+| **Google Gemini (API)** | `gemini-2.5-flash`, `gemini-2.5-pro` | 필요 | 앱 내 Gemini Files API 호출 | 가장 간편한 API 키 기반 요약 |
+| **Google OAuth 인증** | `gemini-2.5-flash`, `gemini-2.5-pro` | 불필요 | Chrome OAuth 로그인 후 앱 내 API 직접 호출 | Google 계정 인증 기반 앱 내 요약 (웹 업로드 없음) |
 | **OpenAI (API)** | `whisper-1` + `gpt-4o-mini` / `gpt-4o` | 필요 | 20MB 단위 분할 전사 후 GPT 요약 | 안정적인 음성 전사 + 정밀 요약 |
-| **Chrome 계정 인증** | Gemini 웹 / ChatGPT 웹 | 불필요 | 전용 Chrome 세션으로 직접 첨부·요청 | API 키 없이 기존 웹 계정으로 무료 활용 |
 | **로컬 모델** | `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b` 등 | 불필요* | 로컬 Whisper(`whisper-cli` 등) 또는 자막 직접 입력 | 완전 오프라인·무료·개인정보 보호 |
 
 > \* `OpenAI Whisper + 로컬 모델 요약` 하이브리드 STT 모드 선택 시에만 OpenAI API 키가 필요합니다.
@@ -178,8 +178,8 @@ lecture-downloader/
 │   ├── main.ts                 # Electron 메인 프로세스 (윈도우 생성, FFmpeg 경로, 자동 업데이트)
 │   ├── bridge.ts               # IPC 핸들러 및 다운로드/요약 취소(AbortController) 관리
 │   ├── browser.ts              # Puppeteer 기반 KLAS 로그인, 강의 조회, 다운로드 및 MP3 변환
-│   ├── summarizer.ts           # Gemini / OpenAI / 로컬(Ollama·Gemma) 강의 요약, 모델 다운로드 및 STT 엔진
-│   ├── chromeAi.ts             # 전용 Chrome 프로필 기반 Gemini 웹 / ChatGPT 웹 계정 인증 및 요약 연동
+│   ├── summarizer.ts           # Gemini / OpenAI / OAuth / 로컬(Ollama·Gemma) 강의 요약 및 STT 엔진
+│   ├── googleOAuth.ts          # 공식 Google OAuth 2.0 (PKCE) 계정 인증 및 토큰 관리
 │   ├── preload.ts              # Renderer에 window.bridge API 노출
 │   ├── renderer.ts             # UI 엔트리포인트 및 이벤트 바인딩
 │   ├── index.css               # 16-bit 픽셀 아트 스타일시트

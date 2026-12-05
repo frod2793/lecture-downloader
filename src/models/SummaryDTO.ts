@@ -1,17 +1,17 @@
-export type SummaryProvider =
-	| 'gemini'
-	| 'openai'
-	| 'local'
-	| 'chrome-gemini'
-	| 'chrome-chatgpt';
+export type SummaryProvider = 'gemini' | 'openai' | 'google-oauth' | 'local';
 
-export type ChromeAiService = 'gemini' | 'chatgpt';
+export interface GoogleOAuthConfigDTO {
+	clientId: string;
+	clientSecret?: string;
+	projectId?: string;
+}
 
-export interface ChromeAuthStatusDTO {
-	service: ChromeAiService;
+export interface GoogleOAuthStatusDTO {
 	connected: boolean;
-	loginOpen?: boolean;
-	profilePath: string;
+	email?: string;
+	projectId?: string;
+	clientId?: string;
+	hasClientSecret?: boolean;
 	message: string;
 }
 
@@ -58,7 +58,7 @@ export interface SummaryRequestOptions {
 	localWhisperModelPath?: string;
 	localSttUrl?: string;
 	extraWhisperDirs?: string[];
-	chromeProfileDir?: string;
+	googleOAuthStorePath?: string;
 }
 
 export interface LocalModelListDTO {

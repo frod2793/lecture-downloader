@@ -3,7 +3,7 @@
 
 import { contextBridge, ipcRenderer } from 'electron';
 import {
-	ChromeAiService,
+	GoogleOAuthConfigDTO,
 	ModelDownloadProgressDTO,
 	SummaryProgressDTO,
 	SummaryRequestOptions,
@@ -64,12 +64,10 @@ contextBridge.exposeInMainWorld('bridge', {
 	},
 	cancelModelDownload: () => ipcRenderer.invoke('cancel-model-download'),
 	openExternal: (url: string) => ipcRenderer.invoke('open-external', url),
-	chromeAiStatus: (service: ChromeAiService) =>
-		ipcRenderer.invoke('chrome-ai-status', service),
-	chromeAiLogin: (service: ChromeAiService) =>
-		ipcRenderer.invoke('chrome-ai-login', service),
-	chromeAiLoginComplete: (service: ChromeAiService) =>
-		ipcRenderer.invoke('chrome-ai-login-complete', service),
-	chromeAiLogout: (service: ChromeAiService) =>
-		ipcRenderer.invoke('chrome-ai-logout', service),
+	googleOAuthStatus: () => ipcRenderer.invoke('google-oauth-status'),
+	googleOAuthLogin: (config: GoogleOAuthConfigDTO) =>
+		ipcRenderer.invoke('google-oauth-login', config),
+	googleOAuthLogout: () => ipcRenderer.invoke('google-oauth-logout'),
+	selectGoogleClientJson: () =>
+		ipcRenderer.invoke('select-google-client-json'),
 });

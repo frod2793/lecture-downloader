@@ -2,8 +2,8 @@ import './index.css';
 import { OnlineClassDTO } from './models/OnlineClassDTO';
 import { LectureMetadataDTO } from './models/LectureMetadataDTO';
 import {
-	ChromeAiService,
-	ChromeAuthStatusDTO,
+	GoogleOAuthConfigDTO,
+	GoogleOAuthStatusDTO,
 	LocalModelListDTO,
 	LocalSttMode,
 	ModelDownloadProgressDTO,
@@ -91,12 +91,12 @@ declare global {
 			) => void;
 			cancelModelDownload: () => Promise<void>;
 			openExternal: (url: string) => Promise<void>;
-			chromeAiStatus: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
-			chromeAiLogin: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
-			chromeAiLoginComplete: (
-				service: ChromeAiService,
-			) => Promise<ChromeAuthStatusDTO>;
-			chromeAiLogout: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
+			googleOAuthStatus: () => Promise<GoogleOAuthStatusDTO>;
+			googleOAuthLogin: (
+				config: GoogleOAuthConfigDTO,
+			) => Promise<GoogleOAuthStatusDTO>;
+			googleOAuthLogout: () => Promise<GoogleOAuthStatusDTO>;
+			selectGoogleClientJson: () => Promise<GoogleOAuthConfigDTO | null>;
 		};
 	}
 }
@@ -153,23 +153,35 @@ class App {
 		refreshLocalModelsBtn: document.getElementById(
 			'refresh-local-models-btn',
 		) as HTMLButtonElement,
-		chromeAuthSettings: document.getElementById(
-			'chrome-auth-settings',
+		googleOAuthSettings: document.getElementById(
+			'google-oauth-settings',
 		) as HTMLDivElement,
-		chromeAuthBadge: document.getElementById(
-			'chrome-auth-badge',
+		oauthStatusBadge: document.getElementById(
+			'oauth-status-badge',
 		) as HTMLSpanElement,
-		chromeAuthMessage: document.getElementById(
-			'chrome-auth-message',
+		oauthStatusMessage: document.getElementById(
+			'oauth-status-message',
 		) as HTMLSpanElement,
-		chromeAiLoginBtn: document.getElementById(
-			'chrome-ai-login-btn',
+		oauthClientId: document.getElementById(
+			'oauth-client-id',
+		) as HTMLInputElement,
+		oauthClientSecret: document.getElementById(
+			'oauth-client-secret',
+		) as HTMLInputElement,
+		oauthProjectId: document.getElementById(
+			'oauth-project-id',
+		) as HTMLInputElement,
+		importOauthJsonBtn: document.getElementById(
+			'import-oauth-json-btn',
 		) as HTMLButtonElement,
-		chromeAiCompleteBtn: document.getElementById(
-			'chrome-ai-complete-btn',
+		googleOauthLoginBtn: document.getElementById(
+			'google-oauth-login-btn',
 		) as HTMLButtonElement,
-		chromeAiLogoutBtn: document.getElementById(
-			'chrome-ai-logout-btn',
+		googleOauthLogoutBtn: document.getElementById(
+			'google-oauth-logout-btn',
+		) as HTMLButtonElement,
+		openGcpConsoleBtn: document.getElementById(
+			'open-gcp-console-btn',
 		) as HTMLButtonElement,
 		localSummarySettings: document.getElementById(
 			'local-summary-settings',
@@ -377,22 +389,21 @@ class App {
 	private updateSummaryProviderUI() {
 		const provider = this.elements.summaryProvider.value as SummaryProvider;
 		const isLocal = provider === 'local';
-		const isChromeWeb =
-			provider === 'chrome-gemini' || provider === 'chrome-chatgpt';
+		const isGoogleOAuth = provider === 'google-oauth';
 		const sttMode = this.elements.localSttMode.value as LocalSttMode;
 
 		this.elements.localSummarySettings.style.display = isLocal ? 'block' : 'none';
-		this.elements.chromeAuthSettings.style.display = isChromeWeb
+		this.elements.googleOAuthSettings.style.display = isGoogleOAuth
 			? 'block'
 			: 'none';
 		this.elements.refreshLocalModelsBtn.style.display = isLocal
 			? 'inline-flex'
 			: 'none';
 
-		if (isChromeWeb) {
+		if (isGoogleOAuth) {
 			this.elements.summaryApiKeyGroup.style.display = 'none';
 			this.elements.saveApiKeyCheckbox.parentElement!.style.display = 'none';
-			this.refreshChromeAuthStatus();
+			this.refreshGoogleOAuthStatus();
 			return;
 		}
 
@@ -418,35 +429,28 @@ class App {
 		}
 	}
 
-	private getChromeServiceFromProvider(
-		provider: SummaryProvider,
-	): ChromeAiService {
-		return provider === 'chrome-chatgpt' ? 'chatgpt' : 'gemini';
-	}
-
-	private applyChromeAuthStatus(status: ChromeAuthStatusDTO) {
-		this.elements.chromeAuthBadge.textContent = status.loginOpen
-			? '로그인 중'
-			: status.connected
-				? '연결됨'
-				: '미연결';
-		this.elements.chromeAuthBadge.classList.toggle(
+	private applyGoogleOAuthStatus(status: GoogleOAuthStatusDTO) {
+		this.elements.oauthStatusBadge.textContent = status.connected
+			? '인증됨'
+			: '미인증';
+		this.elements.oauthStatusBadge.classList.toggle(
 			'connected',
-			Boolean(status.connected && !status.loginOpen),
+			status.connected,
 		);
-		this.elements.chromeAiCompleteBtn.style.display = status.loginOpen
-			? 'inline-flex'
-			: 'none';
-		this.elements.chromeAuthMessage.textContent = status.message;
+		this.elements.oauthStatusMessage.textContent = status.message;
+		if (status.clientId && !this.elements.oauthClientId.value.trim()) {
+			this.elements.oauthClientId.value = status.clientId;
+		}
+		if (status.projectId && !this.elements.oauthProjectId.value.trim()) {
+			this.elements.oauthProjectId.value = status.projectId;
+		}
 	}
 
-	private async refreshChromeAuthStatus() {
-		const provider = this.elements.summaryProvider.value as SummaryProvider;
-		if (provider !== 'chrome-gemini' && provider !== 'chrome-chatgpt') return;
-		const service = this.getChromeServiceFromProvider(provider);
+	private async refreshGoogleOAuthStatus() {
+		if (this.elements.summaryProvider.value !== 'google-oauth') return;
 		try {
-			const status = await window.bridge.chromeAiStatus(service);
-			this.applyChromeAuthStatus(status);
+			const status = await window.bridge.googleOAuthStatus();
+			this.applyGoogleOAuthStatus(status);
 		} catch {
 			// ignore initial status check error
 		}
@@ -628,50 +632,63 @@ class App {
 			await window.bridge.cancelModelDownload();
 		};
 
-		this.elements.chromeAiLoginBtn.onclick = async () => {
-			const provider = this.elements.summaryProvider.value as SummaryProvider;
-			const service = this.getChromeServiceFromProvider(provider);
-			this.elements.chromeAiLoginBtn.disabled = true;
+		this.elements.importOauthJsonBtn.onclick = async () => {
 			try {
+				const cfg = await window.bridge.selectGoogleClientJson();
+				if (!cfg) return;
+				this.elements.oauthClientId.value = cfg.clientId;
+				this.elements.oauthClientSecret.value = cfg.clientSecret || '';
+				this.elements.oauthProjectId.value = cfg.projectId || '';
 				this.logView.addLog(
-					`[Chrome 인증] 일반 크롬 로그인 창 실행 (${service})`,
+					'[Google OAuth] client_secret.json 불러오기 완료',
 					'info',
 				);
-				const status = await window.bridge.chromeAiLogin(service);
-				this.applyChromeAuthStatus(status);
-				this.logView.addLog(`[Chrome 인증] ${status.message}`, 'info');
 			} catch (err) {
 				const errMsg = err instanceof Error ? err.message : 'Unknown error';
-				this.logView.addLog(`[Chrome 인증 실패] ${errMsg}`, 'error');
-				alert(`Chrome 로그인 오류: ${errMsg}`);
-			} finally {
-				this.elements.chromeAiLoginBtn.disabled = false;
+				alert(`JSON 불러오기 실패: ${errMsg}`);
 			}
 		};
 
-		this.elements.chromeAiCompleteBtn.onclick = async () => {
-			const provider = this.elements.summaryProvider.value as SummaryProvider;
-			const service = this.getChromeServiceFromProvider(provider);
-			this.elements.chromeAiCompleteBtn.disabled = true;
+		this.elements.googleOauthLoginBtn.onclick = async () => {
+			const clientId = this.elements.oauthClientId.value.trim();
+			const clientSecret = this.elements.oauthClientSecret.value.trim();
+			const projectId = this.elements.oauthProjectId.value.trim();
+			if (!clientId) {
+				alert('OAuth Client ID를 입력하거나 client_secret.json을 불러와주세요.');
+				return;
+			}
+
+			this.elements.googleOauthLoginBtn.disabled = true;
+			this.elements.oauthStatusMessage.textContent =
+				'Chrome에서 Google OAuth 인증을 진행 중입니다...';
 			try {
-				const status = await window.bridge.chromeAiLoginComplete(service);
-				this.applyChromeAuthStatus(status);
-				this.logView.addLog(`[Chrome 인증] ${status.message}`, 'info');
+				this.logView.addLog('[Google OAuth] Chrome 인증 시작', 'info');
+				const status = await window.bridge.googleOAuthLogin({
+					clientId,
+					clientSecret: clientSecret || undefined,
+					projectId: projectId || undefined,
+				});
+				this.applyGoogleOAuthStatus(status);
+				this.logView.addLog(`[Google OAuth] ${status.message}`, 'info');
 			} catch (err) {
 				const errMsg = err instanceof Error ? err.message : 'Unknown error';
-				this.logView.addLog(`[Chrome 인증 완료 오류] ${errMsg}`, 'error');
-				alert(`Chrome 로그인 완료 오류: ${errMsg}`);
+				this.logView.addLog(`[Google OAuth 실패] ${errMsg}`, 'error');
+				alert(`Google OAuth 인증 실패: ${errMsg}`);
 			} finally {
-				this.elements.chromeAiCompleteBtn.disabled = false;
+				this.elements.googleOauthLoginBtn.disabled = false;
 			}
 		};
 
-		this.elements.chromeAiLogoutBtn.onclick = async () => {
-			const provider = this.elements.summaryProvider.value as SummaryProvider;
-			const service = this.getChromeServiceFromProvider(provider);
-			const status = await window.bridge.chromeAiLogout(service);
-			this.applyChromeAuthStatus(status);
-			this.logView.addLog('[Chrome 인증] 세션 프로필이 초기화되었습니다.', 'info');
+		this.elements.googleOauthLogoutBtn.onclick = async () => {
+			const status = await window.bridge.googleOAuthLogout();
+			this.applyGoogleOAuthStatus(status);
+			this.logView.addLog('[Google OAuth] 로그아웃 완료', 'info');
+		};
+
+		this.elements.openGcpConsoleBtn.onclick = async () => {
+			await window.bridge.openExternal(
+				'https://console.cloud.google.com/apis/credentials',
+			);
 		};
 
 		this.elements.toggleApiKeyBtn.onclick = () => {
@@ -906,6 +923,14 @@ class App {
 
 			const okCount = results.filter((r) => r.success).length;
 			const failCount = results.length - okCount;
+			results
+				.filter((r) => !r.success)
+				.forEach((item) => {
+					this.logView.addLog(
+						`[AI 요약 오류] ${item.fileName}: ${item.error || '알 수 없는 오류'}`,
+						'error',
+					);
+				});
 			this.logView.addLog(
 				`AI 강의 요약 완료 (성공 ${okCount}개 / 실패 ${failCount}개)`,
 				failCount > 0 ? 'error' : 'info',
