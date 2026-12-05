@@ -68,6 +68,8 @@ contextBridge.exposeInMainWorld('bridge', {
 		ipcRenderer.invoke('chrome-ai-status', service),
 	chromeAiLogin: (service: ChromeAiService) =>
 		ipcRenderer.invoke('chrome-ai-login', service),
+	chromeAiLoginComplete: (service: ChromeAiService) =>
+		ipcRenderer.invoke('chrome-ai-login-complete', service),
 	chromeAiLogout: (service: ChromeAiService) =>
 		ipcRenderer.invoke('chrome-ai-logout', service),
 });

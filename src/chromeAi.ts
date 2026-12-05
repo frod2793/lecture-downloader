@@ -1,9 +1,52 @@
+import { ChildProcess, spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { Browser, ElementHandle, Page, launch } from 'puppeteer-core';
 import { ChromeAiService, ChromeAuthStatusDTO } from './models/SummaryDTO';
 
 let activeChromeBrowser: Browser | null = null;
+let activeLoginProcess: ChildProcess | null = null;
+
+function findChromeExecutable(): string {
+	const candidates: string[] = [];
+
+	if (process.platform === 'darwin') {
+		candidates.push(
+			'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+			path.join(
+				os.homedir(),
+				'Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+			),
+		);
+	} else if (process.platform === 'win32') {
+		const roots = [
+			process.env.PROGRAMFILES,
+			process.env['PROGRAMFILES(X86)'],
+			process.env.LOCALAPPDATA,
+		].filter((v): v is string => Boolean(v));
+		for (const root of roots) {
+			candidates.push(path.join(root, 'Google/Chrome/Application/chrome.exe'));
+		}
+	} else {
+		candidates.push(
+			'/usr/bin/google-chrome',
+			'/usr/bin/google-chrome-stable',
+			'/usr/bin/chromium',
+		);
+	}
+
+	const found = candidates.find(
+		(candidate) =>
+			fs.existsSync(candidate) && fs.statSync(candidate).isFile(),
+	);
+	if (!found) {
+		throw new Error(
+			'설치된 Google Chrome을 찾을 수 없습니다. Chrome 브라우저를 설치해주세요.',
+		);
+	}
+	return found;
+}
 
 function hasChromeSessionData(profileDir: string): boolean {
 	if (!profileDir || !fs.existsSync(profileDir)) {
@@ -27,19 +70,50 @@ function sleep(ms: number): Promise<void> {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+async function closeLoginChromeProcess(): Promise<void> {
+	const proc = activeLoginProcess;
+	if (!proc) return;
+
+	await new Promise<void>((resolve) => {
+		let settled = false;
+		const finish = () => {
+			if (!settled) {
+				settled = true;
+				resolve();
+			}
+		};
+
+		proc.once('exit', finish);
+		try {
+			proc.kill('SIGTERM');
+		} catch {
+			finish();
+			return;
+		}
+		setTimeout(finish, 4000);
+	});
+
+	activeLoginProcess = null;
+	await sleep(300);
+}
+
 export function getChromeAiStatus(
 	service: ChromeAiService,
 	profileDir: string,
 ): ChromeAuthStatusDTO {
 	const connected = hasChromeSessionData(profileDir);
+	const loginOpen = activeLoginProcess !== null;
 	const serviceName = service === 'gemini' ? 'Google Gemini' : 'ChatGPT';
 	return {
 		service,
 		connected,
+		loginOpen,
 		profilePath: profileDir,
-		message: connected
-			? `${serviceName} 크롬 세션 프로필이 준비되어 있습니다.`
-			: `${serviceName} 크롬 창에서 로그인하면 바로 요약에 사용할 수 있습니다.`,
+		message: loginOpen
+			? '일반 크롬 창이 열려 있습니다. 로그인 후 창을 닫거나 "로그인 완료" 버튼을 눌러주세요.'
+			: connected
+				? `${serviceName} 크롬 세션 프로필이 준비되어 있습니다.`
+				: `${serviceName} 크롬 창에서 로그인하면 바로 요약에 사용할 수 있습니다.`,
 	};
 }
 
@@ -47,6 +121,7 @@ export async function resetChromeAiProfile(
 	service: ChromeAiService,
 	profileDir: string,
 ): Promise<ChromeAuthStatusDTO> {
+	await closeLoginChromeProcess();
 	if (activeChromeBrowser) {
 		await activeChromeBrowser.close().catch(() => {});
 		activeChromeBrowser = null;
@@ -63,34 +138,57 @@ export async function openChromeAiLogin(
 ): Promise<ChromeAuthStatusDTO> {
 	if (activeChromeBrowser) {
 		throw new Error(
-			'이미 Chrome 인증 또는 요약 창이 열려 있습니다. 기존 창을 닫은 뒤 다시 시도해주세요.',
+			'이미 요약 작업용 Chrome 창이 열려 있습니다. 작업이 끝난 뒤 다시 시도해주세요.',
 		);
 	}
 
-	fs.mkdirSync(profileDir, { recursive: true });
-	const browser = await launch({
-		headless: false,
-		channel: 'chrome',
-		userDataDir: profileDir,
-		defaultViewport: null,
-		args: ['--no-first-run', '--no-default-browser-check'],
-	});
-	activeChromeBrowser = browser;
-
-	try {
-		const pages = await browser.pages();
-		const page = pages[0] || (await browser.newPage());
-		await page.goto(getServiceUrl(service), { waitUntil: 'domcontentloaded' });
-
-		await new Promise<void>((resolve) => {
-			browser.once('disconnected', () => resolve());
-		});
-	} finally {
-		if (activeChromeBrowser === browser) {
-			activeChromeBrowser = null;
-		}
+	if (activeLoginProcess) {
+		return {
+			service,
+			connected: hasChromeSessionData(profileDir),
+			loginOpen: true,
+			profilePath: profileDir,
+			message:
+				'이미 일반 크롬 로그인 창이 열려 있습니다. 로그인 후 크롬을 종료하거나 "로그인 완료"를 눌러주세요.',
+		};
 	}
 
+	const chromePath = findChromeExecutable();
+	fs.mkdirSync(profileDir, { recursive: true });
+
+	const child = spawn(
+		chromePath,
+		[
+			`--user-data-dir=${profileDir}`,
+			'--no-first-run',
+			'--no-default-browser-check',
+			getServiceUrl(service),
+		],
+		{ stdio: 'ignore' },
+	);
+	activeLoginProcess = child;
+
+	child.once('exit', () => {
+		if (activeLoginProcess === child) {
+			activeLoginProcess = null;
+		}
+	});
+
+	return {
+		service,
+		connected: hasChromeSessionData(profileDir),
+		loginOpen: true,
+		profilePath: profileDir,
+		message:
+			'일반 크롬 창이 열렸습니다. 계정 로그인 후 창을 종료하거나 "로그인 완료" 버튼을 눌러주세요.',
+	};
+}
+
+export async function completeChromeAiLogin(
+	service: ChromeAiService,
+	profileDir: string,
+): Promise<ChromeAuthStatusDTO> {
+	await closeLoginChromeProcess();
 	return getChromeAiStatus(service, profileDir);
 }
 
@@ -100,6 +198,7 @@ async function waitForComposer(
 	waitMessage: string,
 	onStage: (msg: string, ratio: number) => void,
 	signal?: AbortSignal,
+	blockedLoginUrlPart?: string,
 ): Promise<string> {
 	const deadline = Date.now() + 180000;
 	let notifiedLogin = false;
@@ -107,6 +206,12 @@ async function waitForComposer(
 	while (Date.now() < deadline) {
 		if (signal?.aborted) {
 			throw new Error('Aborted');
+		}
+
+		if (blockedLoginUrlPart && page.url().includes(blockedLoginUrlPart)) {
+			throw new Error(
+				"Google 계정 로그인이 필요합니다. 먼저 '크롬으로 계정 로그인' 버튼으로 일반 크롬 창에서 로그인한 뒤 '로그인 완료'를 눌러주세요.",
+			);
 		}
 
 		for (const selector of selectors) {
@@ -323,6 +428,7 @@ export async function summarizeWithChromeWeb(params: {
 		);
 	}
 
+	await closeLoginChromeProcess();
 	fs.mkdirSync(params.profileDir, { recursive: true });
 	params.onStage('전용 크롬 창 여는 중...', 0.2);
 
@@ -360,6 +466,7 @@ export async function summarizeWithChromeWeb(params: {
 				'크롬 창에서 Google 계정 로그인/인증을 완료해주세요...',
 				params.onStage,
 				params.signal,
+				'accounts.google.com',
 			);
 
 			if (params.audioFilePath) {

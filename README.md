@@ -1,6 +1,6 @@
 # 🎓 온라인 강의 다운로더 (online-class-downloader)
 
-광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(Gemini · OpenAI · 로컬 Ollama/Gemma)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.3.0`)
+광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(Gemini · OpenAI · 로컬 Ollama/Gemma)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.3.1`)
 
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
 - **릴리스 다운로드**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
@@ -117,7 +117,7 @@ API 키 없이 내 PC의 로컬 LLM으로 무료·비공개 요약을 수행할 
 API 키 발급 없이 평소 사용하는 **Google 계정(Gemini 웹)** 또는 **OpenAI 계정(ChatGPT 웹)** 에 크롬 브라우저로 직접 로그인해 요약할 수 있습니다.
 
 1. **AI 엔진**에서 `Chrome 계정 인증 · Google Gemini` 또는 `Chrome 계정 인증 · ChatGPT`를 선택합니다.
-2. **`크롬으로 계정 로그인`** 버튼을 클릭해 열리는 앱 전용 크롬 창에서 로그인을 완료한 뒤 창을 닫으면 세션이 저장됩니다. (`세션 초기화`로 언제든 로그아웃 가능)
+2. **`크롬으로 계정 로그인`** 버튼을 클릭하면 Google 로그인이 정상 동작하는 **일반 Chrome 창**이 열립니다. 로그인을 완료한 뒤 창을 닫거나 앱의 **`로그인 완료`** 버튼을 누르면 세션이 저장됩니다. (`세션 초기화`로 언제든 로그아웃 가능)
 3. 요약할 강의를 선택하고 **`선택한 강의 요약 시작`** 을 누르면 크롬 창을 통해 자동으로 강의를 첨부·요청하고 결과를 Markdown 노트로 저장합니다.
 
 <p align="center">

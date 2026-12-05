@@ -13,6 +13,7 @@ import {
 	WhisperModelPreset,
 } from './models/SummaryDTO';
 import {
+	completeChromeAiLogin,
 	getChromeAiStatus,
 	openChromeAiLogin,
 	resetChromeAiProfile,
@@ -72,6 +73,7 @@ export default class BridgeHandler
             'cancel-model-download',
             'open-external',
             'chrome-ai-login',
+            'chrome-ai-login-complete',
             'chrome-ai-status',
             'chrome-ai-logout',
         ];
@@ -388,6 +390,12 @@ export default class BridgeHandler
         {
             const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
             return openChromeAiLogin(service, profileDir);
+        });
+
+        ipcMain.handle('chrome-ai-login-complete', (_, service: ChromeAiService) =>
+        {
+            const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
+            return completeChromeAiLogin(service, profileDir);
         });
 
         ipcMain.handle('chrome-ai-logout', (_, service: ChromeAiService) =>

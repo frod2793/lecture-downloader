@@ -10,6 +10,7 @@ export type ChromeAiService = 'gemini' | 'chatgpt';
 export interface ChromeAuthStatusDTO {
 	service: ChromeAiService;
 	connected: boolean;
+	loginOpen?: boolean;
 	profilePath: string;
 	message: string;
 }

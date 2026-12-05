@@ -93,6 +93,9 @@ declare global {
 			openExternal: (url: string) => Promise<void>;
 			chromeAiStatus: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
 			chromeAiLogin: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
+			chromeAiLoginComplete: (
+				service: ChromeAiService,
+			) => Promise<ChromeAuthStatusDTO>;
 			chromeAiLogout: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
 		};
 	}
@@ -161,6 +164,9 @@ class App {
 		) as HTMLSpanElement,
 		chromeAiLoginBtn: document.getElementById(
 			'chrome-ai-login-btn',
+		) as HTMLButtonElement,
+		chromeAiCompleteBtn: document.getElementById(
+			'chrome-ai-complete-btn',
 		) as HTMLButtonElement,
 		chromeAiLogoutBtn: document.getElementById(
 			'chrome-ai-logout-btn',
@@ -419,13 +425,18 @@ class App {
 	}
 
 	private applyChromeAuthStatus(status: ChromeAuthStatusDTO) {
-		this.elements.chromeAuthBadge.textContent = status.connected
-			? '연결됨'
-			: '미연결';
+		this.elements.chromeAuthBadge.textContent = status.loginOpen
+			? '로그인 중'
+			: status.connected
+				? '연결됨'
+				: '미연결';
 		this.elements.chromeAuthBadge.classList.toggle(
 			'connected',
-			status.connected,
+			Boolean(status.connected && !status.loginOpen),
 		);
+		this.elements.chromeAiCompleteBtn.style.display = status.loginOpen
+			? 'inline-flex'
+			: 'none';
 		this.elements.chromeAuthMessage.textContent = status.message;
 	}
 
@@ -621,12 +632,9 @@ class App {
 			const provider = this.elements.summaryProvider.value as SummaryProvider;
 			const service = this.getChromeServiceFromProvider(provider);
 			this.elements.chromeAiLoginBtn.disabled = true;
-			this.elements.chromeAiLogoutBtn.disabled = true;
-			this.elements.chromeAuthMessage.textContent =
-				'열린 크롬 창에서 로그인을 완료한 뒤 창을 닫아주세요...';
 			try {
 				this.logView.addLog(
-					`[Chrome 인증] ${service} 로그인 창 실행`,
+					`[Chrome 인증] 일반 크롬 로그인 창 실행 (${service})`,
 					'info',
 				);
 				const status = await window.bridge.chromeAiLogin(service);
@@ -638,7 +646,23 @@ class App {
 				alert(`Chrome 로그인 오류: ${errMsg}`);
 			} finally {
 				this.elements.chromeAiLoginBtn.disabled = false;
-				this.elements.chromeAiLogoutBtn.disabled = false;
+			}
+		};
+
+		this.elements.chromeAiCompleteBtn.onclick = async () => {
+			const provider = this.elements.summaryProvider.value as SummaryProvider;
+			const service = this.getChromeServiceFromProvider(provider);
+			this.elements.chromeAiCompleteBtn.disabled = true;
+			try {
+				const status = await window.bridge.chromeAiLoginComplete(service);
+				this.applyChromeAuthStatus(status);
+				this.logView.addLog(`[Chrome 인증] ${status.message}`, 'info');
+			} catch (err) {
+				const errMsg = err instanceof Error ? err.message : 'Unknown error';
+				this.logView.addLog(`[Chrome 인증 완료 오류] ${errMsg}`, 'error');
+				alert(`Chrome 로그인 완료 오류: ${errMsg}`);
+			} finally {
+				this.elements.chromeAiCompleteBtn.disabled = false;
 			}
 		};
 
