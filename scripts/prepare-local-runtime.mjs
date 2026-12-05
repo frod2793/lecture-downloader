@@ -171,7 +171,7 @@ async function prepareWindows(tempDir) {
 		[
 			'-NoProfile',
 			'-Command',
-			`Expand-Archive -Force -Path '${llamaZip}' -DestinationPath '${llamaExtract}'`,
+			`Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${llamaZip}', '${llamaExtract}')`,
 		],
 		{ stdio: 'inherit' },
 	);
@@ -204,7 +204,7 @@ async function prepareWindows(tempDir) {
 		[
 			'-NoProfile',
 			'-Command',
-			`Expand-Archive -Force -Path '${whisperZip}' -DestinationPath '${whisperExtract}'`,
+			`Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${whisperZip}', '${whisperExtract}')`,
 		],
 		{ stdio: 'inherit' },
 	);
