@@ -4,7 +4,7 @@
 
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
 - **릴리스**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
-- **버그 제보 / 문의**: [GitHub Issues](https://github.com/frod2793/lecture-downloader/issues)
+- **버그 제보 / 문의**: [tmdwhd0344@naver.com](mailto:tmdwhd0344@naver.com)
 
 ---
 
