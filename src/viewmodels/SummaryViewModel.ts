@@ -15,10 +15,6 @@ export const SUMMARY_MODELS: Record<SummaryProvider, SummaryModelOption[]> = {
 		{ value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (권장)' },
 		{ value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (고품질)' },
 	],
-	'google-oauth': [
-		{ value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (OAuth · 권장)' },
-		{ value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (OAuth · 고품질)' },
-	],
 	openai: [
 		{ value: 'gpt-4o-mini', label: 'whisper-1 + gpt-4o-mini (권장)' },
 		{ value: 'gpt-4o', label: 'whisper-1 + gpt-4o (고품질)' },
@@ -44,7 +40,6 @@ export class SummaryViewModel {
 	private static readonly STORAGE_KEYS = {
 		PROVIDER: 'summary-provider',
 		MODEL_GEMINI: 'summary-model-gemini',
-		MODEL_OAUTH: 'summary-model-oauth',
 		MODEL_OPENAI: 'summary-model-openai',
 		MODEL_LOCAL: 'summary-model-local',
 		SAVE_KEY: 'summary-save-api-key',
@@ -89,9 +84,7 @@ export class SummaryViewModel {
 				? 'openai'
 				: rawProvider === 'local'
 					? 'local'
-					: rawProvider === 'google-oauth'
-						? 'google-oauth'
-						: 'gemini';
+					: 'gemini';
 		const saveApiKey =
 			localStorage.getItem(SummaryViewModel.STORAGE_KEYS.SAVE_KEY) === 'true';
 		const model = this.getSavedModel(provider);
@@ -141,11 +134,9 @@ export class SummaryViewModel {
 		const key =
 			provider === 'gemini'
 				? SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI
-				: provider === 'google-oauth'
-					? SummaryViewModel.STORAGE_KEYS.MODEL_OAUTH
-					: provider === 'openai'
-						? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
-						: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
+				: provider === 'openai'
+					? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
+					: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
 		return localStorage.getItem(key) || SUMMARY_MODELS[provider][0].value;
 	}
 
@@ -174,11 +165,9 @@ export class SummaryViewModel {
 		const modelKey =
 			provider === 'gemini'
 				? SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI
-				: provider === 'google-oauth'
-					? SummaryViewModel.STORAGE_KEYS.MODEL_OAUTH
-					: provider === 'openai'
-						? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
-						: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
+				: provider === 'openai'
+					? SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI
+					: SummaryViewModel.STORAGE_KEYS.MODEL_LOCAL;
 		localStorage.setItem(modelKey, model);
 		localStorage.setItem(
 			SummaryViewModel.STORAGE_KEYS.SAVE_KEY,
@@ -281,9 +270,6 @@ export class SummaryViewModel {
 	): string | null {
 		if (filePaths.length === 0) {
 			return '요약할 강의 파일(MP4/MP3/TXT/SRT/VTT)을 1개 이상 선택해주세요.';
-		}
-		if (provider === 'google-oauth') {
-			return null;
 		}
 		if (provider === 'local') {
 			if (!local?.localBaseUrl.trim()) {

@@ -89,10 +89,10 @@ jobs:
           body: |
             ## 🎨 AI 강의 내용 요약 & 16-Bit 픽셀 아트 UI (${{ github.ref_name }})
 
+            - **간소화된 2단 탭 & 접이식 UI**: `강의 다운로드` / `AI 강의 요약` 탭 전환, `고급 설정` 아코디언, 접이식 `디버그 로그` 바
             - **AI 강의 내용 요약 (`AI_SUMMARY.EXE`)**:
-              - **Google Gemini** (`gemini-2.5-flash`, `gemini-2.5-pro`) 오디오 직접 요약
+              - **Google Gemini** (`무료 API 키 발급 열기` 1클릭 Google AI Studio 연동, `gemini-2.5-flash` / `gemini-2.5-pro`)
               - **OpenAI** (`whisper-1` + `gpt-4o-mini`, `gpt-4o`) 자동 분할 전사 및 요약
-              - **Google 계정 OAuth 2.0 인증** (Chrome에서 공식 Google OAuth 인증 후 토큰으로 앱 내에서 직접 Gemini API 요약, 웹 업로드 없음)
               - **로컬 모델** (Ollama `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b`, LM Studio 등 + `whisper-cli`/로컬 STT/자막 직접 요약)
               - **앱 내 로컬 모델 다운로드** (Ollama LLM 스트리밍 다운로드 + Whisper GGML `.bin` 1클릭 다운로드)
               - **다운로드 후 AI 요약** 자동 실행 옵션 및 `<폴더>/summaries/` Markdown 노트 저장

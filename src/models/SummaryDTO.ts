@@ -1,19 +1,4 @@
-export type SummaryProvider = 'gemini' | 'openai' | 'google-oauth' | 'local';
-
-export interface GoogleOAuthConfigDTO {
-	clientId: string;
-	clientSecret?: string;
-	projectId?: string;
-}
-
-export interface GoogleOAuthStatusDTO {
-	connected: boolean;
-	email?: string;
-	projectId?: string;
-	clientId?: string;
-	hasClientSecret?: boolean;
-	message: string;
-}
+export type SummaryProvider = 'gemini' | 'openai' | 'local';
 
 export type LocalSttMode =
 	| 'auto'
@@ -58,7 +43,6 @@ export interface SummaryRequestOptions {
 	localWhisperModelPath?: string;
 	localSttUrl?: string;
 	extraWhisperDirs?: string[];
-	googleOAuthStorePath?: string;
 }
 
 export interface LocalModelListDTO {

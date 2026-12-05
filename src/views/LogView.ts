@@ -4,7 +4,10 @@
 export class LogView {
     private m_logEntries: { time: string; msg: string; type: 'info' | 'error' }[] = [];
 
-    constructor(private viewElement: HTMLElement) {}
+    constructor(
+        private viewElement: HTMLElement,
+        private latestPreviewEl?: HTMLElement | null,
+    ) {}
 
     public addLog(message: string, type: 'info' | 'error' = 'info') {
         const now = new Date();
@@ -28,6 +31,10 @@ export class LogView {
         
         this.viewElement.appendChild(entryDiv);
         this.viewElement.scrollTop = this.viewElement.scrollHeight;
+
+        if (this.latestPreviewEl) {
+            this.latestPreviewEl.textContent = message;
+        }
     }
 
     public clear() {

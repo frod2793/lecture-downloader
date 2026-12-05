@@ -2,8 +2,6 @@ import './index.css';
 import { OnlineClassDTO } from './models/OnlineClassDTO';
 import { LectureMetadataDTO } from './models/LectureMetadataDTO';
 import {
-	GoogleOAuthConfigDTO,
-	GoogleOAuthStatusDTO,
 	LocalModelListDTO,
 	LocalSttMode,
 	ModelDownloadProgressDTO,
@@ -91,12 +89,6 @@ declare global {
 			) => void;
 			cancelModelDownload: () => Promise<void>;
 			openExternal: (url: string) => Promise<void>;
-			googleOAuthStatus: () => Promise<GoogleOAuthStatusDTO>;
-			googleOAuthLogin: (
-				config: GoogleOAuthConfigDTO,
-			) => Promise<GoogleOAuthStatusDTO>;
-			googleOAuthLogout: () => Promise<GoogleOAuthStatusDTO>;
-			selectGoogleClientJson: () => Promise<GoogleOAuthConfigDTO | null>;
 		};
 	}
 }
@@ -106,6 +98,18 @@ declare global {
  */
 class App {
 	private elements = {
+		tabDownloadBtn: document.getElementById(
+			'tab-download-btn',
+		) as HTMLButtonElement,
+		tabSummaryBtn: document.getElementById(
+			'tab-summary-btn',
+		) as HTMLButtonElement,
+		tabPanelDownload: document.getElementById(
+			'tab-panel-download',
+		) as HTMLDivElement,
+		tabPanelSummary: document.getElementById(
+			'tab-panel-summary',
+		) as HTMLDivElement,
 		idInput: document.getElementById('username') as HTMLInputElement,
 		pwInput: document.getElementById('password') as HTMLInputElement,
 		loginBtn: document.getElementById('login-btn') as HTMLButtonElement,
@@ -138,6 +142,9 @@ class App {
 			'download-progress',
 		) as HTMLProgressElement,
 		stopBtn: document.getElementById('stop-btn') as HTMLButtonElement,
+		debugLogLatest: document.getElementById(
+			'debug-log-latest',
+		) as HTMLSpanElement,
 		debugLogView: document.getElementById('debug-log-view') as HTMLDivElement,
 		copyLogsBtn: document.getElementById('copy-logs-btn') as HTMLButtonElement,
 		clearLogsBtn: document.getElementById(
@@ -152,36 +159,6 @@ class App {
 		summaryModel: document.getElementById('summary-model') as HTMLSelectElement,
 		refreshLocalModelsBtn: document.getElementById(
 			'refresh-local-models-btn',
-		) as HTMLButtonElement,
-		googleOAuthSettings: document.getElementById(
-			'google-oauth-settings',
-		) as HTMLDivElement,
-		oauthStatusBadge: document.getElementById(
-			'oauth-status-badge',
-		) as HTMLSpanElement,
-		oauthStatusMessage: document.getElementById(
-			'oauth-status-message',
-		) as HTMLSpanElement,
-		oauthClientId: document.getElementById(
-			'oauth-client-id',
-		) as HTMLInputElement,
-		oauthClientSecret: document.getElementById(
-			'oauth-client-secret',
-		) as HTMLInputElement,
-		oauthProjectId: document.getElementById(
-			'oauth-project-id',
-		) as HTMLInputElement,
-		importOauthJsonBtn: document.getElementById(
-			'import-oauth-json-btn',
-		) as HTMLButtonElement,
-		googleOauthLoginBtn: document.getElementById(
-			'google-oauth-login-btn',
-		) as HTMLButtonElement,
-		googleOauthLogoutBtn: document.getElementById(
-			'google-oauth-logout-btn',
-		) as HTMLButtonElement,
-		openGcpConsoleBtn: document.getElementById(
-			'open-gcp-console-btn',
 		) as HTMLButtonElement,
 		localSummarySettings: document.getElementById(
 			'local-summary-settings',
@@ -239,6 +216,9 @@ class App {
 		summaryApiKeyLabel: document.getElementById(
 			'summary-api-key-label',
 		) as HTMLLabelElement,
+		summaryApiKeyHint: document.getElementById(
+			'summary-api-key-hint',
+		) as HTMLParagraphElement,
 		summaryApiKey: document.getElementById(
 			'summary-api-key',
 		) as HTMLInputElement,
@@ -248,6 +228,9 @@ class App {
 		saveApiKeyCheckbox: document.getElementById(
 			'save-api-key',
 		) as HTMLInputElement,
+		openApiKeyPageBtn: document.getElementById(
+			'open-api-key-page-btn',
+		) as HTMLButtonElement,
 		selectSummaryFilesBtn: document.getElementById(
 			'select-summary-files-btn',
 		) as HTMLButtonElement,
@@ -302,7 +285,10 @@ class App {
 	private summaryVM = new SummaryViewModel();
 
 	// Views
-	private logView = new LogView(this.elements.debugLogView);
+	private logView = new LogView(
+		this.elements.debugLogView,
+		this.elements.debugLogLatest,
+	);
 	private progressView = new ProgressView(this.elements.individualProgressList);
 	private listView = new LectureListView(this.elements.classListContainer);
 	private summaryView = new SummaryView(
@@ -389,23 +375,12 @@ class App {
 	private updateSummaryProviderUI() {
 		const provider = this.elements.summaryProvider.value as SummaryProvider;
 		const isLocal = provider === 'local';
-		const isGoogleOAuth = provider === 'google-oauth';
 		const sttMode = this.elements.localSttMode.value as LocalSttMode;
 
 		this.elements.localSummarySettings.style.display = isLocal ? 'block' : 'none';
-		this.elements.googleOAuthSettings.style.display = isGoogleOAuth
-			? 'block'
-			: 'none';
 		this.elements.refreshLocalModelsBtn.style.display = isLocal
 			? 'inline-flex'
 			: 'none';
-
-		if (isGoogleOAuth) {
-			this.elements.summaryApiKeyGroup.style.display = 'none';
-			this.elements.saveApiKeyCheckbox.parentElement!.style.display = 'none';
-			this.refreshGoogleOAuthStatus();
-			return;
-		}
 
 		if (isLocal) {
 			this.elements.localWhisperModelGroup.style.display =
@@ -419,40 +394,30 @@ class App {
 				: 'none';
 			this.elements.saveApiKeyCheckbox.parentElement!.style.display =
 				needsOpenAiKey ? 'inline-flex' : 'none';
+			this.elements.openApiKeyPageBtn.style.display = needsOpenAiKey
+				? 'inline-flex'
+				: 'none';
+			this.elements.openApiKeyPageBtn.textContent = 'OpenAI API 키 발급 열기';
 			this.elements.summaryApiKeyLabel.textContent =
 				'OpenAI API 키 (Whisper 전사용)';
+			this.elements.summaryApiKeyHint.textContent =
+				'※ OpenAI Platform에서 Whisper 음성인식용 API 키를 발급받을 수 있습니다.';
 		} else {
 			this.elements.summaryApiKeyGroup.style.display = 'block';
 			this.elements.saveApiKeyCheckbox.parentElement!.style.display =
 				'inline-flex';
+			this.elements.openApiKeyPageBtn.style.display = 'inline-flex';
 			this.elements.summaryApiKeyLabel.textContent = 'API 키';
-		}
-	}
 
-	private applyGoogleOAuthStatus(status: GoogleOAuthStatusDTO) {
-		this.elements.oauthStatusBadge.textContent = status.connected
-			? '인증됨'
-			: '미인증';
-		this.elements.oauthStatusBadge.classList.toggle(
-			'connected',
-			status.connected,
-		);
-		this.elements.oauthStatusMessage.textContent = status.message;
-		if (status.clientId && !this.elements.oauthClientId.value.trim()) {
-			this.elements.oauthClientId.value = status.clientId;
-		}
-		if (status.projectId && !this.elements.oauthProjectId.value.trim()) {
-			this.elements.oauthProjectId.value = status.projectId;
-		}
-	}
-
-	private async refreshGoogleOAuthStatus() {
-		if (this.elements.summaryProvider.value !== 'google-oauth') return;
-		try {
-			const status = await window.bridge.googleOAuthStatus();
-			this.applyGoogleOAuthStatus(status);
-		} catch {
-			// ignore initial status check error
+			if (provider === 'gemini') {
+				this.elements.openApiKeyPageBtn.textContent = '무료 API 키 발급 열기';
+				this.elements.summaryApiKeyHint.textContent =
+					'※ Google AI Studio에서 구글 로그인만으로 무료 Gemini API 키를 바로 발급받을 수 있습니다.';
+			} else {
+				this.elements.openApiKeyPageBtn.textContent = 'OpenAI API 키 발급 열기';
+				this.elements.summaryApiKeyHint.textContent =
+					'※ OpenAI Platform에서 API 키를 발급받아 입력해주세요.';
+			}
 		}
 	}
 
@@ -466,7 +431,31 @@ class App {
 		};
 	}
 
+	private switchTab(tab: 'download' | 'summary') {
+		const isDownload = tab === 'download';
+		this.elements.tabDownloadBtn.classList.toggle('active', isDownload);
+		this.elements.tabSummaryBtn.classList.toggle('active', !isDownload);
+		this.elements.tabDownloadBtn.setAttribute(
+			'aria-selected',
+			isDownload ? 'true' : 'false',
+		);
+		this.elements.tabSummaryBtn.setAttribute(
+			'aria-selected',
+			!isDownload ? 'true' : 'false',
+		);
+		this.elements.tabPanelDownload.style.display = isDownload
+			? 'block'
+			: 'none';
+		this.elements.tabPanelSummary.style.display = !isDownload
+			? 'block'
+			: 'none';
+	}
+
 	private bindEvents() {
+		// 탭 전환
+		this.elements.tabDownloadBtn.onclick = () => this.switchTab('download');
+		this.elements.tabSummaryBtn.onclick = () => this.switchTab('summary');
+
 		// 로그인 및 목록 조회
 		this.elements.loginBtn.onclick = () => this.handleLogin();
 
@@ -489,8 +478,16 @@ class App {
 		};
 
 		// 로그 제어
-		this.elements.copyLogsBtn.onclick = () => this.logView.copyToClipboard();
-		this.elements.clearLogsBtn.onclick = () => this.logView.clear();
+		this.elements.copyLogsBtn.onclick = (e) => {
+			e.preventDefault();
+			e.stopPropagation();
+			this.logView.copyToClipboard();
+		};
+		this.elements.clearLogsBtn.onclick = (e) => {
+			e.preventDefault();
+			e.stopPropagation();
+			this.logView.clear();
+		};
 
 		// AI 요약 엔진/키 제어
 		this.elements.summaryProvider.onchange = () => {
@@ -632,63 +629,13 @@ class App {
 			await window.bridge.cancelModelDownload();
 		};
 
-		this.elements.importOauthJsonBtn.onclick = async () => {
-			try {
-				const cfg = await window.bridge.selectGoogleClientJson();
-				if (!cfg) return;
-				this.elements.oauthClientId.value = cfg.clientId;
-				this.elements.oauthClientSecret.value = cfg.clientSecret || '';
-				this.elements.oauthProjectId.value = cfg.projectId || '';
-				this.logView.addLog(
-					'[Google OAuth] client_secret.json 불러오기 완료',
-					'info',
-				);
-			} catch (err) {
-				const errMsg = err instanceof Error ? err.message : 'Unknown error';
-				alert(`JSON 불러오기 실패: ${errMsg}`);
-			}
-		};
-
-		this.elements.googleOauthLoginBtn.onclick = async () => {
-			const clientId = this.elements.oauthClientId.value.trim();
-			const clientSecret = this.elements.oauthClientSecret.value.trim();
-			const projectId = this.elements.oauthProjectId.value.trim();
-			if (!clientId) {
-				alert('OAuth Client ID를 입력하거나 client_secret.json을 불러와주세요.');
-				return;
-			}
-
-			this.elements.googleOauthLoginBtn.disabled = true;
-			this.elements.oauthStatusMessage.textContent =
-				'Chrome에서 Google OAuth 인증을 진행 중입니다...';
-			try {
-				this.logView.addLog('[Google OAuth] Chrome 인증 시작', 'info');
-				const status = await window.bridge.googleOAuthLogin({
-					clientId,
-					clientSecret: clientSecret || undefined,
-					projectId: projectId || undefined,
-				});
-				this.applyGoogleOAuthStatus(status);
-				this.logView.addLog(`[Google OAuth] ${status.message}`, 'info');
-			} catch (err) {
-				const errMsg = err instanceof Error ? err.message : 'Unknown error';
-				this.logView.addLog(`[Google OAuth 실패] ${errMsg}`, 'error');
-				alert(`Google OAuth 인증 실패: ${errMsg}`);
-			} finally {
-				this.elements.googleOauthLoginBtn.disabled = false;
-			}
-		};
-
-		this.elements.googleOauthLogoutBtn.onclick = async () => {
-			const status = await window.bridge.googleOAuthLogout();
-			this.applyGoogleOAuthStatus(status);
-			this.logView.addLog('[Google OAuth] 로그아웃 완료', 'info');
-		};
-
-		this.elements.openGcpConsoleBtn.onclick = async () => {
-			await window.bridge.openExternal(
-				'https://console.cloud.google.com/apis/credentials',
-			);
+		this.elements.openApiKeyPageBtn.onclick = async () => {
+			const provider = this.elements.summaryProvider.value as SummaryProvider;
+			const url =
+				provider === 'gemini'
+					? 'https://aistudio.google.com/apikey'
+					: 'https://platform.openai.com/api-keys';
+			await window.bridge.openExternal(url);
 		};
 
 		this.elements.toggleApiKeyBtn.onclick = () => {
@@ -1089,6 +1036,7 @@ class App {
 				this.elements.autoSummarizeCheckbox.checked &&
 				downloadedFiles.length > 0
 			) {
+				this.switchTab('summary');
 				await this.runSummarySequence(downloadedFiles);
 			}
 

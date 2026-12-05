@@ -3,7 +3,6 @@
 
 import { contextBridge, ipcRenderer } from 'electron';
 import {
-	GoogleOAuthConfigDTO,
 	ModelDownloadProgressDTO,
 	SummaryProgressDTO,
 	SummaryRequestOptions,
@@ -64,10 +63,4 @@ contextBridge.exposeInMainWorld('bridge', {
 	},
 	cancelModelDownload: () => ipcRenderer.invoke('cancel-model-download'),
 	openExternal: (url: string) => ipcRenderer.invoke('open-external', url),
-	googleOAuthStatus: () => ipcRenderer.invoke('google-oauth-status'),
-	googleOAuthLogin: (config: GoogleOAuthConfigDTO) =>
-		ipcRenderer.invoke('google-oauth-login', config),
-	googleOAuthLogout: () => ipcRenderer.invoke('google-oauth-logout'),
-	selectGoogleClientJson: () =>
-		ipcRenderer.invoke('select-google-client-json'),
 });

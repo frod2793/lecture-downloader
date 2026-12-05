@@ -8,16 +8,9 @@ import {
 	getLectureList,
 } from './browser';
 import {
-	GoogleOAuthConfigDTO,
 	SummaryRequestOptions,
 	WhisperModelPreset,
 } from './models/SummaryDTO';
-import {
-	getGoogleOAuthStatus,
-	logoutGoogleOAuth,
-	parseGoogleClientSecretFile,
-	startGoogleOAuthLogin,
-} from './googleOAuth';
 import {
 	downloadWhisperModel,
 	listDownloadedFiles,
@@ -72,10 +65,6 @@ export default class BridgeHandler
             'download-whisper-model',
             'cancel-model-download',
             'open-external',
-            'google-oauth-status',
-            'google-oauth-login',
-            'google-oauth-logout',
-            'select-google-client-json',
         ];
         
         for (const channel of channels)
@@ -214,11 +203,9 @@ export default class BridgeHandler
                 try
                 {
                     const whisperModelsDir = path.join(app.getPath('userData'), 'whisper-models');
-                    const googleOAuthStorePath = path.join(app.getPath('userData'), 'google-oauth.json');
                     const mergedOptions: SummaryRequestOptions = {
                         ...options,
                         extraWhisperDirs: [whisperModelsDir],
-                        googleOAuthStorePath,
                     };
                     return await summarizeLectures(
                         filePaths,
@@ -378,46 +365,6 @@ export default class BridgeHandler
                 return;
             }
             await shell.openExternal(url);
-        });
-
-        ipcMain.handle('google-oauth-status', () =>
-        {
-            const storePath = path.join(app.getPath('userData'), 'google-oauth.json');
-            return getGoogleOAuthStatus(storePath);
-        });
-
-        ipcMain.handle('google-oauth-login', (_, config: GoogleOAuthConfigDTO) =>
-        {
-            const storePath = path.join(app.getPath('userData'), 'google-oauth.json');
-            return startGoogleOAuthLogin(config, storePath);
-        });
-
-        ipcMain.handle('google-oauth-logout', () =>
-        {
-            const storePath = path.join(app.getPath('userData'), 'google-oauth.json');
-            return logoutGoogleOAuth(storePath);
-        });
-
-        ipcMain.handle('select-google-client-json', async () =>
-        {
-            if (this.activeWindow == null)
-            {
-                return null;
-            }
-            const result = await dialog.showOpenDialog(this.activeWindow, {
-                properties: ['openFile'],
-                filters: [
-                    {
-                        name: 'Google OAuth Client JSON',
-                        extensions: ['json'],
-                    },
-                ],
-            });
-            if (result.canceled || result.filePaths.length === 0)
-            {
-                return null;
-            }
-            return parseGoogleClientSecretFile(result.filePaths[0]);
         });
 
         this.isHandlersRegistered = true;
