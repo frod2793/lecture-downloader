@@ -134,10 +134,19 @@ function readTranscriptFile(filePath: string): string {
 		.trim();
 }
 
+const LOCAL_SUMMARY_SYSTEM_PROMPT = [
+	'당신은 대학 강의 내용을 한국어 Markdown 학습 노트로 작성하는 엔진입니다.',
+	'규칙:',
+	'1. 오직 강의에서 실제로 다룬 내용과 개념만 사실에 기반해 정리하세요.',
+	'2. 칭찬, 평가, 인사말, 조언, 서론/결론 메타 코멘트("정리 정말 훌륭합니다" 등)를 절대 쓰지 마세요.',
+	'3. 중국어(한자)나 일본어를 섞지 말고 자연스러운 한국어와 필요한 영어 원어만 사용하세요.',
+].join('\n');
+
 function buildSummaryPrompt(lectureTitle: string, transcript?: string): string {
 	const header = [
 		`다음은 대학 온라인 강의 "${lectureTitle}"의 내용입니다.`,
-		'학생이 복습과 시험 대비에 바로 활용할 수 있도록 한국어 Markdown 형식으로 핵심 내용을 체계적으로 정리해주세요.',
+		'학생이 복습과 시험 대비에 바로 활용할 수 있도록 한국어 Markdown 형식으로 핵심 내용을 체계적으로 정리하세요.',
+		'평가, 칭찬, 인사말, 서론 없이 오직 한국어 Markdown 학습 노트 본문만 작성하세요. 중국어(한자)는 사용하지 말고, 반드시 `# ${lectureTitle}`로 시작하세요.',
 		'',
 		'반드시 아래 섹션 구조를 따라 작성하세요:',
 		`# ${lectureTitle}`,
@@ -152,12 +161,126 @@ function buildSummaryPrompt(lectureTitle: string, transcript?: string): string {
 	];
 
 	if (transcript) {
-		header.push('', '---', '[강의 내용 / 전사 텍스트]', transcript);
+		header.push(
+			'',
+			'---',
+			'[강의 내용 / 전사 텍스트]',
+			transcript,
+			'---',
+			`주의: 위 텍스트를 평가하거나 칭찬하지 말고, 반드시 "# ${lectureTitle}"로 시작하는 한국어 Markdown 학습 노트만 출력하세요.`,
+		);
 	} else {
 		header.push('', '첨부된 강의 오디오 전체를 듣고 빠짐없이 정리해주세요.');
 	}
 
 	return header.join('\n');
+}
+
+function buildChunkExtractPrompt(
+	lectureTitle: string,
+	chunkIndex: number,
+	totalChunks: number,
+	chunkText: string,
+): string {
+	return [
+		`강의 "${lectureTitle}"의 ${chunkIndex + 1}/${totalChunks}번째 구간 전사 텍스트입니다.`,
+		'이 구간에서 실제로 설명된 핵심 개념, 원리, 용어, 예시만 한국어 불릿 포인트(`- ...`) 6~12개로 사실 위주로 추출하세요.',
+		'인사말, 칭찬, 평가, 복습 팁, 전사에 없는 추측은 절대 작성하지 마세요. 중국어(한자)를 쓰지 마세요.',
+		'',
+		'[전사 텍스트]',
+		chunkText,
+	].join('\n');
+}
+
+function buildCondensePartialsPrompt(
+	lectureTitle: string,
+	batchText: string,
+): string {
+	return [
+		`다음은 강의 "${lectureTitle}"의 여러 구간에서 추출한 핵심 메모입니다.`,
+		'중복된 내용은 합치고 서로 다른 핵심 개념·용어·예시는 빠뜨리지 말고 한국어 불릿 포인트(`- ...`)로 간결하게 통합하세요.',
+		'메모를 평가하거나 칭찬하지 말고, 오직 정리된 불릿 포인트 목록만 출력하세요.',
+		'',
+		batchText,
+	].join('\n');
+}
+
+function buildMergeSummaryPrompt(
+	lectureTitle: string,
+	notesText: string,
+): string {
+	return [
+		`아래 자료는 강의 "${lectureTitle}"의 전체 구간에서 추출한 핵심 메모 모음입니다.`,
+		'이 메모들은 학생이 작성한 답안이 아니므로 절대 평가·칭찬·피드백("정리 정말 훌륭합니다" 등)을 하지 마세요.',
+		`아래 메모들을 하나의 완성된 한국어 Markdown 학습 노트로 통합하세요. 반드시 "# ${lectureTitle}"로 시작하고, 다음 4개 섹션을 모두 작성하세요.`,
+		'',
+		`# ${lectureTitle}`,
+		'## 1. 한눈에 보는 핵심 요약',
+		'(강의 전체의 주제와 핵심 결론을 3~5줄로 요약)',
+		'## 2. 주요 개념 및 상세 정리',
+		'(주제별 소제목 `### ...`과 불릿 포인트로 개념, 원리, 예시를 빠짐없이 정리)',
+		'## 3. 중요 키워드 및 용어 정리',
+		'(핵심 용어와 정의를 `- **용어**: 설명` 형식으로 정리)',
+		'## 4. 시험/복습 체크포인트',
+		'(복습 시 꼭 확인해야 할 질문 또는 포인트 3~5개)',
+		'',
+		'---',
+		'[구간별 추출 메모]',
+		notesText,
+		'---',
+		`주의: 위 메모를 칭찬하거나 평가하지 말고, 오직 "# ${lectureTitle}"로 시작하는 한국어 Markdown 학습 노트 본문만 출력하세요.`,
+	].join('\n');
+}
+
+function cleanSummaryOutput(raw: string, lectureTitle: string): string {
+	let text = raw.trim();
+	const fenceMatch = text.match(/^```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i);
+	if (fenceMatch) {
+		text = fenceMatch[1].trim();
+	}
+
+	const headingIdx = text.search(/^#{1,2}\s+/m);
+	if (headingIdx > 0 && headingIdx < 400) {
+		text = text.slice(headingIdx).trim();
+	}
+
+	if (!text.startsWith('# ')) {
+		const h2Idx = text.search(/^##\s+/m);
+		if (h2Idx >= 0) {
+			text = `# ${lectureTitle}\n\n${text.slice(h2Idx).trim()}`;
+		}
+	}
+
+	return text;
+}
+
+function isValidSummaryMarkdown(text: string): boolean {
+	if (!text || text.length < 200) return false;
+	const metaPraisePattern =
+		/^(정리\s*정말|정말\s*훌륭|훌륭한\s*(정리|노트)|잘\s*정리|좋은\s*(정리|노트)|완벽한\s*노트)/;
+	if (metaPraisePattern.test(text.trim())) {
+		return false;
+	}
+	const sectionMatches = text.match(/^##\s+/gm);
+	return Boolean(sectionMatches && sectionMatches.length >= 2);
+}
+
+function buildFallbackMarkdownFromPartials(
+	lectureTitle: string,
+	partials: string[],
+): string {
+	const cleaned = partials
+		.map((p) => p.replace(/^\[구간 \d+\]\s*/m, '').trim())
+		.filter(Boolean);
+	return [
+		`# ${lectureTitle}`,
+		'',
+		'## 1. 한눈에 보는 핵심 요약',
+		`강의 "${lectureTitle}"의 구간별 핵심 내용을 정리한 노트입니다.`,
+		'',
+		'## 2. 주요 개념 및 상세 정리',
+		...cleaned.map((section, idx) => `### 구간 ${idx + 1}\n${section}`),
+	].join('\n\n');
 }
 
 function extractSpeechAudio(
@@ -926,9 +1049,12 @@ async function callLocalLlm(
 	systemPrompt: string,
 	userPrompt: string,
 	signal?: AbortSignal,
+	genOptions?: { temperature?: number; maxTokens?: number },
 ): Promise<string> {
 	const normalized = normalizeBaseUrl(baseUrl, 'http://localhost:11434');
 	const isOpenAiCompat = normalized.endsWith('/v1');
+	const temperature = genOptions?.temperature ?? 0.2;
+	const maxTokens = genOptions?.maxTokens ?? 2048;
 
 	if (isOpenAiCompat) {
 		const res = await fetch(`${normalized}/chat/completions`, {
@@ -936,7 +1062,9 @@ async function callLocalLlm(
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({
 				model,
-				temperature: 0.3,
+				temperature,
+				max_tokens: maxTokens,
+				frequency_penalty: 0.1,
 				messages: [
 					{ role: 'system', content: systemPrompt },
 					{ role: 'user', content: userPrompt },
@@ -965,7 +1093,9 @@ async function callLocalLlm(
 			stream: false,
 			options: {
 				num_ctx: 16384,
-				temperature: 0.3,
+				temperature,
+				num_predict: maxTokens,
+				repeat_penalty: 1.1,
 			},
 			messages: [
 				{ role: 'system', content: systemPrompt },
@@ -1002,19 +1132,31 @@ async function summarizeWithLocalModel(
 	signal?: AbortSignal,
 	chunkChars: number = LOCAL_TRANSCRIPT_CHUNK_CHARS,
 ): Promise<string> {
-	const systemPrompt =
-		'당신은 대학 온라인 강의를 학생이 복습하기 좋게 한국어 Markdown 노트로 정리하는 조교입니다.';
-	const singleShotLimit = Math.max(chunkChars + 2000, Math.round(chunkChars * 1.2));
+	const singleShotLimit = Math.min(chunkChars + 1000, Math.round(chunkChars * 1.2));
 
 	if (transcript.length <= singleShotLimit) {
 		onStage(`로컬 모델(${model})로 요약 생성 중...`, 0.78);
-		return callLocalLlm(
+		const firstRaw = await callLocalLlm(
 			baseUrl,
 			model,
-			systemPrompt,
+			LOCAL_SUMMARY_SYSTEM_PROMPT,
 			buildSummaryPrompt(lectureTitle, transcript),
 			signal,
+			{ temperature: 0.2, maxTokens: 2048 },
 		);
+		const firstClean = cleanSummaryOutput(firstRaw, lectureTitle);
+		if (isValidSummaryMarkdown(firstClean)) {
+			return firstClean;
+		}
+		const retryRaw = await callLocalLlm(
+			baseUrl,
+			model,
+			LOCAL_SUMMARY_SYSTEM_PROMPT,
+			buildSummaryPrompt(lectureTitle, transcript),
+			signal,
+			{ temperature: 0.1, maxTokens: 2048 },
+		);
+		return cleanSummaryOutput(retryRaw, lectureTitle);
 	}
 
 	const chunks: string[] = [];
@@ -1025,29 +1167,94 @@ async function summarizeWithLocalModel(
 	const partials: string[] = [];
 	for (let i = 0; i < chunks.length; i++) {
 		throwIfAborted(signal);
-		const ratio = 0.6 + ((i + 1) / (chunks.length + 1)) * 0.3;
+		const ratio = 0.55 + ((i + 1) / (chunks.length + 1)) * 0.25;
 		onStage(
 			`로컬 모델(${model}) 구간 요약 중 (${i + 1}/${chunks.length})...`,
 			ratio,
 		);
-		const partial = await callLocalLlm(
+		const partialRaw = await callLocalLlm(
 			baseUrl,
 			model,
-			systemPrompt,
-			`강의 "${lectureTitle}"의 ${i + 1}/${chunks.length}번째 구간입니다. 빠진 개념 없이 핵심 내용과 용어를 한국어 불릿 포인트로 정리해주세요.\n\n${chunks[i]}`,
+			LOCAL_SUMMARY_SYSTEM_PROMPT,
+			buildChunkExtractPrompt(lectureTitle, i, chunks.length, chunks[i]),
 			signal,
+			{ temperature: 0.2, maxTokens: 900 },
 		);
-		partials.push(`[구간 ${i + 1}]\n${partial}`);
+		const partialClean = partialRaw
+			.replace(/^```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i, '$1')
+			.trim();
+		partials.push(`[구간 ${i + 1}]\n${partialClean}`);
 	}
 
+	let reduceItems = [...partials];
+	let round = 1;
+	while (reduceItems.join('\n\n').length > 8500 && reduceItems.length > 1) {
+		throwIfAborted(signal);
+		onStage(
+			`로컬 모델(${model}) 구간 메모 압축 중 (${round}단계)...`,
+			0.84,
+		);
+		const batches: string[] = [];
+		let currentBatch = '';
+		for (const item of reduceItems) {
+			if (currentBatch && currentBatch.length + item.length + 2 > 7000) {
+				batches.push(currentBatch);
+				currentBatch = item;
+			} else {
+				currentBatch = currentBatch ? `${currentBatch}\n\n${item}` : item;
+			}
+		}
+		if (currentBatch) {
+			batches.push(currentBatch);
+		}
+
+		const nextItems: string[] = [];
+		for (let b = 0; b < batches.length; b++) {
+			throwIfAborted(signal);
+			const condensed = await callLocalLlm(
+				baseUrl,
+				model,
+				LOCAL_SUMMARY_SYSTEM_PROMPT,
+				buildCondensePartialsPrompt(lectureTitle, batches[b]),
+				signal,
+				{ temperature: 0.2, maxTokens: 1200 },
+			);
+			nextItems.push(condensed.trim());
+		}
+		reduceItems = nextItems;
+		round += 1;
+	}
+
+	const mergedInput = reduceItems.join('\n\n');
 	onStage(`로컬 모델(${model})로 최종 노트 통합 중...`, 0.92);
-	return callLocalLlm(
+	const mergedRaw = await callLocalLlm(
 		baseUrl,
 		model,
-		systemPrompt,
-		buildSummaryPrompt(lectureTitle, partials.join('\n\n')),
+		LOCAL_SUMMARY_SYSTEM_PROMPT,
+		buildMergeSummaryPrompt(lectureTitle, mergedInput),
 		signal,
+		{ temperature: 0.2, maxTokens: 2048 },
 	);
+	const mergedClean = cleanSummaryOutput(mergedRaw, lectureTitle);
+	if (isValidSummaryMarkdown(mergedClean)) {
+		return mergedClean;
+	}
+
+	onStage(`로컬 모델(${model})로 최종 노트 형식 보정 중...`, 0.95);
+	const retryRaw = await callLocalLlm(
+		baseUrl,
+		model,
+		LOCAL_SUMMARY_SYSTEM_PROMPT,
+		buildMergeSummaryPrompt(lectureTitle, mergedInput),
+		signal,
+		{ temperature: 0.1, maxTokens: 2048 },
+	);
+	const retryClean = cleanSummaryOutput(retryRaw, lectureTitle);
+	if (isValidSummaryMarkdown(retryClean)) {
+		return retryClean;
+	}
+
+	return buildFallbackMarkdownFromPartials(lectureTitle, partials);
 }
 
 export async function pullOllamaModel(
@@ -1395,7 +1602,7 @@ export async function summarizeLectures(
 		return {
 			baseUrl: running.baseUrl,
 			modelName: running.modelName,
-			chunkChars: 6000,
+			chunkChars: 5000,
 		};
 	};
 
