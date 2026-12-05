@@ -3,13 +3,17 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { summarizeWithChromeWeb } from './chromeAi';
 import {
 	LocalModelListDTO,
 	LocalSttMode,
+	ModelDownloadProgressDTO,
+	ModelDownloadResultDTO,
 	SummaryProgressDTO,
 	SummaryRequestOptions,
 	SummaryResultDTO,
 	SummaryTargetFileDTO,
+	WhisperModelPreset,
 } from './models/SummaryDTO';
 
 const SUPPORTED_MEDIA_EXTENSIONS = new Set(['.mp4', '.mp3', '.m4a', '.wav']);
@@ -289,13 +293,17 @@ function findExecutable(name: string): string | null {
 	return null;
 }
 
-function findWhisperGgmlModel(customPath?: string): string | null {
+function findWhisperGgmlModel(
+	customPath?: string,
+	extraDirs: string[] = [],
+): string | null {
 	const trimmed = customPath?.trim();
 	if (trimmed && fs.existsSync(trimmed) && fs.statSync(trimmed).isFile()) {
 		return trimmed;
 	}
 
 	const searchDirs = [
+		...extraDirs,
 		path.join(os.homedir(), 'whisper.cpp', 'models'),
 		path.join(os.homedir(), '.cache', 'whisper'),
 		'/opt/homebrew/share/whisper-cpp',
@@ -480,7 +488,10 @@ async function transcribeLocally(
 	}
 
 	const whisperCliBin = findExecutable('whisper-cli');
-	const ggmlModel = findWhisperGgmlModel(options.localWhisperModelPath);
+	const ggmlModel = findWhisperGgmlModel(
+		options.localWhisperModelPath,
+		options.extraWhisperDirs || [],
+	);
 	if (whisperCliBin && ggmlModel) {
 		onStage(
 			`로컬 whisper-cli 음성 인식 중 (${path.basename(ggmlModel)})...`,
@@ -951,6 +962,322 @@ async function summarizeWithLocalModel(
 	);
 }
 
+export async function pullOllamaModel(
+	rawBaseUrl: string,
+	modelName: string,
+	onProgress?: (progress: ModelDownloadProgressDTO) => void,
+	signal?: AbortSignal,
+): Promise<ModelDownloadResultDTO> {
+	const baseUrl = normalizeBaseUrl(rawBaseUrl, 'http://localhost:11434');
+	const trimmedModel = modelName.trim();
+	if (!trimmedModel) {
+		return {
+			success: false,
+			kind: 'ollama',
+			modelName: '',
+			error: '다운로드할 Ollama 모델명을 입력해주세요. (예: gemma3:4b)',
+		};
+	}
+
+	if (baseUrl.endsWith('/v1')) {
+		return {
+			success: false,
+			kind: 'ollama',
+			modelName: trimmedModel,
+			error:
+				'Ollama 서버(http://localhost:11434)에서만 앱 내 모델 다운로드를 지원합니다. LM Studio 등에서는 해당 앱에서 모델을 받아주세요.',
+		};
+	}
+
+	try {
+		if (onProgress) {
+			onProgress({
+				kind: 'ollama',
+				modelName: trimmedModel,
+				status: `Ollama 모델 다운로드 시작: ${trimmedModel}`,
+				progress: 0,
+			});
+		}
+
+		const res = await fetch(`${baseUrl}/api/pull`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ name: trimmedModel, stream: true }),
+			signal,
+		});
+
+		if (!res.ok) {
+			const errText = await res.text();
+			return {
+				success: false,
+				kind: 'ollama',
+				modelName: trimmedModel,
+				error: `Ollama 모델 다운로드 실패 (${res.status}): ${errText}`,
+			};
+		}
+
+		if (!res.body) {
+			return {
+				success: false,
+				kind: 'ollama',
+				modelName: trimmedModel,
+				error: 'Ollama 서버에서 스트림 응답을 받지 못했습니다.',
+			};
+		}
+
+		const reader = res.body.getReader();
+		const decoder = new TextDecoder('utf-8');
+		let buffer = '';
+
+		let doneReading = false;
+		while (!doneReading) {
+			throwIfAborted(signal);
+			const chunk = await reader.read();
+			doneReading = chunk.done;
+			if (chunk.value) {
+				buffer += decoder.decode(chunk.value, { stream: !doneReading });
+			}
+
+			const lines = buffer.split('\n');
+			buffer = doneReading ? '' : lines.pop() || '';
+
+			for (const rawLine of lines) {
+				const line = rawLine.trim();
+				if (!line) continue;
+				const parsed = JSON.parse(line) as {
+					status?: string;
+					total?: number;
+					completed?: number;
+					error?: string;
+				};
+				if (parsed.error) {
+					return {
+						success: false,
+						kind: 'ollama',
+						modelName: trimmedModel,
+						error: `Ollama 오류: ${parsed.error}`,
+					};
+				}
+
+				const total = parsed.total || 0;
+				const completed = parsed.completed || 0;
+				const progress =
+					total > 0
+						? Math.min(100, Math.round((completed / total) * 100))
+						: parsed.status === 'success'
+							? 100
+							: 0;
+
+				if (onProgress) {
+					onProgress({
+						kind: 'ollama',
+						modelName: trimmedModel,
+						status: `${trimmedModel}: ${parsed.status || '다운로드 중...'}`,
+						progress,
+						downloadedMB:
+							completed > 0
+								? Number((completed / (1024 * 1024)).toFixed(1))
+								: undefined,
+						totalMB:
+							total > 0
+								? Number((total / (1024 * 1024)).toFixed(1))
+								: undefined,
+					});
+				}
+			}
+		}
+
+		if (onProgress) {
+			onProgress({
+				kind: 'ollama',
+				modelName: trimmedModel,
+				status: `${trimmedModel} 다운로드 완료`,
+				progress: 100,
+			});
+		}
+
+		return {
+			success: true,
+			kind: 'ollama',
+			modelName: trimmedModel,
+		};
+	} catch (err) {
+		const msg = err instanceof Error ? err.message : String(err);
+		if (signal?.aborted || msg === 'Aborted' || msg.includes('abort')) {
+			return {
+				success: false,
+				kind: 'ollama',
+				modelName: trimmedModel,
+				error: '모델 다운로드가 취소되었습니다.',
+			};
+		}
+		return {
+			success: false,
+			kind: 'ollama',
+			modelName: trimmedModel,
+			error: `Ollama 서버(${baseUrl})에 연결할 수 없습니다. Ollama(https://ollama.com/download)가 설치·실행 중인지 확인하세요. (${msg})`,
+		};
+	}
+}
+
+const WHISPER_PRESET_FILES: Record<WhisperModelPreset, string> = {
+	tiny: 'ggml-tiny.bin',
+	base: 'ggml-base.bin',
+	small: 'ggml-small.bin',
+	medium: 'ggml-medium.bin',
+};
+
+export async function downloadWhisperModel(
+	preset: WhisperModelPreset,
+	targetDir: string,
+	onProgress?: (progress: ModelDownloadProgressDTO) => void,
+	signal?: AbortSignal,
+): Promise<ModelDownloadResultDTO> {
+	const fileName = WHISPER_PRESET_FILES[preset];
+	if (!fileName) {
+		return {
+			success: false,
+			kind: 'whisper',
+			modelName: String(preset),
+			error: '지원하지 않는 Whisper 모델 프리셋입니다.',
+		};
+	}
+
+	fs.mkdirSync(targetDir, { recursive: true });
+	const finalPath = path.join(targetDir, fileName);
+	const partPath = `${finalPath}.part`;
+
+	if (fs.existsSync(finalPath) && fs.statSync(finalPath).size > 1024 * 1024) {
+		if (onProgress) {
+			onProgress({
+				kind: 'whisper',
+				modelName: fileName,
+				status: `${fileName} 이미 다운로드됨`,
+				progress: 100,
+			});
+		}
+		return {
+			success: true,
+			kind: 'whisper',
+			modelName: fileName,
+			filePath: finalPath,
+		};
+	}
+
+	const url = `https://huggingface.co/ggerganov/whisper.cpp/resolve/main/${fileName}`;
+	let writeStream: fs.WriteStream | null = null;
+
+	try {
+		if (onProgress) {
+			onProgress({
+				kind: 'whisper',
+				modelName: fileName,
+				status: `Whisper 모델 연결 중: ${fileName}`,
+				progress: 0,
+			});
+		}
+
+		const res = await fetch(url, { redirect: 'follow', signal });
+		if (!res.ok || !res.body) {
+			return {
+				success: false,
+				kind: 'whisper',
+				modelName: fileName,
+				error: `Whisper 모델 다운로드 실패 (${res.status})`,
+			};
+		}
+
+		const totalBytes = Number(res.headers.get('content-length') || '0');
+		let downloadedBytes = 0;
+		let lastEmitTime = 0;
+
+		writeStream = fs.createWriteStream(partPath);
+		const reader = res.body.getReader();
+
+		let doneReading = false;
+		while (!doneReading) {
+			throwIfAborted(signal);
+			const chunk = await reader.read();
+			doneReading = chunk.done;
+			if (chunk.value) {
+				downloadedBytes += chunk.value.byteLength;
+				const canContinue = writeStream.write(Buffer.from(chunk.value));
+				if (!canContinue) {
+					await new Promise<void>((resolve) => {
+						writeStream?.once('drain', () => resolve());
+					});
+				}
+
+				const now = Date.now();
+				if (onProgress && (now - lastEmitTime > 150 || doneReading)) {
+					lastEmitTime = now;
+					const progress =
+						totalBytes > 0
+							? Math.min(100, Math.round((downloadedBytes / totalBytes) * 100))
+							: 0;
+					onProgress({
+						kind: 'whisper',
+						modelName: fileName,
+						status: `Whisper 다운로드 중: ${fileName}`,
+						progress,
+						downloadedMB: Number((downloadedBytes / (1024 * 1024)).toFixed(1)),
+						totalMB:
+							totalBytes > 0
+								? Number((totalBytes / (1024 * 1024)).toFixed(1))
+								: undefined,
+					});
+				}
+			}
+		}
+
+		await new Promise<void>((resolve, reject) => {
+			writeStream?.on('error', reject);
+			writeStream?.end(() => resolve());
+		});
+		writeStream = null;
+
+		fs.renameSync(partPath, finalPath);
+		if (onProgress) {
+			onProgress({
+				kind: 'whisper',
+				modelName: fileName,
+				status: `${fileName} 다운로드 완료`,
+				progress: 100,
+			});
+		}
+
+		return {
+			success: true,
+			kind: 'whisper',
+			modelName: fileName,
+			filePath: finalPath,
+		};
+	} catch (err) {
+		if (writeStream) {
+			writeStream.destroy();
+			writeStream = null;
+		}
+		if (fs.existsSync(partPath)) {
+			fs.rmSync(partPath, { force: true });
+		}
+		const msg = err instanceof Error ? err.message : String(err);
+		if (signal?.aborted || msg === 'Aborted' || msg.includes('abort')) {
+			return {
+				success: false,
+				kind: 'whisper',
+				modelName: fileName,
+				error: 'Whisper 모델 다운로드가 취소되었습니다.',
+			};
+		}
+		return {
+			success: false,
+			kind: 'whisper',
+			modelName: fileName,
+			error: `Whisper 모델 다운로드 오류: ${msg}`,
+		};
+	}
+}
+
 export async function listLocalModels(
 	rawBaseUrl: string,
 ): Promise<LocalModelListDTO> {
@@ -1073,7 +1400,11 @@ export async function summarizeLectures(
 			? 'gemini-2.5-flash'
 			: options.provider === 'openai'
 				? 'gpt-4o-mini'
-				: 'gemma3:4b';
+				: options.provider === 'chrome-gemini'
+					? 'gemini-web'
+					: options.provider === 'chrome-chatgpt'
+						? 'chatgpt-web'
+						: 'gemma3:4b';
 	const model = options.model?.trim() || defaultModel;
 	const apiKey = options.apiKey?.trim() || '';
 
@@ -1136,6 +1467,20 @@ export async function summarizeLectures(
 						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
 					);
+				} else if (
+					options.provider === 'chrome-gemini' ||
+					options.provider === 'chrome-chatgpt'
+				) {
+					summaryMarkdown = await summarizeWithChromeWeb({
+						service: options.provider === 'chrome-gemini' ? 'gemini' : 'chatgpt',
+						lectureTitle,
+						promptText: buildSummaryPrompt(lectureTitle, transcript),
+						profileDir:
+							options.chromeProfileDir ||
+							path.join(os.tmpdir(), 'klas-chrome-ai-profile'),
+						onStage: (msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					});
 				} else {
 					summaryMarkdown = await summarizeWithLocalModel(
 						transcript,
@@ -1180,6 +1525,43 @@ export async function summarizeLectures(
 						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
 						signal,
 					);
+				} else if (options.provider === 'chrome-gemini') {
+					summaryMarkdown = await summarizeWithChromeWeb({
+						service: 'gemini',
+						lectureTitle,
+						promptText: buildSummaryPrompt(lectureTitle),
+						audioFilePath: speechAudioPath,
+						profileDir:
+							options.chromeProfileDir ||
+							path.join(os.tmpdir(), 'klas-chrome-ai-profile'),
+						onStage: (msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					});
+				} else if (options.provider === 'chrome-chatgpt') {
+					let localTranscript: string | undefined;
+					try {
+						localTranscript = await transcribeLocally(
+							speechAudioPath,
+							tempDir,
+							{ ...options, localSttMode: 'auto' },
+							(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+							signal,
+						);
+					} catch {
+						localTranscript = undefined;
+					}
+
+					summaryMarkdown = await summarizeWithChromeWeb({
+						service: 'chatgpt',
+						lectureTitle,
+						promptText: buildSummaryPrompt(lectureTitle, localTranscript),
+						audioFilePath: localTranscript ? undefined : speechAudioPath,
+						profileDir:
+							options.chromeProfileDir ||
+							path.join(os.tmpdir(), 'klas-chrome-ai-profile'),
+						onStage: (msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					});
 				} else {
 					const transcript = await transcribeLocally(
 						speechAudioPath,

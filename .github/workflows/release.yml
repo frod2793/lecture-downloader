@@ -92,7 +92,9 @@ jobs:
             - **AI 강의 내용 요약 (`AI_SUMMARY.EXE`)**:
               - **Google Gemini** (`gemini-2.5-flash`, `gemini-2.5-pro`) 오디오 직접 요약
               - **OpenAI** (`whisper-1` + `gpt-4o-mini`, `gpt-4o`) 자동 분할 전사 및 요약
+              - **Chrome 계정 직접 인증** (API 키 없이 전용 Chrome 프로필로 Gemini 웹 / ChatGPT 웹 로그인 연동)
               - **로컬 모델** (Ollama `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b`, LM Studio 등 + `whisper-cli`/로컬 STT/자막 직접 요약)
+              - **앱 내 로컬 모델 다운로드** (Ollama LLM 스트리밍 다운로드 + Whisper GGML `.bin` 1클릭 다운로드)
               - **다운로드 후 AI 요약** 자동 실행 옵션 및 `<폴더>/summaries/` Markdown 노트 저장
             - **16-Bit 픽셀 아트 UI**: 레트로 윈도우 카드, 픽셀 아이콘/체크박스, 세그먼트 게이지 바, CRT 디버그 터미널
             - **macOS (Apple Silicon)**: `.dmg` / `.zip` 제공

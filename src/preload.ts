@@ -2,7 +2,13 @@
 // https://www.electronjs.org/docs/latest/tutorial/process-model#preload-scripts
 
 import { contextBridge, ipcRenderer } from 'electron';
-import { SummaryProgressDTO, SummaryRequestOptions } from './models/SummaryDTO';
+import {
+	ChromeAiService,
+	ModelDownloadProgressDTO,
+	SummaryProgressDTO,
+	SummaryRequestOptions,
+	WhisperModelPreset,
+} from './models/SummaryDTO';
 
 contextBridge.exposeInMainWorld('bridge', {
 	getOnlineClassList: (id: string, pw: string) =>
@@ -43,4 +49,25 @@ contextBridge.exposeInMainWorld('bridge', {
 	listLocalModels: (baseUrl: string) =>
 		ipcRenderer.invoke('list-local-models', baseUrl),
 	selectWhisperModel: () => ipcRenderer.invoke('select-whisper-model'),
+	pullOllamaModel: (baseUrl: string, modelName: string) =>
+		ipcRenderer.invoke('pull-ollama-model', baseUrl, modelName),
+	downloadWhisperModel: (preset: WhisperModelPreset) =>
+		ipcRenderer.invoke('download-whisper-model', preset),
+	onModelDownloadProgress: (
+		callback: (progress: ModelDownloadProgressDTO) => void,
+	) =>
+	{
+		const listener = (_event: any, progress: ModelDownloadProgressDTO) =>
+			callback(progress);
+		ipcRenderer.on('model-download-progress', listener);
+		return () => ipcRenderer.removeListener('model-download-progress', listener);
+	},
+	cancelModelDownload: () => ipcRenderer.invoke('cancel-model-download'),
+	openExternal: (url: string) => ipcRenderer.invoke('open-external', url),
+	chromeAiStatus: (service: ChromeAiService) =>
+		ipcRenderer.invoke('chrome-ai-status', service),
+	chromeAiLogin: (service: ChromeAiService) =>
+		ipcRenderer.invoke('chrome-ai-login', service),
+	chromeAiLogout: (service: ChromeAiService) =>
+		ipcRenderer.invoke('chrome-ai-logout', service),
 });

@@ -150,8 +150,10 @@
 					<div class="form-group">
 						<label for="summary-provider">AI 엔진</label>
 						<select id="summary-provider" class="pixel-select">
-							<option value="gemini">Google Gemini (오디오 직접 요약)</option>
-							<option value="openai">OpenAI (Whisper + GPT)</option>
+							<option value="gemini">Google Gemini (API 키)</option>
+							<option value="openai">OpenAI (API 키)</option>
+							<option value="chrome-gemini">Chrome 계정 인증 · Google Gemini</option>
+							<option value="chrome-chatgpt">Chrome 계정 인증 · ChatGPT</option>
 							<option value="local">로컬 모델 (Ollama · Gemma 등)</option>
 						</select>
 					</div>
@@ -169,6 +171,38 @@
 							</button>
 						</div>
 					</div>
+				</div>
+
+				<div
+					id="chrome-auth-settings"
+					class="chrome-auth-box"
+					style="display: none"
+				>
+					<div class="chrome-auth-status-row">
+						<span id="chrome-auth-badge" class="chrome-status-badge">미연결</span>
+						<span id="chrome-auth-message" class="chrome-auth-message"
+							>크롬 창에서 계정 로그인 후 바로 요약할 수 있습니다.</span
+						>
+					</div>
+					<div class="chrome-auth-actions">
+						<button
+							type="button"
+							id="chrome-ai-login-btn"
+							class="btn btn-primary small"
+						>
+							크롬으로 계정 로그인
+						</button>
+						<button
+							type="button"
+							id="chrome-ai-logout-btn"
+							class="btn btn-secondary small"
+						>
+							세션 초기화
+						</button>
+					</div>
+					<p class="summary-hint">
+						※ 앱 전용 크롬 프로필로 연결되며, 로그인·보안 확인이 뜨면 열린 크롬 창에서 직접 완료해주세요.
+					</p>
 				</div>
 
 				<div
@@ -195,6 +229,23 @@
 						</div>
 					</div>
 
+					<div class="local-download-toolbar">
+						<button
+							type="button"
+							id="pull-ollama-model-btn"
+							class="btn btn-primary small"
+						>
+							로컬 모델 다운로드 (Ollama)
+						</button>
+						<button
+							type="button"
+							id="open-ollama-site-btn"
+							class="btn btn-secondary small"
+						>
+							Ollama 설치 페이지
+						</button>
+					</div>
+
 					<div class="form-group">
 						<label for="local-stt-mode">로컬 음성인식(STT) 방식</label>
 						<select id="local-stt-mode" class="pixel-select">
@@ -219,6 +270,48 @@
 								class="btn btn-secondary small"
 							>
 								찾기
+							</button>
+						</div>
+						<div class="select-with-btn whisper-download-row">
+							<select id="whisper-download-preset" class="pixel-select">
+								<option value="base">ggml-base.bin (~142MB · 권장)</option>
+								<option value="tiny">ggml-tiny.bin (~75MB · 초고속)</option>
+								<option value="small">ggml-small.bin (~466MB · 균형)</option>
+								<option value="medium">ggml-medium.bin (~1.5GB · 고정확도)</option>
+							</select>
+							<button
+								type="button"
+								id="download-whisper-model-btn"
+								class="btn btn-secondary small"
+							>
+								Whisper 모델 다운로드
+							</button>
+						</div>
+					</div>
+
+					<div
+						id="model-download-progress-container"
+						class="model-download-box"
+						style="display: none"
+					>
+						<div class="progress-header">
+							<span id="model-download-status">모델 다운로드 준비 중...</span>
+							<span id="model-download-percent">0%</span>
+						</div>
+						<div class="model-download-progress-row">
+							<div class="progress-bar-container">
+								<progress
+									id="model-download-bar"
+									value="0"
+									max="100"
+								></progress>
+							</div>
+							<button
+								type="button"
+								id="cancel-model-download-btn"
+								class="btn btn-danger small"
+							>
+								다운로드 취소
 							</button>
 						</div>
 					</div>

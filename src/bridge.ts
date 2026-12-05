@@ -1,4 +1,4 @@
-import { BrowserWindow, IpcMain, dialog, shell } from 'electron';
+import { BrowserWindow, IpcMain, app, dialog, shell } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -7,10 +7,21 @@ import {
 	getOnlineClassList,
 	getLectureList,
 } from './browser';
-import { SummaryRequestOptions } from './models/SummaryDTO';
 import {
+	ChromeAiService,
+	SummaryRequestOptions,
+	WhisperModelPreset,
+} from './models/SummaryDTO';
+import {
+	getChromeAiStatus,
+	openChromeAiLogin,
+	resetChromeAiProfile,
+} from './chromeAi';
+import {
+	downloadWhisperModel,
 	listDownloadedFiles,
 	listLocalModels,
+	pullOllamaModel,
 	summarizeLectures,
 } from './summarizer';
 
@@ -19,6 +30,7 @@ export default class BridgeHandler
     private static activeWindow: BrowserWindow | null = null;
     private static abortController: AbortController | null = null;
     private static summaryAbortController: AbortController | null = null;
+    private static modelDownloadAbortController: AbortController | null = null;
     private static isHandlersRegistered = false;
 
     /**
@@ -55,6 +67,13 @@ export default class BridgeHandler
             'open-path',
             'list-local-models',
             'select-whisper-model',
+            'pull-ollama-model',
+            'download-whisper-model',
+            'cancel-model-download',
+            'open-external',
+            'chrome-ai-login',
+            'chrome-ai-status',
+            'chrome-ai-logout',
         ];
         
         for (const channel of channels)
@@ -192,9 +211,16 @@ export default class BridgeHandler
                 this.summaryAbortController = new AbortController();
                 try
                 {
+                    const whisperModelsDir = path.join(app.getPath('userData'), 'whisper-models');
+                    const chromeProfileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
+                    const mergedOptions: SummaryRequestOptions = {
+                        ...options,
+                        extraWhisperDirs: [whisperModelsDir],
+                        chromeProfileDir,
+                    };
                     return await summarizeLectures(
                         filePaths,
-                        options,
+                        mergedOptions,
                         (progress) =>
                         {
                             if (this.activeWindow != null)
@@ -272,6 +298,102 @@ export default class BridgeHandler
                 return null;
             }
             return result.filePaths[0];
+        });
+
+        ipcMain.handle(
+            'pull-ollama-model',
+            async (_, baseUrl: string, modelName: string) =>
+            {
+                this.modelDownloadAbortController = new AbortController();
+                try
+                {
+                    return await pullOllamaModel(
+                        baseUrl,
+                        modelName,
+                        (progress) =>
+                        {
+                            if (this.activeWindow != null)
+                            {
+                                this.activeWindow.webContents.send(
+                                    'model-download-progress',
+                                    progress
+                                );
+                            }
+                        },
+                        this.modelDownloadAbortController.signal
+                    );
+                }
+                finally
+                {
+                    this.modelDownloadAbortController = null;
+                }
+            }
+        );
+
+        ipcMain.handle(
+            'download-whisper-model',
+            async (_, preset: WhisperModelPreset) =>
+            {
+                this.modelDownloadAbortController = new AbortController();
+                try
+                {
+                    const targetDir = path.join(app.getPath('userData'), 'whisper-models');
+                    return await downloadWhisperModel(
+                        preset,
+                        targetDir,
+                        (progress) =>
+                        {
+                            if (this.activeWindow != null)
+                            {
+                                this.activeWindow.webContents.send(
+                                    'model-download-progress',
+                                    progress
+                                );
+                            }
+                        },
+                        this.modelDownloadAbortController.signal
+                    );
+                }
+                finally
+                {
+                    this.modelDownloadAbortController = null;
+                }
+            }
+        );
+
+        ipcMain.handle('cancel-model-download', () =>
+        {
+            if (this.modelDownloadAbortController)
+            {
+                this.modelDownloadAbortController.abort();
+            }
+        });
+
+        ipcMain.handle('open-external', async (_, url: string) =>
+        {
+            if (!url || !url.startsWith('https://'))
+            {
+                return;
+            }
+            await shell.openExternal(url);
+        });
+
+        ipcMain.handle('chrome-ai-status', (_, service: ChromeAiService) =>
+        {
+            const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
+            return getChromeAiStatus(service, profileDir);
+        });
+
+        ipcMain.handle('chrome-ai-login', (_, service: ChromeAiService) =>
+        {
+            const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
+            return openChromeAiLogin(service, profileDir);
+        });
+
+        ipcMain.handle('chrome-ai-logout', (_, service: ChromeAiService) =>
+        {
+            const profileDir = path.join(app.getPath('userData'), 'chrome-ai-profile');
+            return resetChromeAiProfile(service, profileDir);
         });
 
         this.isHandlersRegistered = true;

@@ -1,10 +1,43 @@
-export type SummaryProvider = 'gemini' | 'openai' | 'local';
+export type SummaryProvider =
+	| 'gemini'
+	| 'openai'
+	| 'local'
+	| 'chrome-gemini'
+	| 'chrome-chatgpt';
+
+export type ChromeAiService = 'gemini' | 'chatgpt';
+
+export interface ChromeAuthStatusDTO {
+	service: ChromeAiService;
+	connected: boolean;
+	profilePath: string;
+	message: string;
+}
 
 export type LocalSttMode =
 	| 'auto'
 	| 'whisper-cli'
 	| 'whisper-server'
 	| 'openai-whisper';
+
+export type WhisperModelPreset = 'tiny' | 'base' | 'small' | 'medium';
+
+export interface ModelDownloadProgressDTO {
+	kind: 'ollama' | 'whisper';
+	modelName: string;
+	status: string;
+	progress: number;
+	downloadedMB?: number;
+	totalMB?: number;
+}
+
+export interface ModelDownloadResultDTO {
+	success: boolean;
+	kind: 'ollama' | 'whisper';
+	modelName: string;
+	filePath?: string;
+	error?: string;
+}
 
 export interface SummaryTargetFileDTO {
 	filePath: string;
@@ -23,6 +56,8 @@ export interface SummaryRequestOptions {
 	localSttMode?: LocalSttMode;
 	localWhisperModelPath?: string;
 	localSttUrl?: string;
+	extraWhisperDirs?: string[];
+	chromeProfileDir?: string;
 }
 
 export interface LocalModelListDTO {

@@ -2,13 +2,18 @@ import './index.css';
 import { OnlineClassDTO } from './models/OnlineClassDTO';
 import { LectureMetadataDTO } from './models/LectureMetadataDTO';
 import {
+	ChromeAiService,
+	ChromeAuthStatusDTO,
 	LocalModelListDTO,
 	LocalSttMode,
+	ModelDownloadProgressDTO,
+	ModelDownloadResultDTO,
 	SummaryProgressDTO,
 	SummaryProvider,
 	SummaryRequestOptions,
 	SummaryResultDTO,
 	SummaryTargetFileDTO,
+	WhisperModelPreset,
 } from './models/SummaryDTO';
 import { LoginViewModel } from './viewmodels/LoginViewModel';
 import { DownloadViewModel } from './viewmodels/DownloadViewModel';
@@ -74,6 +79,21 @@ declare global {
 			openPath: (targetPath: string) => Promise<string>;
 			listLocalModels: (baseUrl: string) => Promise<LocalModelListDTO>;
 			selectWhisperModel: () => Promise<string | null>;
+			pullOllamaModel: (
+				baseUrl: string,
+				modelName: string,
+			) => Promise<ModelDownloadResultDTO>;
+			downloadWhisperModel: (
+				preset: WhisperModelPreset,
+			) => Promise<ModelDownloadResultDTO>;
+			onModelDownloadProgress: (
+				callback: (progress: ModelDownloadProgressDTO) => void,
+			) => void;
+			cancelModelDownload: () => Promise<void>;
+			openExternal: (url: string) => Promise<void>;
+			chromeAiStatus: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
+			chromeAiLogin: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
+			chromeAiLogout: (service: ChromeAiService) => Promise<ChromeAuthStatusDTO>;
 		};
 	}
 }
@@ -130,6 +150,21 @@ class App {
 		refreshLocalModelsBtn: document.getElementById(
 			'refresh-local-models-btn',
 		) as HTMLButtonElement,
+		chromeAuthSettings: document.getElementById(
+			'chrome-auth-settings',
+		) as HTMLDivElement,
+		chromeAuthBadge: document.getElementById(
+			'chrome-auth-badge',
+		) as HTMLSpanElement,
+		chromeAuthMessage: document.getElementById(
+			'chrome-auth-message',
+		) as HTMLSpanElement,
+		chromeAiLoginBtn: document.getElementById(
+			'chrome-ai-login-btn',
+		) as HTMLButtonElement,
+		chromeAiLogoutBtn: document.getElementById(
+			'chrome-ai-logout-btn',
+		) as HTMLButtonElement,
 		localSummarySettings: document.getElementById(
 			'local-summary-settings',
 		) as HTMLDivElement,
@@ -137,6 +172,12 @@ class App {
 		localCustomModel: document.getElementById(
 			'local-custom-model',
 		) as HTMLInputElement,
+		pullOllamaModelBtn: document.getElementById(
+			'pull-ollama-model-btn',
+		) as HTMLButtonElement,
+		openOllamaSiteBtn: document.getElementById(
+			'open-ollama-site-btn',
+		) as HTMLButtonElement,
 		localSttMode: document.getElementById(
 			'local-stt-mode',
 		) as HTMLSelectElement,
@@ -148,6 +189,27 @@ class App {
 		) as HTMLInputElement,
 		selectWhisperModelBtn: document.getElementById(
 			'select-whisper-model-btn',
+		) as HTMLButtonElement,
+		whisperDownloadPreset: document.getElementById(
+			'whisper-download-preset',
+		) as HTMLSelectElement,
+		downloadWhisperModelBtn: document.getElementById(
+			'download-whisper-model-btn',
+		) as HTMLButtonElement,
+		modelDownloadProgressContainer: document.getElementById(
+			'model-download-progress-container',
+		) as HTMLDivElement,
+		modelDownloadStatus: document.getElementById(
+			'model-download-status',
+		) as HTMLSpanElement,
+		modelDownloadPercent: document.getElementById(
+			'model-download-percent',
+		) as HTMLSpanElement,
+		modelDownloadBar: document.getElementById(
+			'model-download-bar',
+		) as HTMLProgressElement,
+		cancelModelDownloadBtn: document.getElementById(
+			'cancel-model-download-btn',
 		) as HTMLButtonElement,
 		localSttUrlGroup: document.getElementById(
 			'local-stt-url-group',
@@ -309,12 +371,24 @@ class App {
 	private updateSummaryProviderUI() {
 		const provider = this.elements.summaryProvider.value as SummaryProvider;
 		const isLocal = provider === 'local';
+		const isChromeWeb =
+			provider === 'chrome-gemini' || provider === 'chrome-chatgpt';
 		const sttMode = this.elements.localSttMode.value as LocalSttMode;
 
 		this.elements.localSummarySettings.style.display = isLocal ? 'block' : 'none';
+		this.elements.chromeAuthSettings.style.display = isChromeWeb
+			? 'block'
+			: 'none';
 		this.elements.refreshLocalModelsBtn.style.display = isLocal
 			? 'inline-flex'
 			: 'none';
+
+		if (isChromeWeb) {
+			this.elements.summaryApiKeyGroup.style.display = 'none';
+			this.elements.saveApiKeyCheckbox.parentElement!.style.display = 'none';
+			this.refreshChromeAuthStatus();
+			return;
+		}
 
 		if (isLocal) {
 			this.elements.localWhisperModelGroup.style.display =
@@ -335,6 +409,35 @@ class App {
 			this.elements.saveApiKeyCheckbox.parentElement!.style.display =
 				'inline-flex';
 			this.elements.summaryApiKeyLabel.textContent = 'API 키';
+		}
+	}
+
+	private getChromeServiceFromProvider(
+		provider: SummaryProvider,
+	): ChromeAiService {
+		return provider === 'chrome-chatgpt' ? 'chatgpt' : 'gemini';
+	}
+
+	private applyChromeAuthStatus(status: ChromeAuthStatusDTO) {
+		this.elements.chromeAuthBadge.textContent = status.connected
+			? '연결됨'
+			: '미연결';
+		this.elements.chromeAuthBadge.classList.toggle(
+			'connected',
+			status.connected,
+		);
+		this.elements.chromeAuthMessage.textContent = status.message;
+	}
+
+	private async refreshChromeAuthStatus() {
+		const provider = this.elements.summaryProvider.value as SummaryProvider;
+		if (provider !== 'chrome-gemini' && provider !== 'chrome-chatgpt') return;
+		const service = this.getChromeServiceFromProvider(provider);
+		try {
+			const status = await window.bridge.chromeAiStatus(service);
+			this.applyChromeAuthStatus(status);
+		} catch {
+			// ignore initial status check error
 		}
 	}
 
@@ -421,6 +524,130 @@ class App {
 				this.elements.localWhisperModelPath.value = modelPath;
 				this.logView.addLog(`Whisper 모델 선택됨: ${modelPath}`, 'info');
 			}
+		};
+
+		this.elements.openOllamaSiteBtn.onclick = async () => {
+			await window.bridge.openExternal('https://ollama.com/download');
+		};
+
+		this.elements.pullOllamaModelBtn.onclick = async () => {
+			const baseUrl = this.elements.localLlmUrl.value;
+			const targetModel =
+				this.elements.localCustomModel.value.trim() ||
+				this.elements.summaryModel.value;
+			if (!targetModel) {
+				alert('다운로드할 Ollama 모델명을 선택하거나 입력해주세요.');
+				return;
+			}
+
+			this.setModelDownloadBusy(true);
+			this.updateModelDownloadProgress({
+				kind: 'ollama',
+				modelName: targetModel,
+				status: `Ollama 모델 다운로드 준비 중: ${targetModel}`,
+				progress: 0,
+			});
+
+			try {
+				this.logView.addLog(`[모델 다운로드] Ollama pull 시작: ${targetModel}`, 'info');
+				const res = await window.bridge.pullOllamaModel(baseUrl, targetModel);
+				if (!res.success) {
+					this.logView.addLog(`[모델 다운로드] ${res.error || '실패'}`, 'error');
+					alert(res.error || 'Ollama 모델 다운로드에 실패했습니다.');
+					return;
+				}
+				this.logView.addLog(`[모델 다운로드] 완료: ${res.modelName}`, 'info');
+				const listed = await window.bridge.listLocalModels(baseUrl);
+				if (!listed.error && listed.models.length > 0) {
+					this.populateSummaryModels('local', res.modelName, listed.models);
+				} else {
+					this.populateSummaryModels('local', res.modelName);
+				}
+				this.elements.localCustomModel.value = '';
+				alert(`로컬 모델 '${res.modelName}' 다운로드가 완료되었습니다.`);
+			} finally {
+				this.setModelDownloadBusy(false);
+				this.elements.modelDownloadProgressContainer.style.display = 'none';
+			}
+		};
+
+		this.elements.downloadWhisperModelBtn.onclick = async () => {
+			const preset = this.elements.whisperDownloadPreset.value as WhisperModelPreset;
+			this.setModelDownloadBusy(true);
+			this.updateModelDownloadProgress({
+				kind: 'whisper',
+				modelName: `ggml-${preset}.bin`,
+				status: `Whisper 모델 다운로드 준비 중: ggml-${preset}.bin`,
+				progress: 0,
+			});
+
+			try {
+				this.logView.addLog(
+					`[모델 다운로드] Whisper 다운로드 시작: ggml-${preset}.bin`,
+					'info',
+				);
+				const res = await window.bridge.downloadWhisperModel(preset);
+				if (!res.success || !res.filePath) {
+					this.logView.addLog(`[모델 다운로드] ${res.error || '실패'}`, 'error');
+					alert(res.error || 'Whisper 모델 다운로드에 실패했습니다.');
+					return;
+				}
+				this.elements.localWhisperModelPath.value = res.filePath;
+				this.summaryVM.saveSettings(
+					this.elements.summaryProvider.value as SummaryProvider,
+					this.elements.summaryModel.value,
+					this.elements.summaryApiKey.value,
+					this.elements.saveApiKeyCheckbox.checked,
+					this.getLocalSummaryConfig(),
+				);
+				this.logView.addLog(
+					`[모델 다운로드] Whisper 저장 완료: ${res.filePath}`,
+					'info',
+				);
+				alert(`Whisper 모델 '${res.modelName}' 다운로드가 완료되었습니다.`);
+			} finally {
+				this.setModelDownloadBusy(false);
+				this.elements.modelDownloadProgressContainer.style.display = 'none';
+			}
+		};
+
+		this.elements.cancelModelDownloadBtn.onclick = async () => {
+			this.elements.cancelModelDownloadBtn.disabled = true;
+			this.elements.modelDownloadStatus.textContent = '다운로드 취소 중...';
+			await window.bridge.cancelModelDownload();
+		};
+
+		this.elements.chromeAiLoginBtn.onclick = async () => {
+			const provider = this.elements.summaryProvider.value as SummaryProvider;
+			const service = this.getChromeServiceFromProvider(provider);
+			this.elements.chromeAiLoginBtn.disabled = true;
+			this.elements.chromeAiLogoutBtn.disabled = true;
+			this.elements.chromeAuthMessage.textContent =
+				'열린 크롬 창에서 로그인을 완료한 뒤 창을 닫아주세요...';
+			try {
+				this.logView.addLog(
+					`[Chrome 인증] ${service} 로그인 창 실행`,
+					'info',
+				);
+				const status = await window.bridge.chromeAiLogin(service);
+				this.applyChromeAuthStatus(status);
+				this.logView.addLog(`[Chrome 인증] ${status.message}`, 'info');
+			} catch (err) {
+				const errMsg = err instanceof Error ? err.message : 'Unknown error';
+				this.logView.addLog(`[Chrome 인증 실패] ${errMsg}`, 'error');
+				alert(`Chrome 로그인 오류: ${errMsg}`);
+			} finally {
+				this.elements.chromeAiLoginBtn.disabled = false;
+				this.elements.chromeAiLogoutBtn.disabled = false;
+			}
+		};
+
+		this.elements.chromeAiLogoutBtn.onclick = async () => {
+			const provider = this.elements.summaryProvider.value as SummaryProvider;
+			const service = this.getChromeServiceFromProvider(provider);
+			const status = await window.bridge.chromeAiLogout(service);
+			this.applyChromeAuthStatus(status);
+			this.logView.addLog('[Chrome 인증] 세션 프로필이 초기화되었습니다.', 'info');
 		};
 
 		this.elements.toggleApiKeyBtn.onclick = () => {
@@ -522,6 +749,34 @@ class App {
 				lastSummaryStatus = progress.status;
 			}
 		});
+
+		window.bridge.onModelDownloadProgress((progress) => {
+			this.updateModelDownloadProgress(progress);
+		});
+	}
+
+	private setModelDownloadBusy(busy: boolean) {
+		this.elements.pullOllamaModelBtn.disabled = busy;
+		this.elements.downloadWhisperModelBtn.disabled = busy;
+		this.elements.refreshLocalModelsBtn.disabled = busy;
+		this.elements.cancelModelDownloadBtn.disabled = !busy;
+		this.elements.modelDownloadProgressContainer.style.display = busy
+			? 'block'
+			: 'none';
+	}
+
+	private updateModelDownloadProgress(progress: ModelDownloadProgressDTO) {
+		this.elements.modelDownloadProgressContainer.style.display = 'block';
+		this.elements.modelDownloadStatus.textContent = progress.status;
+		const clamped = Math.max(0, Math.min(100, Math.round(progress.progress)));
+		const sizeSuffix =
+			progress.downloadedMB !== undefined && progress.totalMB !== undefined
+				? ` (${progress.downloadedMB}/${progress.totalMB} MB)`
+				: progress.downloadedMB !== undefined
+					? ` (${progress.downloadedMB} MB)`
+					: '';
+		this.elements.modelDownloadPercent.textContent = `${clamped}%${sizeSuffix}`;
+		this.elements.modelDownloadBar.value = clamped;
 	}
 
 	private async loadDownloadedFilesForSummary(baseDir: string) {

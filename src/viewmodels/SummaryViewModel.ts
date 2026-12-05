@@ -26,6 +26,12 @@ export const SUMMARY_MODELS: Record<SummaryProvider, SummaryModelOption[]> = {
 		{ value: 'qwen2.5:7b', label: 'qwen2.5:7b (한국어 우수)' },
 		{ value: 'llama3.1:8b', label: 'llama3.1:8b' },
 	],
+	'chrome-gemini': [
+		{ value: 'gemini-web', label: 'Gemini 웹 (Chrome 계정 인증)' },
+	],
+	'chrome-chatgpt': [
+		{ value: 'chatgpt-web', label: 'ChatGPT 웹 (Chrome 계정 인증)' },
+	],
 };
 
 export interface LocalSummaryConfig {
@@ -84,12 +90,20 @@ export class SummaryViewModel {
 				? 'openai'
 				: rawProvider === 'local'
 					? 'local'
-					: 'gemini';
+					: rawProvider === 'chrome-gemini'
+						? 'chrome-gemini'
+						: rawProvider === 'chrome-chatgpt'
+							? 'chrome-chatgpt'
+							: 'gemini';
 		const saveApiKey =
 			localStorage.getItem(SummaryViewModel.STORAGE_KEYS.SAVE_KEY) === 'true';
 		const model = this.getSavedModel(provider);
-		const keyProvider = provider === 'local' ? 'openai' : provider;
-		const apiKey = saveApiKey ? this.getSavedApiKey(keyProvider) : '';
+		const keyProvider = provider === 'gemini' ? 'gemini' : 'openai';
+		const apiKey =
+			(provider === 'gemini' || provider === 'openai' || provider === 'local') &&
+			saveApiKey
+				? this.getSavedApiKey(keyProvider)
+				: '';
 
 		const rawSttMode = localStorage.getItem(
 			SummaryViewModel.STORAGE_KEYS.LOCAL_STT_MODE,
@@ -127,6 +141,9 @@ export class SummaryViewModel {
 	}
 
 	public getSavedModel(provider: SummaryProvider): string {
+		if (provider === 'chrome-gemini' || provider === 'chrome-chatgpt') {
+			return SUMMARY_MODELS[provider][0].value;
+		}
 		const key =
 			provider === 'gemini'
 				? SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI
@@ -266,6 +283,9 @@ export class SummaryViewModel {
 	): string | null {
 		if (filePaths.length === 0) {
 			return '요약할 강의 파일(MP4/MP3/TXT/SRT/VTT)을 1개 이상 선택해주세요.';
+		}
+		if (provider === 'chrome-gemini' || provider === 'chrome-chatgpt') {
+			return null;
 		}
 		if (provider === 'local') {
 			if (!local?.localBaseUrl.trim()) {

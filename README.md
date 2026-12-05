@@ -1,6 +1,6 @@
 # 🎓 온라인 강의 다운로더 (online-class-downloader)
 
-광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(Gemini · OpenAI · 로컬 Ollama/Gemma)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.2.0`)
+광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(Gemini · OpenAI · 로컬 Ollama/Gemma)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.3.0`)
 
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
 - **릴리스 다운로드**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
@@ -96,11 +96,12 @@
 
 API 키 없이 내 PC의 로컬 LLM으로 무료·비공개 요약을 수행할 수 있습니다.
 
-1. Ollama(예: `ollama pull gemma3:4b`) 또는 OpenAI 호환 로컬 서버(예: LM Studio `http://localhost:1234/v1`)를 실행합니다.
-2. **AI 엔진**에서 `로컬 모델 (Ollama · Gemma 등)`을 선택하고 `모델 조회` 버튼을 눌러 설치된 모델을 불러오거나, **직접 모델명 입력**란에 원하는 모델(예: `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b`)을 입력합니다.
+1. Ollama 또는 OpenAI 호환 로컬 서버(예: LM Studio `http://localhost:1234/v1`)를 실행합니다. (`Ollama 설치 페이지` 버튼으로 바로 설치 가능)
+2. **AI 엔진**에서 `로컬 모델 (Ollama · Gemma 등)`을 선택한 뒤:
+   - 원하는 모델(`gemma3:4b`, `gemma3:12b`, `qwen2.5:7b` 등)을 고르거나 직접 모델명을 입력하고 **`로컬 모델 다운로드 (Ollama)`** 버튼을 눌러 앱 안에서 바로 다운로드할 수 있습니다. (이미 받은 모델은 `모델 조회`로 불러옵니다.)
 3. **로컬 음성인식(STT) 방식**을 선택합니다.
    - `자동 감지`: `whisper-cli`(GGML `.bin` 모델) / `mlx_whisper` / `whisper` 자동 탐색
-   - `whisper-cli`: GGML `.bin` 모델 파일 직접 선택 (`찾기`)
+   - `whisper-cli`: GGML `.bin` 모델 파일 직접 선택 (`찾기`) 또는 **`Whisper 모델 다운로드`**(`ggml-tiny` / `ggml-base` / `ggml-small` / `ggml-medium`)로 앱 내 1클릭 다운로드
    - `로컬 Whisper 서버` / `OpenAI Whisper + 로컬 모델 요약`: HTTP 엔드포인트 연동
    - `.txt` / `.srt` / `.vtt` 자막 파일은 음성인식 없이 로컬 모델로 바로 요약됩니다.
 4. 요약이 완료되면 하단 **강의 요약 노트** 영역에서 탭으로 이동하며 바로 읽고, `요약 복사` 또는 `파일 열기`로 활용할 수 있습니다. (이미 요약된 파일은 `요약 보기` 버튼으로 즉시 열 수 있습니다.)
@@ -109,13 +110,28 @@ API 키 없이 내 PC의 로컬 LLM으로 무료·비공개 요약을 수행할 
   <img src="./assets/screenshots/05-ai-summary.png" alt="5단계-B: 로컬 모델(Ollama/Gemma) AI 요약 및 노트 뷰어" width="520" />
 </p>
 
+---
+
+### 5단계-C: AI 강의 내용 요약 (Chrome 계정 직접 인증: Gemini 웹 / ChatGPT 웹)
+
+API 키 발급 없이 평소 사용하는 **Google 계정(Gemini 웹)** 또는 **OpenAI 계정(ChatGPT 웹)** 에 크롬 브라우저로 직접 로그인해 요약할 수 있습니다.
+
+1. **AI 엔진**에서 `Chrome 계정 인증 · Google Gemini` 또는 `Chrome 계정 인증 · ChatGPT`를 선택합니다.
+2. **`크롬으로 계정 로그인`** 버튼을 클릭해 열리는 앱 전용 크롬 창에서 로그인을 완료한 뒤 창을 닫으면 세션이 저장됩니다. (`세션 초기화`로 언제든 로그아웃 가능)
+3. 요약할 강의를 선택하고 **`선택한 강의 요약 시작`** 을 누르면 크롬 창을 통해 자동으로 강의를 첨부·요청하고 결과를 Markdown 노트로 저장합니다.
+
+<p align="center">
+  <img src="./assets/screenshots/07-ai-summary-chrome.png" alt="5단계-C: Chrome 계정 인증 AI 요약 화면" width="520" />
+</p>
+
 ### AI 요약 엔진 비교
 
 | AI 엔진 | 대표 모델 | API 키 | 오디오 처리 방식 | 추천 용도 |
 | :--- | :--- | :---: | :--- | :--- |
-| **Google Gemini** | `gemini-2.5-flash`, `gemini-2.5-pro` | 필요 | 오디오 직접 업로드 및 이해 | 가장 간편하고 빠른 긴 강의 요약 |
-| **OpenAI** | `whisper-1` + `gpt-4o-mini` / `gpt-4o` | 필요 | 20MB 단위 분할 전사 후 GPT 요약 | 안정적인 음성 전사 + 정밀 요약 |
-| **로컬 모델** | `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b` 등 | 불필요* | 로컬 Whisper(`whisper-cli` 등) 또는 자막 직접 입력 | 무료·오프라인·개인정보 보호 |
+| **Google Gemini (API)** | `gemini-2.5-flash`, `gemini-2.5-pro` | 필요 | 오디오 직접 업로드 및 이해 | 가장 빠르고 안정적인 API 자동화 |
+| **OpenAI (API)** | `whisper-1` + `gpt-4o-mini` / `gpt-4o` | 필요 | 20MB 단위 분할 전사 후 GPT 요약 | 안정적인 음성 전사 + 정밀 요약 |
+| **Chrome 계정 인증** | Gemini 웹 / ChatGPT 웹 | 불필요 | 전용 Chrome 세션으로 직접 첨부·요청 | API 키 없이 기존 웹 계정으로 무료 활용 |
+| **로컬 모델** | `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b` 등 | 불필요* | 로컬 Whisper(`whisper-cli` 등) 또는 자막 직접 입력 | 완전 오프라인·무료·개인정보 보호 |
 
 > \* `OpenAI Whisper + 로컬 모델 요약` 하이브리드 STT 모드 선택 시에만 OpenAI API 키가 필요합니다.
 
@@ -162,7 +178,8 @@ lecture-downloader/
 │   ├── main.ts                 # Electron 메인 프로세스 (윈도우 생성, FFmpeg 경로, 자동 업데이트)
 │   ├── bridge.ts               # IPC 핸들러 및 다운로드/요약 취소(AbortController) 관리
 │   ├── browser.ts              # Puppeteer 기반 KLAS 로그인, 강의 조회, 다운로드 및 MP3 변환
-│   ├── summarizer.ts           # Gemini / OpenAI / 로컬(Ollama·Gemma) 강의 요약 및 STT 엔진
+│   ├── summarizer.ts           # Gemini / OpenAI / 로컬(Ollama·Gemma) 강의 요약, 모델 다운로드 및 STT 엔진
+│   ├── chromeAi.ts             # 전용 Chrome 프로필 기반 Gemini 웹 / ChatGPT 웹 계정 인증 및 요약 연동
 │   ├── preload.ts              # Renderer에 window.bridge API 노출
 │   ├── renderer.ts             # UI 엔트리포인트 및 이벤트 바인딩
 │   ├── index.css               # 16-bit 픽셀 아트 스타일시트
