@@ -1,264 +1,826 @@
 import './index.css';
 import { OnlineClassDTO } from './models/OnlineClassDTO';
 import { LectureMetadataDTO } from './models/LectureMetadataDTO';
+import {
+	LocalModelListDTO,
+	LocalSttMode,
+	SummaryProgressDTO,
+	SummaryProvider,
+	SummaryRequestOptions,
+	SummaryResultDTO,
+	SummaryTargetFileDTO,
+} from './models/SummaryDTO';
 import { LoginViewModel } from './viewmodels/LoginViewModel';
 import { DownloadViewModel } from './viewmodels/DownloadViewModel';
 import { LectureSelectorViewModel } from './viewmodels/LectureSelectorViewModel';
+import {
+	LocalSummaryConfig,
+	SUMMARY_MODELS,
+	SummaryViewModel,
+} from './viewmodels/SummaryViewModel';
 import { LogView } from './views/LogView';
 import { ProgressView } from './views/ProgressView';
 import { LectureListView } from './views/LectureListView';
+import { SummaryView } from './views/SummaryView';
 
 /**
  * 전역 브리지 인터페이스 정의
  */
 declare global {
-    interface Window {
-        bridge: {
-            getOnlineClassList: (id: string, pw: string) => Promise<OnlineClassDTO[]>;
-            getLectureList: (id: string, pw: string, subjectName: string) => Promise<LectureMetadataDTO[]>;
-            selectDownloadDir: () => Promise<string | null>;
-            downloadVideos: (
-                lectures: LectureMetadataDTO[],
-                downloadDir: string,
-                options?: { shouldConvert?: boolean; id?: string; pw?: string; subjectName?: string }
-            ) => Promise<void>;
-            onDownloadProgress: (
-                callback: (status: string, progress: number, individual?: { index: number; fileName: string; progress: number, eta?: number, totalEta?: number }) => void,
-            ) => void;
-            cancelDownload: () => Promise<void>;
-        };
-    }
+	interface Window {
+		bridge: {
+			getOnlineClassList: (id: string, pw: string) => Promise<OnlineClassDTO[]>;
+			getLectureList: (
+				id: string,
+				pw: string,
+				subjectName: string,
+			) => Promise<LectureMetadataDTO[]>;
+			selectDownloadDir: () => Promise<string | null>;
+			downloadVideos: (
+				lectures: LectureMetadataDTO[],
+				downloadDir: string,
+				options?: {
+					shouldConvert?: boolean;
+					id?: string;
+					pw?: string;
+					subjectName?: string;
+				},
+			) => Promise<string[]>;
+			onDownloadProgress: (
+				callback: (
+					status: string,
+					progress: number,
+					individual?: {
+						index: number;
+						fileName: string;
+						progress: number;
+						eta?: number;
+						totalEta?: number;
+					},
+				) => void,
+			) => void;
+			cancelDownload: () => Promise<void>;
+			selectLectureFiles: () => Promise<string[]>;
+			listDownloadedFiles: (baseDir: string) => Promise<SummaryTargetFileDTO[]>;
+			summarizeLectures: (
+				filePaths: string[],
+				options: SummaryRequestOptions,
+			) => Promise<SummaryResultDTO[]>;
+			onSummaryProgress: (
+				callback: (progress: SummaryProgressDTO) => void,
+			) => void;
+			cancelSummary: () => Promise<void>;
+			readSummaryFile: (filePath: string) => Promise<string>;
+			openPath: (targetPath: string) => Promise<string>;
+			listLocalModels: (baseUrl: string) => Promise<LocalModelListDTO>;
+			selectWhisperModel: () => Promise<string | null>;
+		};
+	}
 }
 
 /**
  * 메인 애플리케이션 엔트리포인트 (Senior Dev Rule: Decoupling)
  */
 class App {
-    private elements = {
-        idInput: document.getElementById('username') as HTMLInputElement,
-        pwInput: document.getElementById('password') as HTMLInputElement,
-        loginBtn: document.getElementById('login-btn') as HTMLButtonElement,
-        saveLoginCheckbox: document.getElementById('save-login') as HTMLInputElement,
-        convertMp3Checkbox: document.getElementById('convert-mp3') as HTMLInputElement,
-        classListContainer: document.getElementById('class-list-container') as HTMLElement,
-        selectDirBtn: document.getElementById('select-dir-btn') as HTMLButtonElement,
-        selectedDirPath: document.getElementById('selected-dir-path') as HTMLSpanElement,
-        progressContainer: document.getElementById('progress-container') as HTMLDivElement,
-        progressStatus: document.getElementById('progress-status') as HTMLSpanElement,
-        progressPercent: document.getElementById('progress-percent') as HTMLSpanElement,
-        downloadProgress: document.getElementById('download-progress') as HTMLProgressElement,
-        stopBtn: document.getElementById('stop-btn') as HTMLButtonElement,
-        debugLogView: document.getElementById('debug-log-view') as HTMLDivElement,
-        copyLogsBtn: document.getElementById('copy-logs-btn') as HTMLButtonElement,
-        clearLogsBtn: document.getElementById('clear-logs-btn') as HTMLButtonElement,
-        individualProgressList: document.getElementById('individual-progress-list') as HTMLDivElement,
-    } as const;
+	private elements = {
+		idInput: document.getElementById('username') as HTMLInputElement,
+		pwInput: document.getElementById('password') as HTMLInputElement,
+		loginBtn: document.getElementById('login-btn') as HTMLButtonElement,
+		saveLoginCheckbox: document.getElementById('save-login') as HTMLInputElement,
+		convertMp3Checkbox: document.getElementById(
+			'convert-mp3',
+		) as HTMLInputElement,
+		autoSummarizeCheckbox: document.getElementById(
+			'auto-summarize',
+		) as HTMLInputElement,
+		classListContainer: document.getElementById(
+			'class-list-container',
+		) as HTMLElement,
+		selectDirBtn: document.getElementById(
+			'select-dir-btn',
+		) as HTMLButtonElement,
+		selectedDirPath: document.getElementById(
+			'selected-dir-path',
+		) as HTMLSpanElement,
+		progressContainer: document.getElementById(
+			'progress-container',
+		) as HTMLDivElement,
+		progressStatus: document.getElementById(
+			'progress-status',
+		) as HTMLSpanElement,
+		progressPercent: document.getElementById(
+			'progress-percent',
+		) as HTMLSpanElement,
+		downloadProgress: document.getElementById(
+			'download-progress',
+		) as HTMLProgressElement,
+		stopBtn: document.getElementById('stop-btn') as HTMLButtonElement,
+		debugLogView: document.getElementById('debug-log-view') as HTMLDivElement,
+		copyLogsBtn: document.getElementById('copy-logs-btn') as HTMLButtonElement,
+		clearLogsBtn: document.getElementById(
+			'clear-logs-btn',
+		) as HTMLButtonElement,
+		individualProgressList: document.getElementById(
+			'individual-progress-list',
+		) as HTMLDivElement,
+		summaryProvider: document.getElementById(
+			'summary-provider',
+		) as HTMLSelectElement,
+		summaryModel: document.getElementById('summary-model') as HTMLSelectElement,
+		refreshLocalModelsBtn: document.getElementById(
+			'refresh-local-models-btn',
+		) as HTMLButtonElement,
+		localSummarySettings: document.getElementById(
+			'local-summary-settings',
+		) as HTMLDivElement,
+		localLlmUrl: document.getElementById('local-llm-url') as HTMLInputElement,
+		localCustomModel: document.getElementById(
+			'local-custom-model',
+		) as HTMLInputElement,
+		localSttMode: document.getElementById(
+			'local-stt-mode',
+		) as HTMLSelectElement,
+		localWhisperModelGroup: document.getElementById(
+			'local-whisper-model-group',
+		) as HTMLDivElement,
+		localWhisperModelPath: document.getElementById(
+			'local-whisper-model-path',
+		) as HTMLInputElement,
+		selectWhisperModelBtn: document.getElementById(
+			'select-whisper-model-btn',
+		) as HTMLButtonElement,
+		localSttUrlGroup: document.getElementById(
+			'local-stt-url-group',
+		) as HTMLDivElement,
+		localSttUrl: document.getElementById('local-stt-url') as HTMLInputElement,
+		summaryApiKeyGroup: document.getElementById(
+			'summary-api-key-group',
+		) as HTMLDivElement,
+		summaryApiKeyLabel: document.getElementById(
+			'summary-api-key-label',
+		) as HTMLLabelElement,
+		summaryApiKey: document.getElementById(
+			'summary-api-key',
+		) as HTMLInputElement,
+		toggleApiKeyBtn: document.getElementById(
+			'toggle-api-key-btn',
+		) as HTMLButtonElement,
+		saveApiKeyCheckbox: document.getElementById(
+			'save-api-key',
+		) as HTMLInputElement,
+		selectSummaryFilesBtn: document.getElementById(
+			'select-summary-files-btn',
+		) as HTMLButtonElement,
+		loadDownloadedFilesBtn: document.getElementById(
+			'load-downloaded-files-btn',
+		) as HTMLButtonElement,
+		openSummaryDirBtn: document.getElementById(
+			'open-summary-dir-btn',
+		) as HTMLButtonElement,
+		summaryFileList: document.getElementById(
+			'summary-file-list',
+		) as HTMLDivElement,
+		startSummaryBtn: document.getElementById(
+			'start-summary-btn',
+		) as HTMLButtonElement,
+		stopSummaryBtn: document.getElementById(
+			'stop-summary-btn',
+		) as HTMLButtonElement,
+		summaryProgressContainer: document.getElementById(
+			'summary-progress-container',
+		) as HTMLDivElement,
+		summaryProgressStatus: document.getElementById(
+			'summary-progress-status',
+		) as HTMLSpanElement,
+		summaryProgressPercent: document.getElementById(
+			'summary-progress-percent',
+		) as HTMLSpanElement,
+		summaryProgressBar: document.getElementById(
+			'summary-progress-bar',
+		) as HTMLProgressElement,
+		summaryResultContainer: document.getElementById(
+			'summary-result-container',
+		) as HTMLDivElement,
+		summaryResultTabs: document.getElementById(
+			'summary-result-tabs',
+		) as HTMLDivElement,
+		summaryMarkdownView: document.getElementById(
+			'summary-markdown-view',
+		) as HTMLDivElement,
+		copySummaryBtn: document.getElementById(
+			'copy-summary-btn',
+		) as HTMLButtonElement,
+		openSummaryFileBtn: document.getElementById(
+			'open-summary-file-btn',
+		) as HTMLButtonElement,
+	} as const;
 
-    // ViewModels
-    private loginVM = new LoginViewModel();
-    private downloadVM = new DownloadViewModel();
-    private lectureSelectorVM = new LectureSelectorViewModel();
+	// ViewModels
+	private loginVM = new LoginViewModel();
+	private downloadVM = new DownloadViewModel();
+	private lectureSelectorVM = new LectureSelectorViewModel();
+	private summaryVM = new SummaryViewModel();
 
-    // Views
-    private logView = new LogView(this.elements.debugLogView);
-    private progressView = new ProgressView(this.elements.individualProgressList);
-    private listView = new LectureListView(this.elements.classListContainer);
+	// Views
+	private logView = new LogView(this.elements.debugLogView);
+	private progressView = new ProgressView(this.elements.individualProgressList);
+	private listView = new LectureListView(this.elements.classListContainer);
+	private summaryView = new SummaryView(
+		this.elements.summaryFileList,
+		this.elements.summaryResultContainer,
+		this.elements.summaryResultTabs,
+		this.elements.summaryMarkdownView,
+		this.elements.summaryProgressContainer,
+		this.elements.summaryProgressStatus,
+		this.elements.summaryProgressPercent,
+		this.elements.summaryProgressBar,
+	);
 
-    private lastOnlineClassList: OnlineClassDTO[] | null = null;
+	private lastOnlineClassList: OnlineClassDTO[] | null = null;
 
-    constructor() {
-        this.init();
-    }
+	constructor() {
+		this.init();
+	}
 
-    private init() {
-        this.logView.addLog('온라인 강의 다운로더 준비 완료', 'info');
-        
-        // 브레드크럼 및 자격증명 관리
-        const saved = this.loginVM.loadSavedCredentials();
-        this.elements.idInput.value = saved.id;
-        this.elements.pwInput.value = saved.pw;
-        this.elements.saveLoginCheckbox.checked = saved.isChecked;
+	private init() {
+		this.logView.addLog('온라인 강의 다운로더 준비 완료', 'info');
 
-        this.bindEvents();
-        this.setupBridgeListeners();
-    }
+		// 자격증명 관리
+		const saved = this.loginVM.loadSavedCredentials();
+		this.elements.idInput.value = saved.id;
+		this.elements.pwInput.value = saved.pw;
+		this.elements.saveLoginCheckbox.checked = saved.isChecked;
 
-    private bindEvents() {
-        // 로그인 및 목록 조회
-        this.elements.loginBtn.onclick = () => this.handleLogin();
+		// AI 요약 설정 초기화
+		const summarySaved = this.summaryVM.loadSettings();
+		this.elements.summaryProvider.value = summarySaved.provider;
+		this.populateSummaryModels(summarySaved.provider, summarySaved.model);
+		this.elements.summaryApiKey.value = summarySaved.apiKey;
+		this.elements.saveApiKeyCheckbox.checked = summarySaved.saveApiKey;
+		this.elements.localLlmUrl.value = summarySaved.local.localBaseUrl;
+		this.elements.localCustomModel.value = summarySaved.local.localCustomModel;
+		this.elements.localSttMode.value = summarySaved.local.localSttMode;
+		this.elements.localWhisperModelPath.value =
+			summarySaved.local.localWhisperModelPath;
+		this.elements.localSttUrl.value = summarySaved.local.localSttUrl;
+		this.updateSummaryProviderUI();
 
-        // 다운로드 설정
-        this.elements.selectDirBtn.onclick = async () => {
-            const dir = await this.downloadVM.selectDirectory();
-            if (dir) {
-                this.elements.selectedDirPath.textContent = dir;
-                this.elements.selectedDirPath.style.color = 'var(--text-main)';
-                this.logView.addLog(`다운로드 폴더 선택됨: ${dir}`, 'info');
-            }
-        };
+		this.bindEvents();
+		this.setupBridgeListeners();
+	}
 
-        // 취소 요청
-        this.elements.stopBtn.onclick = async () => {
-            await this.downloadVM.cancelDownload();
-            this.elements.progressStatus.textContent = '취소 완료 대기 중...';
-            this.elements.stopBtn.disabled = true;
-        };
+	private populateSummaryModels(
+		provider: SummaryProvider,
+		selectedModel?: string,
+		extraModels: string[] = [],
+	) {
+		this.elements.summaryModel.innerHTML = '';
+		const seen = new Set<string>();
 
-        // 로그 제어
-        this.elements.copyLogsBtn.onclick = () => this.logView.copyToClipboard();
-        this.elements.clearLogsBtn.onclick = () => this.logView.clear();
-    }
+		for (const modelName of extraModels) {
+			if (!modelName || seen.has(modelName)) continue;
+			seen.add(modelName);
+			const optionEl = document.createElement('option');
+			optionEl.value = modelName;
+			optionEl.textContent = `${modelName} (설치됨)`;
+			this.elements.summaryModel.appendChild(optionEl);
+		}
 
-    private setupBridgeListeners() {
-        let lastStatusMsg = '';
-        window.bridge.onDownloadProgress((status, progress, individual) => {
-            this.updateGlobalProgress(status, progress, individual?.totalEta);
-            
-            // 상태 변경 로그
-            if (status !== lastStatusMsg && !status.includes('다운로드 중')) {
-                this.logView.addLog(status, 'info');
-                lastStatusMsg = status;
-            }
+		SUMMARY_MODELS[provider].forEach((opt) => {
+			if (seen.has(opt.value)) return;
+			seen.add(opt.value);
+			const optionEl = document.createElement('option');
+			optionEl.value = opt.value;
+			optionEl.textContent = opt.label;
+			this.elements.summaryModel.appendChild(optionEl);
+		});
 
-            // 개별 진행률 업데이트
-            if (individual) {
-                this.progressView.update(individual.index, individual.fileName, individual.progress, individual.eta);
-            }
-        });
-    }
+		if (selectedModel) {
+			if (!seen.has(selectedModel)) {
+				const customOpt = document.createElement('option');
+				customOpt.value = selectedModel;
+				customOpt.textContent = selectedModel;
+				this.elements.summaryModel.prepend(customOpt);
+			}
+			this.elements.summaryModel.value = selectedModel;
+		}
+	}
 
-    private async handleLogin() {
-        const id = this.elements.idInput.value;
-        const pw = this.elements.pwInput.value;
-        const isSaveChecked = this.elements.saveLoginCheckbox.checked;
+	private updateSummaryProviderUI() {
+		const provider = this.elements.summaryProvider.value as SummaryProvider;
+		const isLocal = provider === 'local';
+		const sttMode = this.elements.localSttMode.value as LocalSttMode;
 
-        const error = this.loginVM.validate(id, pw);
-        if (error) {
-            this.listView.showMessage(error, 'error');
-            return;
-        }
+		this.elements.localSummarySettings.style.display = isLocal ? 'block' : 'none';
+		this.elements.refreshLocalModelsBtn.style.display = isLocal
+			? 'inline-flex'
+			: 'none';
 
-        this.loginVM.saveCredentials(id, pw, isSaveChecked);
-        this.listView.showLoading();
+		if (isLocal) {
+			this.elements.localWhisperModelGroup.style.display =
+				sttMode === 'auto' || sttMode === 'whisper-cli' ? 'block' : 'none';
+			this.elements.localSttUrlGroup.style.display =
+				sttMode === 'whisper-server' ? 'block' : 'none';
 
-        try {
-            this.logView.addLog(`로그인 시도 중... (ID: ${id})`, 'info');
-            this.lastOnlineClassList = await window.bridge.getOnlineClassList(id, pw);
-            this.logView.addLog('로그인 성공 및 과목 목록 수신 완료', 'info');
-            this.renderClasses(id, pw);
-        } catch (err) {
-            const errMsg = err instanceof Error ? err.message : 'Unknown error';
-            this.logView.addLog(`로그인 실패: ${errMsg}`, 'error');
-            this.listView.showMessage(`로그인 실패: ${errMsg}`, 'error');
-        }
-    }
+			const needsOpenAiKey = sttMode === 'openai-whisper';
+			this.elements.summaryApiKeyGroup.style.display = needsOpenAiKey
+				? 'block'
+				: 'none';
+			this.elements.saveApiKeyCheckbox.parentElement!.style.display =
+				needsOpenAiKey ? 'inline-flex' : 'none';
+			this.elements.summaryApiKeyLabel.textContent =
+				'OpenAI API 키 (Whisper 전사용)';
+		} else {
+			this.elements.summaryApiKeyGroup.style.display = 'block';
+			this.elements.saveApiKeyCheckbox.parentElement!.style.display =
+				'inline-flex';
+			this.elements.summaryApiKeyLabel.textContent = 'API 키';
+		}
+	}
 
-    private renderClasses(id: string, pw: string) {
-        if (!this.lastOnlineClassList) return;
-        
-        this.listView.renderClassList(this.lastOnlineClassList, (subjectName) => {
-            this.handleClassSelection(subjectName, id, pw);
-        });
-    }
+	private getLocalSummaryConfig(): LocalSummaryConfig {
+		return {
+			localBaseUrl: this.elements.localLlmUrl.value,
+			localCustomModel: this.elements.localCustomModel.value,
+			localSttMode: this.elements.localSttMode.value as LocalSttMode,
+			localWhisperModelPath: this.elements.localWhisperModelPath.value,
+			localSttUrl: this.elements.localSttUrl.value,
+		};
+	}
 
-    private async handleClassSelection(subjectName: string, id: string, pw: string) {
-        if (!this.downloadVM.selectedDownloadDir) {
-            this.listView.showMessage('먼저 다운로드 폴더를 선택해주세요.', 'error');
-            return;
-        }
+	private bindEvents() {
+		// 로그인 및 목록 조회
+		this.elements.loginBtn.onclick = () => this.handleLogin();
 
-        this.logView.addLog(`과목 선택: ${subjectName}`, 'info');
-        this.listView.showLoading();
+		// 다운로드 폴더 설정
+		this.elements.selectDirBtn.onclick = async () => {
+			const dir = await this.downloadVM.selectDirectory();
+			if (dir) {
+				this.elements.selectedDirPath.textContent = dir;
+				this.elements.selectedDirPath.style.color = 'var(--text-main)';
+				this.logView.addLog(`다운로드 폴더 선택됨: ${dir}`, 'info');
+				await this.loadDownloadedFilesForSummary(dir);
+			}
+		};
 
-        try {
-            const lectures = await window.bridge.getLectureList(id, pw, subjectName);
-            this.logView.addLog(`${subjectName}에서 ${lectures.length}개의 강의 발견`, 'info');
-            
-            if (lectures.length === 0) {
-                this.listView.showMessage('조회된 강의가 없습니다.', 'info');
-                return;
-            }
+		// 다운로드 취소 요청
+		this.elements.stopBtn.onclick = async () => {
+			await this.downloadVM.cancelDownload();
+			this.elements.progressStatus.textContent = '취소 완료 대기 중...';
+			this.elements.stopBtn.disabled = true;
+		};
 
-            this.renderLectures(subjectName, lectures, id, pw);
-        } catch (err) {
-            const errMsg = err instanceof Error ? err.message : 'Unknown error';
-            this.logView.addLog(`강의 조회 실패: ${errMsg}`, 'error');
-            this.listView.showMessage(`강의 조회 실패: ${errMsg}`, 'error');
-        }
-    }
+		// 로그 제어
+		this.elements.copyLogsBtn.onclick = () => this.logView.copyToClipboard();
+		this.elements.clearLogsBtn.onclick = () => this.logView.clear();
 
-    private renderLectures(subjectName: string, lectures: LectureMetadataDTO[], id: string, pw: string) {
-        this.lectureSelectorVM.setLectures(lectures);
-        
-        this.listView.renderLectureList(
-            subjectName, 
-            lectures, 
-            this.lectureSelectorVM, 
-            () => this.startDownloadSequence(id, pw, subjectName)
-        );
+		// AI 요약 엔진/키 제어
+		this.elements.summaryProvider.onchange = () => {
+			const provider = this.elements.summaryProvider.value as SummaryProvider;
+			this.populateSummaryModels(
+				provider,
+				this.summaryVM.getSavedModel(provider),
+			);
+			if (this.elements.saveApiKeyCheckbox.checked) {
+				const keyProvider = provider === 'gemini' ? 'gemini' : 'openai';
+				this.elements.summaryApiKey.value =
+					this.summaryVM.getSavedApiKey(keyProvider);
+			}
+			this.updateSummaryProviderUI();
+		};
 
-        // 뒤로가기 버튼 수동 추가 (UI 개선)
-        const backContainer = document.createElement('div');
-        backContainer.style.marginBottom = '1rem';
-        const backBtn = document.createElement('button');
-        backBtn.className = 'btn btn-secondary small';
-        backBtn.textContent = '← 과목 목록으로';
-        backBtn.onclick = () => this.renderClasses(id, pw);
-        backContainer.appendChild(backBtn);
-        this.elements.classListContainer.prepend(backContainer);
-    }
+		this.elements.localSttMode.onchange = () => {
+			this.updateSummaryProviderUI();
+		};
 
-    private async startDownloadSequence(id: string, pw: string, subjectName: string) {
-        const selected = this.lectureSelectorVM.getSelectedLectures();
-        if (selected.length === 0) return;
+		this.elements.refreshLocalModelsBtn.onclick = async () => {
+			const baseUrl = this.elements.localLlmUrl.value;
+			this.elements.refreshLocalModelsBtn.disabled = true;
+			this.elements.refreshLocalModelsBtn.textContent = '조회 중...';
+			try {
+				const res = await window.bridge.listLocalModels(baseUrl);
+				if (res.error) {
+					this.logView.addLog(`[로컬 모델] ${res.error}`, 'error');
+					alert(res.error);
+					return;
+				}
+				this.populateSummaryModels('local', res.models[0], res.models);
+				this.logView.addLog(
+					`[로컬 모델] ${res.serverType}에서 모델 ${res.models.length}개 조회됨`,
+					'info',
+				);
+			} finally {
+				this.elements.refreshLocalModelsBtn.disabled = false;
+				this.elements.refreshLocalModelsBtn.textContent = '모델 조회';
+			}
+		};
 
-        try {
-            this.logView.addLog(`${subjectName} 다운로드 시작 (강의 ${selected.length}개)`, 'info');
-            
-            // UI 초기화
-            this.elements.progressContainer.style.display = 'block';
-            this.elements.stopBtn.disabled = false;
-            this.progressView.reset();
-            this.updateGlobalProgress('준비 중...', 0);
+		this.elements.selectWhisperModelBtn.onclick = async () => {
+			const modelPath = await window.bridge.selectWhisperModel();
+			if (modelPath) {
+				this.elements.localWhisperModelPath.value = modelPath;
+				this.logView.addLog(`Whisper 모델 선택됨: ${modelPath}`, 'info');
+			}
+		};
 
-            await this.downloadVM.startDownload(
-                selected,
-                this.elements.convertMp3Checkbox.checked,
-                id,
-                pw,
-                subjectName
-            );
+		this.elements.toggleApiKeyBtn.onclick = () => {
+			const isPassword = this.elements.summaryApiKey.type === 'password';
+			this.elements.summaryApiKey.type = isPassword ? 'text' : 'password';
+			this.elements.toggleApiKeyBtn.textContent = isPassword ? '숨김' : '표시';
+		};
 
-            this.logView.addLog('모든 다운로드 및 변환 작업 완료', 'info');
-            alert('모든 작업이 완료되었습니다.');
-        } catch (err) {
-            const errMsg = err instanceof Error ? err.message : 'Unknown error';
-            this.logView.addLog(`다운로드 오류: ${errMsg}`, 'error');
-            if (!errMsg.includes('cancelled') && !errMsg.includes('Aborted')) {
-                alert(`오류 발생: ${errMsg}`);
-            }
-        } finally {
-            this.elements.progressContainer.style.display = 'none';
-            this.elements.stopBtn.disabled = true;
-        }
-    }
+		// 요약 대상 파일 선택 / 불러오기
+		this.elements.selectSummaryFilesBtn.onclick = async () => {
+			const paths = await window.bridge.selectLectureFiles();
+			if (paths.length > 0) {
+				this.summaryVM.addFilePaths(paths);
+				this.renderSummaryFileList();
+				this.logView.addLog(
+					`요약 대상 파일 ${paths.length}개 추가됨`,
+					'info',
+				);
+			}
+		};
 
-    private updateGlobalProgress(status: string, progress: number, totalEta?: number) {
-        this.elements.progressStatus.textContent = status;
-        this.elements.progressPercent.textContent = `${Math.round(progress)}% ${totalEta !== undefined ? '(' + this.formatTime(totalEta) + ')' : ''}`;
-        this.elements.downloadProgress.value = progress;
-    }
+		this.elements.loadDownloadedFilesBtn.onclick = async () => {
+			let dir = this.downloadVM.selectedDownloadDir;
+			if (!dir) {
+				dir = await this.downloadVM.selectDirectory();
+				if (dir) {
+					this.elements.selectedDirPath.textContent = dir;
+					this.elements.selectedDirPath.style.color = 'var(--text-main)';
+				}
+			}
+			if (dir) {
+				await this.loadDownloadedFilesForSummary(dir);
+			}
+		};
 
-    private formatTime(seconds: number): string {
-        if (seconds === Infinity || isNaN(seconds)) return '계산 중...';
-        if (seconds <= 0) return '완료';
-        const h = Math.floor(seconds / 3600);
-        const m = Math.floor((seconds % 3600) / 60);
-        const s = Math.floor(seconds % 60);
-        const mDisplay = m < 10 && h > 0 ? `0${m}` : `${m}`;
-        const sDisplay = s < 10 ? `0${s}` : `${s}`;
-        return `남은 시간: ${h > 0 ? h + ':' : ''}${mDisplay}:${sDisplay}`;
-    }
+		this.elements.openSummaryDirBtn.onclick = async () => {
+			const dir = this.downloadVM.selectedDownloadDir;
+			if (!dir) {
+				alert('먼저 다운로드 폴더를 선택해주세요.');
+				return;
+			}
+			await window.bridge.openPath(dir);
+		};
+
+		this.elements.startSummaryBtn.onclick = () => {
+			const selectedPaths = this.summaryVM.getSelectedFilePaths();
+			this.runSummarySequence(selectedPaths);
+		};
+
+		this.elements.stopSummaryBtn.onclick = async () => {
+			await this.summaryVM.cancel();
+			this.elements.summaryProgressStatus.textContent = '요약 취소 중...';
+			this.elements.stopSummaryBtn.disabled = true;
+		};
+
+		this.elements.copySummaryBtn.onclick = async () => {
+			const active = this.summaryView.getActiveResult(this.summaryVM.results);
+			if (!active) return;
+			try {
+				await navigator.clipboard.writeText(active.summaryMarkdown);
+				alert('요약 내용이 클립보드에 복사되었습니다.');
+			} catch {
+				alert('요약 복사에 실패했습니다.');
+			}
+		};
+
+		this.elements.openSummaryFileBtn.onclick = async () => {
+			const active = this.summaryView.getActiveResult(this.summaryVM.results);
+			if (!active) return;
+			await window.bridge.openPath(active.summaryPath);
+		};
+	}
+
+	private setupBridgeListeners() {
+		let lastStatusMsg = '';
+		window.bridge.onDownloadProgress((status, progress, individual) => {
+			this.updateGlobalProgress(status, progress, individual?.totalEta);
+
+			if (status !== lastStatusMsg && !status.includes('다운로드 중')) {
+				this.logView.addLog(status, 'info');
+				lastStatusMsg = status;
+			}
+
+			if (individual) {
+				this.progressView.update(
+					individual.index,
+					individual.fileName,
+					individual.progress,
+					individual.eta,
+				);
+			}
+		});
+
+		let lastSummaryStatus = '';
+		window.bridge.onSummaryProgress((progress) => {
+			this.summaryView.showProgress(progress.status, progress.progress);
+			if (progress.status !== lastSummaryStatus) {
+				this.logView.addLog(`[AI 요약] ${progress.status}`, 'info');
+				lastSummaryStatus = progress.status;
+			}
+		});
+	}
+
+	private async loadDownloadedFilesForSummary(baseDir: string) {
+		try {
+			const files = await window.bridge.listDownloadedFiles(baseDir);
+			this.summaryVM.setFiles(files);
+			this.renderSummaryFileList();
+			this.logView.addLog(
+				`다운로드 폴더에서 요약 가능 파일 ${files.length}개 조회됨`,
+				'info',
+			);
+		} catch (err) {
+			const errMsg = err instanceof Error ? err.message : 'Unknown error';
+			this.logView.addLog(`파일 목록 조회 실패: ${errMsg}`, 'error');
+		}
+	}
+
+	private renderSummaryFileList() {
+		this.summaryView.renderFileList(
+			this.summaryVM.files,
+			this.summaryVM,
+			() => {
+				const count = this.summaryVM.getSelectedFilePaths().length;
+				this.elements.startSummaryBtn.textContent =
+					count > 0 ? `선택한 강의 요약 시작 (${count}개)` : '선택한 강의 요약 시작';
+			},
+			async (file) => {
+				if (!file.summaryPath) return;
+				try {
+					const markdown = await window.bridge.readSummaryFile(file.summaryPath);
+					const provider = this.elements.summaryProvider.value as SummaryProvider;
+					const result: SummaryResultDTO = {
+						filePath: file.filePath,
+						fileName: file.fileName,
+						summaryPath: file.summaryPath,
+						summaryMarkdown: markdown,
+						provider,
+						model: this.elements.summaryModel.value,
+						success: true,
+					};
+					this.summaryVM.setResults([result]);
+					this.summaryView.renderResults([result]);
+				} catch (err) {
+					const errMsg = err instanceof Error ? err.message : 'Unknown error';
+					alert(`요약 파일 열기 실패: ${errMsg}`);
+				}
+			},
+		);
+
+		const count = this.summaryVM.getSelectedFilePaths().length;
+		this.elements.startSummaryBtn.textContent =
+			count > 0 ? `선택한 강의 요약 시작 (${count}개)` : '선택한 강의 요약 시작';
+	}
+
+	private async runSummarySequence(filePaths: string[]) {
+		const provider = this.elements.summaryProvider.value as SummaryProvider;
+		const localConfig = this.getLocalSummaryConfig();
+		const model =
+			provider === 'local' && localConfig.localCustomModel.trim()
+				? localConfig.localCustomModel.trim()
+				: this.elements.summaryModel.value;
+		const apiKey = this.elements.summaryApiKey.value;
+		const saveApiKey = this.elements.saveApiKeyCheckbox.checked;
+
+		const validationErr = this.summaryVM.validate(
+			provider,
+			apiKey,
+			filePaths,
+			model,
+			localConfig,
+		);
+		if (validationErr) {
+			alert(validationErr);
+			return;
+		}
+
+		this.summaryVM.saveSettings(
+			provider,
+			model,
+			apiKey,
+			saveApiKey,
+			localConfig,
+		);
+		this.elements.startSummaryBtn.disabled = true;
+		this.elements.stopSummaryBtn.style.display = 'inline-flex';
+		this.elements.stopSummaryBtn.disabled = false;
+		this.summaryView.showProgress('AI 요약 준비 중...', 0);
+
+		try {
+			this.logView.addLog(
+				`AI 강의 요약 시작 (${provider} / ${model}, ${filePaths.length}개)`,
+				'info',
+			);
+			const results = await this.summaryVM.summarize(
+				filePaths,
+				provider,
+				apiKey,
+				model,
+				this.downloadVM.selectedDownloadDir || undefined,
+				localConfig,
+			);
+			this.summaryView.renderResults(results);
+
+			const okCount = results.filter((r) => r.success).length;
+			const failCount = results.length - okCount;
+			this.logView.addLog(
+				`AI 강의 요약 완료 (성공 ${okCount}개 / 실패 ${failCount}개)`,
+				failCount > 0 ? 'error' : 'info',
+			);
+
+			if (this.downloadVM.selectedDownloadDir) {
+				await this.loadDownloadedFilesForSummary(
+					this.downloadVM.selectedDownloadDir,
+				);
+			}
+		} catch (err) {
+			const errMsg = err instanceof Error ? err.message : 'Unknown error';
+			this.logView.addLog(`AI 요약 오류: ${errMsg}`, 'error');
+			alert(`AI 요약 오류: ${errMsg}`);
+		} finally {
+			this.summaryView.hideProgress();
+			this.elements.startSummaryBtn.disabled = false;
+			this.elements.stopSummaryBtn.style.display = 'none';
+			this.elements.stopSummaryBtn.disabled = true;
+		}
+	}
+
+	private async handleLogin() {
+		const id = this.elements.idInput.value;
+		const pw = this.elements.pwInput.value;
+		const isSaveChecked = this.elements.saveLoginCheckbox.checked;
+
+		const error = this.loginVM.validate(id, pw);
+		if (error) {
+			this.listView.showMessage(error, 'error');
+			return;
+		}
+
+		this.loginVM.saveCredentials(id, pw, isSaveChecked);
+		this.listView.showLoading();
+
+		try {
+			this.logView.addLog(`로그인 시도 중... (ID: ${id})`, 'info');
+			this.lastOnlineClassList = await window.bridge.getOnlineClassList(
+				id,
+				pw,
+			);
+			this.logView.addLog('로그인 성공 및 과목 목록 수신 완료', 'info');
+			this.renderClasses(id, pw);
+		} catch (err) {
+			const errMsg = err instanceof Error ? err.message : 'Unknown error';
+			this.logView.addLog(`로그인 실패: ${errMsg}`, 'error');
+			this.listView.showMessage(`로그인 실패: ${errMsg}`, 'error');
+		}
+	}
+
+	private renderClasses(id: string, pw: string) {
+		if (!this.lastOnlineClassList) return;
+
+		this.listView.renderClassList(this.lastOnlineClassList, (subjectName) => {
+			this.handleClassSelection(subjectName, id, pw);
+		});
+	}
+
+	private async handleClassSelection(
+		subjectName: string,
+		id: string,
+		pw: string,
+	) {
+		if (!this.downloadVM.selectedDownloadDir) {
+			this.listView.showMessage('먼저 다운로드 폴더를 선택해주세요.', 'error');
+			return;
+		}
+
+		this.logView.addLog(`과목 선택: ${subjectName}`, 'info');
+		this.listView.showLoading();
+
+		try {
+			const lectures = await window.bridge.getLectureList(id, pw, subjectName);
+			this.logView.addLog(
+				`${subjectName}에서 ${lectures.length}개의 강의 발견`,
+				'info',
+			);
+
+			if (lectures.length === 0) {
+				this.listView.showMessage('조회된 강의가 없습니다.', 'info');
+				return;
+			}
+
+			this.renderLectures(subjectName, lectures, id, pw);
+		} catch (err) {
+			const errMsg = err instanceof Error ? err.message : 'Unknown error';
+			this.logView.addLog(`강의 조회 실패: ${errMsg}`, 'error');
+			this.listView.showMessage(`강의 조회 실패: ${errMsg}`, 'error');
+		}
+	}
+
+	private renderLectures(
+		subjectName: string,
+		lectures: LectureMetadataDTO[],
+		id: string,
+		pw: string,
+	) {
+		this.lectureSelectorVM.setLectures(lectures);
+
+		this.listView.renderLectureList(
+			subjectName,
+			lectures,
+			this.lectureSelectorVM,
+			() => this.startDownloadSequence(id, pw, subjectName),
+		);
+
+		// 뒤로가기 버튼 수동 추가 (UI 개선)
+		const backContainer = document.createElement('div');
+		backContainer.style.marginBottom = '1rem';
+		const backBtn = document.createElement('button');
+		backBtn.className = 'btn btn-secondary small';
+		backBtn.textContent = '← 과목 목록으로';
+		backBtn.onclick = () => this.renderClasses(id, pw);
+		backContainer.appendChild(backBtn);
+		this.elements.classListContainer.prepend(backContainer);
+	}
+
+	private async startDownloadSequence(
+		id: string,
+		pw: string,
+		subjectName: string,
+	) {
+		const selected = this.lectureSelectorVM.getSelectedLectures();
+		if (selected.length === 0) return;
+
+		let downloadedFiles: string[] = [];
+		try {
+			this.logView.addLog(
+				`${subjectName} 다운로드 시작 (강의 ${selected.length}개)`,
+				'info',
+			);
+
+			// UI 초기화
+			this.elements.progressContainer.style.display = 'block';
+			this.elements.stopBtn.disabled = false;
+			this.progressView.reset();
+			this.updateGlobalProgress('준비 중...', 0);
+
+			downloadedFiles = await this.downloadVM.startDownload(
+				selected,
+				this.elements.convertMp3Checkbox.checked,
+				id,
+				pw,
+				subjectName,
+			);
+
+			this.logView.addLog('모든 다운로드 및 변환 작업 완료', 'info');
+			if (this.downloadVM.selectedDownloadDir) {
+				await this.loadDownloadedFilesForSummary(
+					this.downloadVM.selectedDownloadDir,
+				);
+			}
+
+			if (
+				this.elements.autoSummarizeCheckbox.checked &&
+				downloadedFiles.length > 0
+			) {
+				await this.runSummarySequence(downloadedFiles);
+			}
+
+			alert('모든 작업이 완료되었습니다.');
+		} catch (err) {
+			const errMsg = err instanceof Error ? err.message : 'Unknown error';
+			this.logView.addLog(`다운로드 오류: ${errMsg}`, 'error');
+			if (!errMsg.includes('cancelled') && !errMsg.includes('Aborted')) {
+				alert(`오류 발생: ${errMsg}`);
+			}
+		} finally {
+			this.elements.progressContainer.style.display = 'none';
+			this.elements.stopBtn.disabled = true;
+		}
+	}
+
+	private updateGlobalProgress(
+		status: string,
+		progress: number,
+		totalEta?: number,
+	) {
+		this.elements.progressStatus.textContent = status;
+		this.elements.progressPercent.textContent = `${Math.round(progress)}% ${totalEta !== undefined ? '(' + this.formatTime(totalEta) + ')' : ''}`;
+		this.elements.downloadProgress.value = progress;
+	}
+
+	private formatTime(seconds: number): string {
+		if (seconds === Infinity || isNaN(seconds)) return '계산 중...';
+		if (seconds <= 0) return '완료';
+		const h = Math.floor(seconds / 3600);
+		const m = Math.floor((seconds % 3600) / 60);
+		const s = Math.floor(seconds % 60);
+		const mDisplay = m < 10 && h > 0 ? `0${m}` : `${m}`;
+		const sDisplay = s < 10 ? `0${s}` : `${s}`;
+		return `남은 시간: ${h > 0 ? h + ':' : ''}${mDisplay}:${sDisplay}`;
+	}
 }
 
 // 앱 시작

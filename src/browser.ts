@@ -450,9 +450,10 @@ const finalizeNames = (
     downloadDir: string,
     debugLogPath?: string,
     subjectName?: string
-) =>
+): string[] =>
 {
     appendDebugLog(debugLogPath, '\n=== [이름 변경 시작] ===');
+    const finalizedPaths: string[] = [];
     
     lectureList.forEach((item, index) => {
         const tempFileName = getTempFileName(index);
@@ -471,6 +472,7 @@ const finalizeNames = (
             
             try {
                 fs.renameSync(tempPath, finalPath);
+                finalizedPaths.push(finalPath);
                 appendDebugLog(debugLogPath, `[이름 변경 성공] ${tempFileName} -> ${finalFileName}`);
             } catch (e) {
                 appendDebugLog(debugLogPath, `[이름 변경 실패] ${tempFileName}: ${e.message}`);
@@ -479,6 +481,8 @@ const finalizeNames = (
             appendDebugLog(debugLogPath, `[누락 확인] ${tempFileName} 파일이 존재하지 않아 이름을 변경할 수 없습니다.`);
         }
     });
+
+    return finalizedPaths;
 };
 
 export const downloadVideos = async (
@@ -624,7 +628,7 @@ export const downloadVideos = async (
         }
 
         // [이름 변경]
-        finalizeNames(lectureList, downloadsDir, debugLogPath, options?.subjectName);
+        const finalizedVideoPaths = finalizeNames(lectureList, downloadsDir, debugLogPath, options?.subjectName);
 
         if (onProgress) onProgress(`다운로드 및 이름 변경 완료`, 100);
 
@@ -635,10 +639,14 @@ export const downloadVideos = async (
 
             appendDebugLog(debugLogPath, '\n=== [MP3 변환 시작] ===');
             const conversionProgressMap = new Map<number, number>();
+            const convertedPaths: string[] = [];
             
-            const finalFiles = fs.readdirSync(downloadsDir).filter(f => f.endsWith('.mp4'));
-            const conversionTasks = finalFiles.map((fileName, index) => {
-                const filePath = path.join(downloadsDir, fileName);
+            const finalFiles = finalizedVideoPaths.length > 0
+                ? finalizedVideoPaths
+                : fs.readdirSync(downloadsDir).filter(f => f.endsWith('.mp4')).map(f => path.join(downloadsDir, f));
+
+            const conversionTasks = finalFiles.map((filePath, index) => {
+                const fileName = path.basename(filePath);
                 return async () => {
                     if (signal?.aborted) return { success: false };
                     conversionProgressMap.set(index, 0);
@@ -651,13 +659,20 @@ export const downloadVideos = async (
                             }
                         });
                         conversionProgressMap.set(index, 100);
+                        const mp3Path = path.join(convertedDir, `${path.parse(fileName).name}.mp3`);
+                        if (fs.existsSync(mp3Path)) {
+                            convertedPaths.push(mp3Path);
+                        }
                         return { success: true };
                     } catch (e) { return { success: false }; }
                 };
             });
 
             await limitConcurrency(conversionTasks, concurrencyLimit);
+            return convertedPaths.length > 0 ? convertedPaths : finalizedVideoPaths;
         }
+
+        return finalizedVideoPaths;
     } finally {
         if (browser != null) {
             await browser.close().catch(() => {});

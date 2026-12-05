@@ -33,14 +33,14 @@ export class DownloadViewModel {
         id: string,
         pw: string,
         subjectName: string
-    ): Promise<void> {
+    ): Promise<string[]> {
         if (!this.m_selectedDownloadDir) {
             throw new Error('다운로드 폴더가 선택되지 않았습니다.');
         }
 
         this.m_isDownloading = true;
         try {
-            await window.bridge.downloadVideos(lectures, this.m_selectedDownloadDir, {
+            return await window.bridge.downloadVideos(lectures, this.m_selectedDownloadDir, {
                 shouldConvert,
                 id,
                 pw,

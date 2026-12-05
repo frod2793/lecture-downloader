@@ -1,17 +1,24 @@
-import { BrowserWindow, IpcMain, dialog } from 'electron';
+import { BrowserWindow, IpcMain, dialog, shell } from 'electron';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
 	downloadVideos,
 	getClassContents,
 	getOnlineClassList,
-    getLectureList,
-    VideoInfo,
+	getLectureList,
 } from './browser';
-
+import { SummaryRequestOptions } from './models/SummaryDTO';
+import {
+	listDownloadedFiles,
+	listLocalModels,
+	summarizeLectures,
+} from './summarizer';
 
 export default class BridgeHandler
 {
     private static activeWindow: BrowserWindow | null = null;
     private static abortController: AbortController | null = null;
+    private static summaryAbortController: AbortController | null = null;
     private static isHandlersRegistered = false;
 
     /**
@@ -39,7 +46,15 @@ export default class BridgeHandler
             'get-lecture-list',
             'select-download-dir',
             'download-videos',
-            'cancel-download'
+            'cancel-download',
+            'select-lecture-files',
+            'list-downloaded-files',
+            'summarize-lectures',
+            'cancel-summary',
+            'read-summary-file',
+            'open-path',
+            'list-local-models',
+            'select-whisper-model',
         ];
         
         for (const channel of channels)
@@ -95,7 +110,7 @@ export default class BridgeHandler
                 this.abortController = new AbortController();
                 try
                 {
-                    await downloadVideos(
+                    return await downloadVideos(
                         videoInfos,
                         downloadDir,
                         (status, progress, individual) =>
@@ -119,6 +134,7 @@ export default class BridgeHandler
                     if (this.abortController?.signal.aborted)
                     {
                         console.log('Download cancelled');
+                        return [];
                     }
                     else
                     {
@@ -140,10 +156,125 @@ export default class BridgeHandler
             }
         });
 
+        ipcMain.handle('select-lecture-files', async () =>
+        {
+            if (this.activeWindow == null)
+            {
+                return [];
+            }
+
+            const result = await dialog.showOpenDialog(this.activeWindow, {
+                properties: ['openFile', 'multiSelections'],
+                filters: [
+                    {
+                        name: '강의 미디어 및 자막 파일',
+                        extensions: ['mp4', 'mp3', 'm4a', 'wav', 'txt', 'srt', 'vtt'],
+                    },
+                ],
+            });
+
+            if (result.canceled)
+            {
+                return [];
+            }
+            return result.filePaths;
+        });
+
+        ipcMain.handle('list-downloaded-files', (_, baseDir: string) =>
+        {
+            return listDownloadedFiles(baseDir);
+        });
+
+        ipcMain.handle(
+            'summarize-lectures',
+            async (_, filePaths: string[], options: SummaryRequestOptions) =>
+            {
+                this.summaryAbortController = new AbortController();
+                try
+                {
+                    return await summarizeLectures(
+                        filePaths,
+                        options,
+                        (progress) =>
+                        {
+                            if (this.activeWindow != null)
+                            {
+                                this.activeWindow.webContents.send(
+                                    'summary-progress',
+                                    progress
+                                );
+                            }
+                        },
+                        this.summaryAbortController.signal
+                    );
+                }
+                finally
+                {
+                    this.summaryAbortController = null;
+                }
+            }
+        );
+
+        ipcMain.handle('cancel-summary', () =>
+        {
+            if (this.summaryAbortController)
+            {
+                this.summaryAbortController.abort();
+            }
+        });
+
+        ipcMain.handle('read-summary-file', (_, filePath: string) =>
+        {
+            if (!filePath || path.extname(filePath).toLowerCase() !== '.md')
+            {
+                throw new Error('유효한 Markdown(.md) 요약 파일이 아닙니다.');
+            }
+            if (!fs.existsSync(filePath))
+            {
+                throw new Error('요약 파일을 찾을 수 없습니다.');
+            }
+            return fs.readFileSync(filePath, 'utf-8');
+        });
+
+        ipcMain.handle('open-path', async (_, targetPath: string) =>
+        {
+            if (!targetPath)
+            {
+                return '경로가 비어 있습니다.';
+            }
+            return shell.openPath(targetPath);
+        });
+
+        ipcMain.handle('list-local-models', (_, baseUrl: string) =>
+        {
+            return listLocalModels(baseUrl);
+        });
+
+        ipcMain.handle('select-whisper-model', async () =>
+        {
+            if (this.activeWindow == null)
+            {
+                return null;
+            }
+
+            const result = await dialog.showOpenDialog(this.activeWindow, {
+                properties: ['openFile'],
+                filters: [
+                    {
+                        name: 'Whisper GGML 모델',
+                        extensions: ['bin'],
+                    },
+                ],
+            });
+
+            if (result.canceled || result.filePaths.length === 0)
+            {
+                return null;
+            }
+            return result.filePaths[0];
+        });
 
         this.isHandlersRegistered = true;
         console.log('[BridgeHandler] IPC Handlers registered successfully.');
     }
 }
-
-

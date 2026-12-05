@@ -85,11 +85,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: ${{ github.ref_name }}
-          name: "${{ github.ref_name }} - 16-Bit Pixel Art UI (macOS & Windows)"
+          name: "${{ github.ref_name }} - AI 강의 요약 & 16-Bit Pixel Art UI (macOS & Windows)"
           body: |
-            ## 🎨 16-Bit 픽셀 아트 UI 적용 및 멀티플랫폼 릴리즈 (${{ github.ref_name }})
+            ## 🎨 AI 강의 내용 요약 & 16-Bit 픽셀 아트 UI (${{ github.ref_name }})
 
-            - **16-Bit 픽셀 아트 UI**: 레트로 윈도우 카드, 픽셀 아이콘/체크박스, 세그먼트 게이지 바, CRT 디버그 터미널 적용
+            - **AI 강의 내용 요약 (`AI_SUMMARY.EXE`)**:
+              - **Google Gemini** (`gemini-2.5-flash`, `gemini-2.5-pro`) 오디오 직접 요약
+              - **OpenAI** (`whisper-1` + `gpt-4o-mini`, `gpt-4o`) 자동 분할 전사 및 요약
+              - **로컬 모델** (Ollama `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b`, LM Studio 등 + `whisper-cli`/로컬 STT/자막 직접 요약)
+              - **다운로드 후 AI 요약** 자동 실행 옵션 및 `<폴더>/summaries/` Markdown 노트 저장
+            - **16-Bit 픽셀 아트 UI**: 레트로 윈도우 카드, 픽셀 아이콘/체크박스, 세그먼트 게이지 바, CRT 디버그 터미널
             - **macOS (Apple Silicon)**: `.dmg` / `.zip` 제공
             - **Windows (x64)**: 설치형 `.exe` / 포터블 `.zip` 제공
 

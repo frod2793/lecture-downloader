@@ -1,9 +1,9 @@
 # 🎓 온라인 강의 다운로더 (online-class-downloader)
 
-광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, 옵션에 따라 MP3 오디오 파일로 자동 변환하는 **16-bit 픽셀 아트 테마**의 Electron 기반 데스크톱 애플리케이션입니다. (`v1.1.0`)
+광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(Gemini · OpenAI · 로컬 Ollama/Gemma)** 까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.2.0`)
 
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
-- **릴리스**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
+- **릴리스 다운로드**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
 - **버그 제보 / 문의**: [tmdwhd0344@naver.com](mailto:tmdwhd0344@naver.com)
 
 <p align="center">
@@ -12,30 +12,36 @@
 
 ---
 
-## ✨ 주요 기능
+## 📦 다운로드 및 설치 (macOS / Windows)
 
-- **16-Bit 픽셀 아트 UI**: 레트로 윈도우 카드, 픽셀 아이콘/체크박스, 세그먼트 게이지 바, CRT 디버그 터미널을 적용한 데스크톱 인터페이스
-- **KLAS 로그인 및 자격 증명 저장**: 학번/비밀번호 로그인 지원 및 `로그인 정보 저장` 옵션 제공 (`localStorage`에 비밀번호 Base64 인코딩 저장)
-- **과목 및 개별 강의 선택**: 수강 중인 과목 목록을 조회한 뒤 과목별 강의 목록에서 `전체 선택`, `선택 해제`, 개별 체크박스로 원하는 강의만 선택 가능 (`← 과목 목록으로` 이동 지원)
-- **병렬 다운로드 및 자동 재시도**: 최대 3개 강의를 동시에 다운로드하며, 파일 유효성 검증 실패 시 최대 3회 자동 재시도
-- **실시간 진행률 및 제어**: 전체 진행률과 개별 강의 진행률, 남은 시간(ETA) 실시간 표시 및 `중지` 버튼으로 다운로드 취소 가능
-- **MP3 자동 변환 옵션**: `MP3 변환 수행` 체크박스(기본 활성화)를 통해 다운로드된 MP4 동영상을 FFmpeg로 MP3 변환
-- **자동 파일명 정리**: `[과목명]_강의명.mp4` 및 `[과목명]_강의명.mp3` 형식으로 파일명 자동 지정
-- **내장 디버그 로그 뷰어**: 앱 하단에서 실시간 작업 로그 확인, 클립보드 복사(`복사`), 초기화(`초기화`) 지원
+[GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)에서 운영체제에 맞는 설치 파일을 다운로드하세요.
+
+- **macOS (Apple Silicon)**: `.dmg` 또는 `.zip` 다운로드
+  - 실행 시 보안/손상 경고가 표시되면 터미널에서 아래 명령을 실행하세요:
+    ```bash
+    xattr -cr /Applications/online-class-downloader.app
+    ```
+- **Windows (x64)**: `Setup.exe` 설치 파일 또는 포터블 `.zip` 다운로드
+- **필수 사전 요구사항**: 시스템에 **Google Chrome 브라우저**가 설치되어 있어야 KLAS 로그인 및 강의 조회가 정상 동작합니다.
 
 ---
 
-## 📝 사용 방법 (스크린샷 안내)
+## 📝 제품 사용법 (이미지 가이드)
 
-### 1단계: 로그인 정보 및 저장 폴더 설정
+### 1단계: 로그인 정보 · 옵션 · 저장 폴더 설정
 
-1. 프로그램을 실행하고 KLAS **학번(ID)** 과 **비밀번호(Password)** 를 입력합니다. (필요 시 `로그인 정보 저장` 체크)
-2. `MP3 변환 수행` 옵션을 원하는 대로 설정합니다. (기본값: 활성화)
-3. `폴더 선택` 버튼을 눌러 다운로드할 기준 폴더를 지정한 뒤, `로그인 및 강의 목록 가져오기` 버튼을 클릭합니다.
+1. `KLAS_LOGIN.EXE` 카드에서 KLAS **학번(ID)** 과 **비밀번호(Password)** 를 입력합니다.
+2. 필요에 따라 옵션을 체크합니다.
+   - `로그인 정보 저장`: 다음 실행 시 학번/비밀번호 자동 입력
+   - `MP3 변환 수행`: 다운로드된 MP4 동영상을 MP3 오디오로 자동 변환 (기본 활성화)
+   - `다운로드 후 AI 요약`: 다운로드 완료 직후 하단 `AI_SUMMARY.EXE` 설정으로 자동 요약 실행
+3. `폴더 선택` 버튼으로 저장할 기준 폴더를 지정한 뒤 `로그인 및 강의 목록 가져오기`를 클릭합니다. (하단 `디버그 로그`에서 실시간 상태 확인 및 `복사`/`초기화` 가능)
 
 <p align="center">
-  <img src="./assets/screenshots/01-login-setup.png" alt="1단계: 로그인 및 폴더 설정" width="520" />
+  <img src="./assets/screenshots/01-login-setup.png" alt="1단계: 로그인 정보, 옵션 및 저장 폴더 설정" width="520" />
 </p>
+
+---
 
 ### 2단계: 수강 과목 선택
 
@@ -45,71 +51,100 @@
   <img src="./assets/screenshots/02-subject-list.png" alt="2단계: 수강 과목 선택" width="520" />
 </p>
 
+---
+
 ### 3단계: 다운로드할 강의 선택
 
-과목 내 온라인 강의 목록이 불러와집니다. `전체 선택`, `선택 해제` 또는 각 강의 체크박스로 원하는 강의를 고른 뒤 우측 상단의 `N개 다운로드` 버튼을 클릭합니다. (`← 과목 목록으로` 버튼으로 다른 과목으로 돌아갈 수 있습니다.)
+선택한 과목의 온라인 강의 목록이 불러와집니다. `전체 선택`, `선택 해제` 또는 개별 체크박스로 원하는 강의를 선택한 뒤 우측 상단의 `N개 다운로드` 버튼을 클릭합니다. (`← 과목 목록으로` 버튼으로 다른 과목으로 이동할 수 있습니다.)
 
 <p align="center">
-  <img src="./assets/screenshots/03-lecture-select.png" alt="3단계: 강의 선택" width="520" />
+  <img src="./assets/screenshots/03-lecture-select.png" alt="3단계: 강의 선택 및 다운로드 시작" width="520" />
 </p>
-
-### 4단계: 실시간 진행률 확인 및 결과 저장
-
-다운로드가 시작되면 전체 진행률, 개별 강의 진행률, 남은 시간(ETA)을 실시간으로 확인할 수 있으며, 필요 시 `중지` 버튼으로 작업을 취소할 수 있습니다. 하단 디버그 로그에서 진행 내역을 확인·복사할 수 있습니다.
-
-<p align="center">
-  <img src="./assets/screenshots/04-download-progress.png" alt="4단계: 실시간 다운로드 진행률" width="520" />
-</p>
-
-완료 후 파일은 지정한 폴더 아래에 정리되어 저장됩니다.
-- **동영상**: `<선택한 폴더>/downloads/[과목명]_강의명.mp4`
-- **오디오(변환 시)**: `<선택한 폴더>/converted_mp3s/[과목명]_강의명.mp3`
 
 ---
 
-## 📦 설치 및 실행 (개발 / 빌드)
+### 4단계: 실시간 진행률 · 중지 · 저장 결과 확인
+
+다운로드가 시작되면 `DOWNLOAD_TASK.EXE` 창에서 전체 진행률, 개별 강의 진행률, 남은 시간(ETA)을 실시간으로 확인할 수 있습니다. 필요 시 `중지` 버튼으로 즉시 취소할 수 있으며, 최대 3개 병렬 다운로드 및 손상 파일 자동 재시도(최대 3회)를 지원합니다.
+
+<p align="center">
+  <img src="./assets/screenshots/04-download-progress.png" alt="4단계: 실시간 다운로드 진행률 및 디버그 로그" width="520" />
+</p>
+
+작업 완료 후 파일은 지정한 폴더 아래에 자동 정리되어 저장됩니다.
+- **동영상**: `<선택한 폴더>/downloads/[과목명]_강의명.mp4`
+- **오디오(변환 시)**: `<선택한 폴더>/converted_mp3s/[과목명]_강의명.mp3`
+- **AI 요약 노트**: `<선택한 폴더>/summaries/[과목명]_강의명_요약.md`
+
+---
+
+### 5단계-A: AI 강의 내용 요약 (클라우드: Google Gemini / OpenAI)
+
+하단 `AI_SUMMARY.EXE` 패널에서 클라우드 AI로 강의를 빠르게 요약할 수 있습니다.
+
+1. **AI 엔진**(`Google Gemini` 또는 `OpenAI (Whisper + GPT)`)과 **요약 모델**을 선택하고 **API 키**를 입력합니다. (`API 키 저장` 체크 가능)
+2. `다운로드 폴더 불러오기` 또는 `파일 선택`으로 요약할 강의를 고른 뒤 `선택한 강의 요약 시작`을 클릭합니다.
+3. 실시간 진행률과 함께 한국어 Markdown 학습 노트가 생성되며, 필요 시 `요약 중지`로 중단할 수 있습니다.
+
+<p align="center">
+  <img src="./assets/screenshots/06-ai-summary-cloud.png" alt="5단계-A: 클라우드 AI 강의 요약 진행 화면" width="520" />
+</p>
+
+---
+
+### 5단계-B: AI 강의 내용 요약 (로컬 모델: Ollama · Gemma 3 · LM Studio)
+
+API 키 없이 내 PC의 로컬 LLM으로 무료·비공개 요약을 수행할 수 있습니다.
+
+1. Ollama(예: `ollama pull gemma3:4b`) 또는 OpenAI 호환 로컬 서버(예: LM Studio `http://localhost:1234/v1`)를 실행합니다.
+2. **AI 엔진**에서 `로컬 모델 (Ollama · Gemma 등)`을 선택하고 `모델 조회` 버튼을 눌러 설치된 모델을 불러오거나, **직접 모델명 입력**란에 원하는 모델(예: `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b`)을 입력합니다.
+3. **로컬 음성인식(STT) 방식**을 선택합니다.
+   - `자동 감지`: `whisper-cli`(GGML `.bin` 모델) / `mlx_whisper` / `whisper` 자동 탐색
+   - `whisper-cli`: GGML `.bin` 모델 파일 직접 선택 (`찾기`)
+   - `로컬 Whisper 서버` / `OpenAI Whisper + 로컬 모델 요약`: HTTP 엔드포인트 연동
+   - `.txt` / `.srt` / `.vtt` 자막 파일은 음성인식 없이 로컬 모델로 바로 요약됩니다.
+4. 요약이 완료되면 하단 **강의 요약 노트** 영역에서 탭으로 이동하며 바로 읽고, `요약 복사` 또는 `파일 열기`로 활용할 수 있습니다. (이미 요약된 파일은 `요약 보기` 버튼으로 즉시 열 수 있습니다.)
+
+<p align="center">
+  <img src="./assets/screenshots/05-ai-summary.png" alt="5단계-B: 로컬 모델(Ollama/Gemma) AI 요약 및 노트 뷰어" width="520" />
+</p>
+
+### AI 요약 엔진 비교
+
+| AI 엔진 | 대표 모델 | API 키 | 오디오 처리 방식 | 추천 용도 |
+| :--- | :--- | :---: | :--- | :--- |
+| **Google Gemini** | `gemini-2.5-flash`, `gemini-2.5-pro` | 필요 | 오디오 직접 업로드 및 이해 | 가장 간편하고 빠른 긴 강의 요약 |
+| **OpenAI** | `whisper-1` + `gpt-4o-mini` / `gpt-4o` | 필요 | 20MB 단위 분할 전사 후 GPT 요약 | 안정적인 음성 전사 + 정밀 요약 |
+| **로컬 모델** | `gemma3:4b`, `gemma3:12b`, `qwen2.5:7b` 등 | 불필요* | 로컬 Whisper(`whisper-cli` 등) 또는 자막 직접 입력 | 무료·오프라인·개인정보 보호 |
+
+> \* `OpenAI Whisper + 로컬 모델 요약` 하이브리드 STT 모드 선택 시에만 OpenAI API 키가 필요합니다.
+
+---
+
+## 🛠️ 개발 환경 실행 및 빌드
 
 ### 1. 사전 요구사항
 
-- **Google Chrome 브라우저 (필수)**: `puppeteer-core`가 시스템의 Chrome(`channel: 'chrome'`)을 사용하므로 반드시 설치되어 있어야 합니다.
+- **Google Chrome 브라우저** (Puppeteer 자동화용 필수)
 - **Node.js `v22.14.0`** (`.nvmrc` 기준)
 
-### 2. 의존성 설치
+### 2. 의존성 설치 및 실행
 
 ```bash
 npm ci
-```
-
-### 3. 개발 모드로 실행
-
-```bash
 npm start
 ```
 
-### 4. 코드 검사 및 포맷
+### 3. 코드 검사 및 배포 빌드
 
 ```bash
 npm run lint
 npm run format
-```
 
-### 5. 애플리케이션 패키징 및 빌드
-
-```bash
-# Electron Forge 패키징 / 메이커 빌드
-npm run package
-npm run make
-
-# 플랫폼별 배포 빌드 (결과물은 dist/ 폴더에 생성)
+# 플랫폼별 배포 빌드 (dist/ 폴더에 생성)
 npm run dist:mac     # macOS
 npm run dist:win     # Windows
 npm run dist         # 전체 플랫폼
-```
-
-#### macOS 실행 시 손상/보안 경고가 표시되는 경우
-
-```bash
-xattr -cr /Applications/online-class-downloader.app
 ```
 
 ---
@@ -119,34 +154,25 @@ xattr -cr /Applications/online-class-downloader.app
 ```text
 lecture-downloader/
 ├── assets/
-│   └── screenshots/            # README 사용 안내용 UI 캡처 이미지
+│   └── screenshots/            # README 사용 가이드용 UI 캡처 이미지
 ├── bin/                        # 번들된 FFmpeg / FFprobe 바이너리
 │   ├── ffmpeg
 │   └── ffprobe
 ├── src/
 │   ├── main.ts                 # Electron 메인 프로세스 (윈도우 생성, FFmpeg 경로, 자동 업데이트)
-│   ├── bridge.ts               # IPC 핸들러 및 다운로드 취소(AbortController) 관리
+│   ├── bridge.ts               # IPC 핸들러 및 다운로드/요약 취소(AbortController) 관리
 │   ├── browser.ts              # Puppeteer 기반 KLAS 로그인, 강의 조회, 다운로드 및 MP3 변환
+│   ├── summarizer.ts           # Gemini / OpenAI / 로컬(Ollama·Gemma) 강의 요약 및 STT 엔진
 │   ├── preload.ts              # Renderer에 window.bridge API 노출
 │   ├── renderer.ts             # UI 엔트리포인트 및 이벤트 바인딩
 │   ├── index.css               # 16-bit 픽셀 아트 스타일시트
-│   ├── models/                 # DTO 정의 (OnlineClassDTO, LectureMetadataDTO)
-│   ├── viewmodels/             # MVVM 뷰모델 (Login, Download, LectureSelector)
-│   └── views/                  # 뷰 컴포넌트 (LectureListView, ProgressView, LogView)
+│   ├── models/                 # DTO 정의 (OnlineClassDTO, LectureMetadataDTO, SummaryDTO)
+│   ├── viewmodels/             # MVVM 뷰모델 (Login, Download, LectureSelector, Summary)
+│   └── views/                  # 뷰 컴포넌트 (LectureListView, ProgressView, LogView, SummaryView)
 ├── index.html                  # 메인 UI 마크업
 ├── forge.config.ts             # Electron Forge 설정
 └── package.json                # 스크립트, 의존성 및 electron-builder 설정
 ```
-
----
-
-## 🛠️ 기술 스택
-
-- **Electron** (`39.2.4`) — 크로스 플랫폼 데스크톱 애플리케이션 프레임워크
-- **Electron Forge** & **Electron Builder** — 패키징 및 플랫폼별 배포 빌드
-- **Vite** & **TypeScript** — 번들링 및 정적 타입 지원
-- **Puppeteer Core** — 설치된 Chrome을 활용한 KLAS 웹 자동화
-- **fluent-ffmpeg** / **FFmpeg** — 스트림 다운로드 및 MP3 오디오 변환
 
 ---
 
@@ -155,8 +181,7 @@ lecture-downloader/
 - ⚖️ 이 프로그램은 개인 학습 목적으로만 사용하세요.
 - 📝 다운로드한 강의 자료의 저작권을 존중하세요.
 - 🔴 **Google Chrome 브라우저**가 설치되어 있지 않으면 강의 조회 및 다운로드가 동작하지 않습니다.
-- 🌐 안정적인 인터넷 연결과 충분한 저장 공간을 확보하세요.
-- 🔒 `로그인 정보 저장`은 로컬 `localStorage`에 Base64 인코딩 형태로 저장하므로 공용 PC에서는 비활성화하는 것을 권장합니다.
+- 🔒 `로그인 정보 저장` / `API 키 저장`은 로컬 `localStorage`에 Base64 인코딩 형태로 저장하므로 공용 PC에서는 비활성화하는 것을 권장합니다.
 
 ---
 

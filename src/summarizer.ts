@@ -1,0 +1,1247 @@
+import ffmpeg from 'fluent-ffmpeg';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+	LocalModelListDTO,
+	LocalSttMode,
+	SummaryProgressDTO,
+	SummaryRequestOptions,
+	SummaryResultDTO,
+	SummaryTargetFileDTO,
+} from './models/SummaryDTO';
+
+const SUPPORTED_MEDIA_EXTENSIONS = new Set(['.mp4', '.mp3', '.m4a', '.wav']);
+const SUPPORTED_TEXT_EXTENSIONS = new Set(['.txt', '.srt', '.vtt']);
+const WHISPER_MAX_BYTES = 20 * 1024 * 1024;
+const WHISPER_SEGMENT_SECONDS = 900;
+const LOCAL_TRANSCRIPT_CHUNK_CHARS = 15000;
+
+interface GeminiFileResource {
+	name?: string;
+	uri?: string;
+	state?: string;
+	mimeType?: string;
+	error?: { message?: string };
+}
+
+interface GeminiGenerateResponse {
+	candidates?: Array<{
+		content?: {
+			parts?: Array<{ text?: string }>;
+		};
+	}>;
+	error?: { message?: string };
+}
+
+interface OpenAIChatResponse {
+	choices?: Array<{
+		message?: { content?: string };
+	}>;
+	error?: { message?: string };
+}
+
+interface OllamaTagsResponse {
+	models?: Array<{ name?: string; model?: string }>;
+}
+
+interface OllamaChatResponse {
+	message?: { content?: string };
+	error?: string;
+}
+
+interface OpenAIModelsResponse {
+	data?: Array<{ id?: string }>;
+}
+
+function sanitizeSummaryFilename(name: string): string {
+	return name.replace(/[<>:"/\\|?*]/g, '_').trim();
+}
+
+function normalizeBaseUrl(rawUrl: string | undefined, fallback: string): string {
+	return (rawUrl?.trim() || fallback).replace(/\/+$/, '');
+}
+
+function getSummaryOutputPath(filePath: string, outputDir?: string): string {
+	const baseName = sanitizeSummaryFilename(path.parse(filePath).name);
+	const summariesDir = outputDir
+		? path.join(outputDir, 'summaries')
+		: path.join(path.dirname(filePath), 'summaries');
+	return path.join(summariesDir, `${baseName}_요약.md`);
+}
+
+function throwIfAborted(signal?: AbortSignal): void {
+	if (signal?.aborted) {
+		throw new Error('Aborted');
+	}
+}
+
+function sleepWithAbort(ms: number, signal?: AbortSignal): Promise<void> {
+	return new Promise((resolve, reject) => {
+		if (signal?.aborted) {
+			reject(new Error('Aborted'));
+			return;
+		}
+		const timer = setTimeout(() => {
+			if (signal) signal.removeEventListener('abort', onAbort);
+			resolve();
+		}, ms);
+		const onAbort = () => {
+			clearTimeout(timer);
+			reject(new Error('Aborted'));
+		};
+		if (signal) {
+			signal.addEventListener('abort', onAbort, { once: true });
+		}
+	});
+}
+
+function readTranscriptFile(filePath: string): string {
+	const raw = fs.readFileSync(filePath, 'utf-8');
+	const ext = path.extname(filePath).toLowerCase();
+	if (ext === '.txt') {
+		return raw.trim();
+	}
+	return raw
+		.replace(/\r\n/g, '\n')
+		.split('\n')
+		.filter((line) => {
+			const trimmed = line.trim();
+			if (!trimmed || trimmed === 'WEBVTT') return false;
+			if (/^\d+$/.test(trimmed)) return false;
+			if (/\d{2}:\d{2}[:.]\d{2}/.test(trimmed) && trimmed.includes('-->')) {
+				return false;
+			}
+			return true;
+		})
+		.join('\n')
+		.trim();
+}
+
+function buildSummaryPrompt(lectureTitle: string, transcript?: string): string {
+	const header = [
+		`다음은 대학 온라인 강의 "${lectureTitle}"의 내용입니다.`,
+		'학생이 복습과 시험 대비에 바로 활용할 수 있도록 한국어 Markdown 형식으로 핵심 내용을 체계적으로 정리해주세요.',
+		'',
+		'반드시 아래 섹션 구조를 따라 작성하세요:',
+		`# ${lectureTitle}`,
+		'## 1. 한눈에 보는 핵심 요약',
+		'(강의의 주제와 핵심 결론을 3~5줄로 요약)',
+		'## 2. 주요 개념 및 상세 정리',
+		'(주제별 소제목 또는 불릿 포인트로 개념, 원리, 예시를 빠짐없이 정리)',
+		'## 3. 중요 키워드 및 용어 정리',
+		'(핵심 용어와 정의를 알기 쉽게 정리)',
+		'## 4. 시험/복습 체크포인트',
+		'(복습 시 꼭 확인해야 할 질문 또는 포인트 3~5개)',
+	];
+
+	if (transcript) {
+		header.push('', '---', '[강의 내용 / 전사 텍스트]', transcript);
+	} else {
+		header.push('', '첨부된 강의 오디오 전체를 듣고 빠짐없이 정리해주세요.');
+	}
+
+	return header.join('\n');
+}
+
+function extractSpeechAudio(
+	inputPath: string,
+	tempDir: string,
+	signal?: AbortSignal,
+): Promise<string> {
+	return new Promise((resolve, reject) => {
+		if (signal?.aborted) {
+			reject(new Error('Aborted'));
+			return;
+		}
+
+		const outputPath = path.join(tempDir, 'speech.mp3');
+		const command = ffmpeg(inputPath)
+			.noVideo()
+			.audioChannels(1)
+			.audioFrequency(16000)
+			.audioBitrate('64k')
+			.toFormat('mp3')
+			.on('end', () => resolve(outputPath))
+			.on('error', (err: Error) => {
+				if (signal?.aborted || err.message.includes('SIGKILL')) {
+					reject(new Error('Aborted'));
+				} else {
+					reject(new Error(`오디오 추출 실패: ${err.message}`));
+				}
+			});
+
+		const onAbort = () => command.kill('SIGKILL');
+		if (signal) {
+			signal.addEventListener('abort', onAbort, { once: true });
+		}
+		command.save(outputPath);
+	});
+}
+
+function splitAudioForWhisper(
+	mp3Path: string,
+	tempDir: string,
+	signal?: AbortSignal,
+): Promise<string[]> {
+	const stats = fs.statSync(mp3Path);
+	if (stats.size <= WHISPER_MAX_BYTES) {
+		return Promise.resolve([mp3Path]);
+	}
+
+	return new Promise((resolve, reject) => {
+		if (signal?.aborted) {
+			reject(new Error('Aborted'));
+			return;
+		}
+
+		const pattern = path.join(tempDir, 'chunk_%03d.mp3');
+		const command = ffmpeg(mp3Path)
+			.outputOptions([
+				'-f',
+				'segment',
+				'-segment_time',
+				String(WHISPER_SEGMENT_SECONDS),
+				'-c',
+				'copy',
+			])
+			.on('end', () => {
+				const chunks = fs
+					.readdirSync(tempDir)
+					.filter((f) => /^chunk_\d+\.mp3$/.test(f))
+					.sort()
+					.map((f) => path.join(tempDir, f));
+				if (chunks.length === 0) {
+					reject(new Error('오디오 분할 결과가 생성되지 않았습니다.'));
+				} else {
+					resolve(chunks);
+				}
+			})
+			.on('error', (err: Error) => {
+				if (signal?.aborted || err.message.includes('SIGKILL')) {
+					reject(new Error('Aborted'));
+				} else {
+					reject(new Error(`오디오 분할 실패: ${err.message}`));
+				}
+			});
+
+		const onAbort = () => command.kill('SIGKILL');
+		if (signal) {
+			signal.addEventListener('abort', onAbort, { once: true });
+		}
+		command.save(pattern);
+	});
+}
+
+function buildMultipartBody(
+	fields: Record<string, string>,
+	fileFieldName: string,
+	fileName: string,
+	fileMimeType: string,
+	fileBuffer: Buffer,
+): { body: Buffer; contentType: string } {
+	const boundary = `----KlasSummaryBoundary${Date.now().toString(16)}`;
+	const parts: Buffer[] = [];
+
+	for (const [key, value] of Object.entries(fields)) {
+		parts.push(
+			Buffer.from(
+				`--${boundary}\r\nContent-Disposition: form-data; name="${key}"\r\n\r\n${value}\r\n`,
+				'utf-8',
+			),
+		);
+	}
+
+	parts.push(
+		Buffer.from(
+			`--${boundary}\r\nContent-Disposition: form-data; name="${fileFieldName}"; filename="${fileName}"\r\nContent-Type: ${fileMimeType}\r\n\r\n`,
+			'utf-8',
+		),
+	);
+	parts.push(fileBuffer);
+	parts.push(Buffer.from(`\r\n--${boundary}--\r\n`, 'utf-8'));
+
+	return {
+		body: Buffer.concat(parts),
+		contentType: `multipart/form-data; boundary=${boundary}`,
+	};
+}
+
+function findExecutable(name: string): string | null {
+	const fileName = process.platform === 'win32' ? `${name}.exe` : name;
+	const envDirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
+	const extraDirs =
+		process.platform === 'win32'
+			? []
+			: [
+					'/opt/homebrew/bin',
+					'/usr/local/bin',
+					path.join(os.homedir(), '.local', 'bin'),
+				];
+
+	for (const dir of [...envDirs, ...extraDirs]) {
+		const candidate = path.join(dir, fileName);
+		if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+			return candidate;
+		}
+	}
+	return null;
+}
+
+function findWhisperGgmlModel(customPath?: string): string | null {
+	const trimmed = customPath?.trim();
+	if (trimmed && fs.existsSync(trimmed) && fs.statSync(trimmed).isFile()) {
+		return trimmed;
+	}
+
+	const searchDirs = [
+		path.join(os.homedir(), 'whisper.cpp', 'models'),
+		path.join(os.homedir(), '.cache', 'whisper'),
+		'/opt/homebrew/share/whisper-cpp',
+		'/usr/local/share/whisper-cpp',
+		path.join(process.cwd(), 'models'),
+	];
+
+	const candidates: string[] = [];
+	for (const dir of searchDirs) {
+		if (!fs.existsSync(dir)) continue;
+		try {
+			const entries = fs.readdirSync(dir, { withFileTypes: true });
+			for (const entry of entries) {
+				if (
+					entry.isFile() &&
+					entry.name.startsWith('ggml-') &&
+					entry.name.endsWith('.bin')
+				) {
+					candidates.push(path.join(dir, entry.name));
+				}
+			}
+		} catch {
+			// ignore unreadable directories
+		}
+	}
+
+	if (candidates.length === 0) return null;
+	const multilingual = candidates.find((p) => !p.endsWith('.en.bin'));
+	return multilingual || candidates[0];
+}
+
+function runProcess(
+	bin: string,
+	args: string[],
+	signal?: AbortSignal,
+): Promise<{ stdout: string; stderr: string }> {
+	return new Promise((resolve, reject) => {
+		if (signal?.aborted) {
+			reject(new Error('Aborted'));
+			return;
+		}
+
+		const child = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+		let stdout = '';
+		let stderr = '';
+
+		child.stdout.on('data', (chunk: Buffer) => {
+			stdout += chunk.toString('utf-8');
+		});
+		child.stderr.on('data', (chunk: Buffer) => {
+			stderr += chunk.toString('utf-8');
+		});
+
+		const onAbort = () => child.kill('SIGKILL');
+		if (signal) {
+			signal.addEventListener('abort', onAbort, { once: true });
+		}
+
+		child.on('error', (err: Error) => {
+			if (signal) signal.removeEventListener('abort', onAbort);
+			reject(err);
+		});
+
+		child.on('close', (code) => {
+			if (signal) signal.removeEventListener('abort', onAbort);
+			if (signal?.aborted) {
+				reject(new Error('Aborted'));
+				return;
+			}
+			if (code !== 0) {
+				reject(
+					new Error(
+						`${path.basename(bin)} 실행 실패 (code ${code}): ${stderr.slice(-400)}`,
+					),
+				);
+				return;
+			}
+			resolve({ stdout, stderr });
+		});
+	});
+}
+
+async function transcribeWithOpenAIEndpoint(
+	endpointUrl: string,
+	apiKey: string,
+	audioPath: string,
+	tempDir: string,
+	onStage: (msg: string, ratio: number) => void,
+	signal?: AbortSignal,
+): Promise<string> {
+	onStage('Whisper 음성 인식을 위해 오디오 준비 중...', 0.3);
+	const chunks = await splitAudioForWhisper(audioPath, tempDir, signal);
+	const transcripts: string[] = [];
+
+	for (let i = 0; i < chunks.length; i++) {
+		throwIfAborted(signal);
+		const chunkPath = chunks[i];
+		const ratio = 0.35 + ((i + 1) / chunks.length) * 0.35;
+		onStage(`Whisper 음성 인식 중 (${i + 1}/${chunks.length})...`, ratio);
+
+		const chunkBuffer = fs.readFileSync(chunkPath);
+		const { body, contentType } = buildMultipartBody(
+			{
+				model: 'whisper-1',
+				language: 'ko',
+				response_format: 'text',
+			},
+			'file',
+			path.basename(chunkPath),
+			'audio/mpeg',
+			chunkBuffer,
+		);
+
+		const headers: Record<string, string> = {
+			'Content-Type': contentType,
+		};
+		if (apiKey.trim()) {
+			headers.Authorization = `Bearer ${apiKey.trim()}`;
+		}
+
+		const sttRes = await fetch(endpointUrl, {
+			method: 'POST',
+			headers,
+			body,
+			signal,
+		});
+
+		const sttText = await sttRes.text();
+		if (!sttRes.ok) {
+			throw new Error(`Whisper 음성 인식 실패 (${sttRes.status}): ${sttText}`);
+		}
+		if (sttText.trim()) {
+			transcripts.push(sttText.trim());
+		}
+	}
+
+	const combined = transcripts.join('\n\n');
+	if (!combined) {
+		throw new Error('강의 오디오에서 인식된 음성이 없습니다.');
+	}
+	return combined;
+}
+
+async function transcribeLocally(
+	audioPath: string,
+	tempDir: string,
+	options: SummaryRequestOptions,
+	onStage: (msg: string, ratio: number) => void,
+	signal?: AbortSignal,
+): Promise<string> {
+	const sttMode: LocalSttMode = options.localSttMode || 'auto';
+
+	if (sttMode === 'openai-whisper') {
+		if (!options.apiKey?.trim()) {
+			throw new Error(
+				'OpenAI Whisper 하이브리드 모드에는 OpenAI API 키가 필요합니다.',
+			);
+		}
+		return transcribeWithOpenAIEndpoint(
+			'https://api.openai.com/v1/audio/transcriptions',
+			options.apiKey,
+			audioPath,
+			tempDir,
+			onStage,
+			signal,
+		);
+	}
+
+	if (sttMode === 'whisper-server') {
+		const endpoint = normalizeBaseUrl(
+			options.localSttUrl,
+			'http://localhost:8000/v1/audio/transcriptions',
+		);
+		return transcribeWithOpenAIEndpoint(
+			endpoint,
+			options.apiKey || '',
+			audioPath,
+			tempDir,
+			onStage,
+			signal,
+		);
+	}
+
+	const whisperCliBin = findExecutable('whisper-cli');
+	const ggmlModel = findWhisperGgmlModel(options.localWhisperModelPath);
+	if (whisperCliBin && ggmlModel) {
+		onStage(
+			`로컬 whisper-cli 음성 인식 중 (${path.basename(ggmlModel)})...`,
+			0.4,
+		);
+		const outBase = path.join(tempDir, 'transcript');
+		await runProcess(
+			whisperCliBin,
+			[
+				'-m',
+				ggmlModel,
+				'-l',
+				'ko',
+				'-nt',
+				'-otxt',
+				'-of',
+				outBase,
+				'-f',
+				audioPath,
+			],
+			signal,
+		);
+		const txtPath = `${outBase}.txt`;
+		if (!fs.existsSync(txtPath)) {
+			throw new Error('whisper-cli 전사 결과 파일이 생성되지 않았습니다.');
+		}
+		const text = fs.readFileSync(txtPath, 'utf-8').trim();
+		if (!text) {
+			throw new Error('whisper-cli에서 인식된 음성이 없습니다.');
+		}
+		return text;
+	}
+
+	if (sttMode === 'auto') {
+		const mlxBin = findExecutable('mlx_whisper');
+		if (mlxBin) {
+			onStage('로컬 mlx_whisper 음성 인식 중...', 0.4);
+			await runProcess(
+				mlxBin,
+				[
+					audioPath,
+					'--language',
+					'ko',
+					'--output-format',
+					'txt',
+					'--output-dir',
+					tempDir,
+				],
+				signal,
+			);
+			const txtFile = fs
+				.readdirSync(tempDir)
+				.find((f) => f.endsWith('.txt'));
+			if (txtFile) {
+				const text = fs
+					.readFileSync(path.join(tempDir, txtFile), 'utf-8')
+					.trim();
+				if (text) return text;
+			}
+		}
+
+		const pyWhisperBin = findExecutable('whisper');
+		if (pyWhisperBin) {
+			onStage('로컬 whisper 음성 인식 중...', 0.4);
+			await runProcess(
+				pyWhisperBin,
+				[
+					audioPath,
+					'--language',
+					'ko',
+					'--output_format',
+					'txt',
+					'--output_dir',
+					tempDir,
+				],
+				signal,
+			);
+			const txtFile = fs
+				.readdirSync(tempDir)
+				.find((f) => f.endsWith('.txt'));
+			if (txtFile) {
+				const text = fs
+					.readFileSync(path.join(tempDir, txtFile), 'utf-8')
+					.trim();
+				if (text) return text;
+			}
+		}
+	}
+
+	if (whisperCliBin && !ggmlModel) {
+		throw new Error(
+			'whisper-cli가 설치되어 있으나 GGML 모델(.bin)을 찾지 못했습니다. 로컬 설정에서 Whisper 모델(.bin)을 선택하거나, 로컬 Whisper 서버 / OpenAI Whisper 모드를 사용해주세요.',
+		);
+	}
+
+	throw new Error(
+		'로컬 음성인식(STT) 도구를 찾지 못했습니다. whisper-cli + GGML 모델(.bin)을 지정하거나, 로컬 Whisper 서버 / OpenAI Whisper 모드를 선택하거나, .txt/.srt/.vtt 자막 파일을 직접 선택해주세요.',
+	);
+}
+
+async function summarizeWithGemini(
+	audioPath: string,
+	lectureTitle: string,
+	apiKey: string,
+	model: string,
+	onStage: (msg: string, ratio: number) => void,
+	signal?: AbortSignal,
+): Promise<string> {
+	const audioBuffer = fs.readFileSync(audioPath);
+	const mimeType = 'audio/mpeg';
+	let uploadedFileName: string | undefined;
+
+	try {
+		onStage('Gemini에 오디오 업로드 중...', 0.35);
+		throwIfAborted(signal);
+
+		const startRes = await fetch(
+			`https://generativelanguage.googleapis.com/upload/v1beta/files?key=${encodeURIComponent(apiKey)}`,
+			{
+				method: 'POST',
+				headers: {
+					'X-Goog-Upload-Protocol': 'resumable',
+					'X-Goog-Upload-Command': 'start',
+					'X-Goog-Upload-Header-Content-Length': String(audioBuffer.length),
+					'X-Goog-Upload-Header-Content-Type': mimeType,
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify({
+					file: { display_name: lectureTitle },
+				}),
+				signal,
+			},
+		);
+
+		if (!startRes.ok) {
+			const errText = await startRes.text();
+			throw new Error(`Gemini 업로드 초기화 실패 (${startRes.status}): ${errText}`);
+		}
+
+		const uploadUrl = startRes.headers.get('x-goog-upload-url');
+		if (!uploadUrl) {
+			throw new Error('Gemini 업로드 URL을 받지 못했습니다.');
+		}
+
+		const uploadRes = await fetch(uploadUrl, {
+			method: 'POST',
+			headers: {
+				'Content-Length': String(audioBuffer.length),
+				'X-Goog-Upload-Offset': '0',
+				'X-Goog-Upload-Command': 'upload, finalize',
+			},
+			body: audioBuffer,
+			signal,
+		});
+
+		if (!uploadRes.ok) {
+			const errText = await uploadRes.text();
+			throw new Error(`Gemini 파일 업로드 실패 (${uploadRes.status}): ${errText}`);
+		}
+
+		const uploadJson = (await uploadRes.json()) as { file?: GeminiFileResource };
+		let fileResource = uploadJson.file;
+		if (!fileResource?.name || !fileResource?.uri) {
+			throw new Error('Gemini 업로드 응답에 파일 정보가 없습니다.');
+		}
+		uploadedFileName = fileResource.name;
+
+		onStage('Gemini 오디오 처리 대기 중...', 0.55);
+		for (let attempt = 0; attempt < 60; attempt++) {
+			if (fileResource.state === 'ACTIVE') break;
+			if (fileResource.state === 'FAILED') {
+				throw new Error(
+					fileResource.error?.message || 'Gemini 오디오 파일 처리에 실패했습니다.',
+				);
+			}
+			await sleepWithAbort(2000, signal);
+			const pollRes = await fetch(
+				`https://generativelanguage.googleapis.com/v1beta/${fileResource.name}?key=${encodeURIComponent(apiKey)}`,
+				{ signal },
+			);
+			if (!pollRes.ok) {
+				const errText = await pollRes.text();
+				throw new Error(`Gemini 파일 상태 조회 실패 (${pollRes.status}): ${errText}`);
+			}
+			fileResource = (await pollRes.json()) as GeminiFileResource;
+		}
+
+		if (fileResource.state !== 'ACTIVE') {
+			throw new Error('Gemini 오디오 처리 시간이 초과되었습니다.');
+		}
+
+		onStage('Gemini로 강의 내용 요약 생성 중...', 0.78);
+		throwIfAborted(signal);
+
+		const genRes = await fetch(
+			`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+			{
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					contents: [
+						{
+							parts: [
+								{
+									file_data: {
+										mime_type: mimeType,
+										file_uri: fileResource.uri,
+									},
+								},
+								{
+									text: buildSummaryPrompt(lectureTitle),
+								},
+							],
+						},
+					],
+				}),
+				signal,
+			},
+		);
+
+		const genJson = (await genRes.json()) as GeminiGenerateResponse;
+		if (!genRes.ok) {
+			throw new Error(
+				genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`,
+			);
+		}
+
+		const text =
+			genJson.candidates?.[0]?.content?.parts
+				?.map((part) => part.text || '')
+				.join('')
+				.trim() || '';
+
+		if (!text) {
+			throw new Error('Gemini에서 빈 요약 응답을 반환했습니다.');
+		}
+
+		return text;
+	} finally {
+		if (uploadedFileName) {
+			await fetch(
+				`https://generativelanguage.googleapis.com/v1beta/${uploadedFileName}?key=${encodeURIComponent(apiKey)}`,
+				{ method: 'DELETE' },
+			).catch(() => {});
+		}
+	}
+}
+
+async function summarizeTextWithGemini(
+	transcript: string,
+	lectureTitle: string,
+	apiKey: string,
+	model: string,
+	onStage: (msg: string, ratio: number) => void,
+	signal?: AbortSignal,
+): Promise<string> {
+	onStage('Gemini로 텍스트 요약 생성 중...', 0.65);
+	throwIfAborted(signal);
+
+	const genRes = await fetch(
+		`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+		{
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				contents: [
+					{
+						parts: [{ text: buildSummaryPrompt(lectureTitle, transcript) }],
+					},
+				],
+			}),
+			signal,
+		},
+	);
+
+	const genJson = (await genRes.json()) as GeminiGenerateResponse;
+	if (!genRes.ok) {
+		throw new Error(
+			genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`,
+		);
+	}
+
+	const text =
+		genJson.candidates?.[0]?.content?.parts
+			?.map((part) => part.text || '')
+			.join('')
+			.trim() || '';
+	if (!text) {
+		throw new Error('Gemini에서 빈 요약 응답을 반환했습니다.');
+	}
+	return text;
+}
+
+async function summarizeTranscriptWithOpenAI(
+	transcript: string,
+	lectureTitle: string,
+	apiKey: string,
+	model: string,
+	onStage: (msg: string, ratio: number) => void,
+	signal?: AbortSignal,
+): Promise<string> {
+	onStage('GPT로 강의 내용 요약 생성 중...', 0.8);
+	throwIfAborted(signal);
+
+	const chatRes = await fetch('https://api.openai.com/v1/chat/completions', {
+		method: 'POST',
+		headers: {
+			Authorization: `Bearer ${apiKey}`,
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify({
+			model,
+			messages: [
+				{
+					role: 'system',
+					content:
+						'당신은 대학 온라인 강의를 학생이 복습하기 좋게 한국어 Markdown 노트로 정리하는 조교입니다.',
+				},
+				{
+					role: 'user',
+					content: buildSummaryPrompt(lectureTitle, transcript),
+				},
+			],
+		}),
+		signal,
+	});
+
+	const chatJson = (await chatRes.json()) as OpenAIChatResponse;
+	if (!chatRes.ok) {
+		throw new Error(
+			chatJson.error?.message || `OpenAI 요약 생성 실패 (${chatRes.status})`,
+		);
+	}
+
+	const summaryText = chatJson.choices?.[0]?.message?.content?.trim() || '';
+	if (!summaryText) {
+		throw new Error('OpenAI에서 빈 요약 응답을 반환했습니다.');
+	}
+
+	return summaryText;
+}
+
+async function callLocalLlm(
+	baseUrl: string,
+	model: string,
+	systemPrompt: string,
+	userPrompt: string,
+	signal?: AbortSignal,
+): Promise<string> {
+	const normalized = normalizeBaseUrl(baseUrl, 'http://localhost:11434');
+	const isOpenAiCompat = normalized.endsWith('/v1');
+
+	if (isOpenAiCompat) {
+		const res = await fetch(`${normalized}/chat/completions`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				model,
+				temperature: 0.3,
+				messages: [
+					{ role: 'system', content: systemPrompt },
+					{ role: 'user', content: userPrompt },
+				],
+			}),
+			signal,
+		});
+		const json = (await res.json()) as OpenAIChatResponse;
+		if (!res.ok) {
+			throw new Error(
+				json.error?.message || `로컬 모델 요청 실패 (${res.status})`,
+			);
+		}
+		const content = json.choices?.[0]?.message?.content?.trim() || '';
+		if (!content) {
+			throw new Error('로컬 모델에서 빈 응답을 반환했습니다.');
+		}
+		return content;
+	}
+
+	const res = await fetch(`${normalized}/api/chat`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({
+			model,
+			stream: false,
+			options: {
+				num_ctx: 16384,
+				temperature: 0.3,
+			},
+			messages: [
+				{ role: 'system', content: systemPrompt },
+				{ role: 'user', content: userPrompt },
+			],
+		}),
+		signal,
+	});
+
+	const json = (await res.json()) as OllamaChatResponse;
+	if (!res.ok) {
+		const errDetail = json.error || `HTTP ${res.status}`;
+		if (res.status === 404 || errDetail.toLowerCase().includes('not found')) {
+			throw new Error(
+				`Ollama에 '${model}' 모델이 없습니다. 터미널에서 'ollama pull ${model}'을 실행해주세요.`,
+			);
+		}
+		throw new Error(`Ollama 요청 실패: ${errDetail}`);
+	}
+
+	const content = json.message?.content?.trim() || '';
+	if (!content) {
+		throw new Error('Ollama에서 빈 응답을 반환했습니다.');
+	}
+	return content;
+}
+
+async function summarizeWithLocalModel(
+	transcript: string,
+	lectureTitle: string,
+	baseUrl: string,
+	model: string,
+	onStage: (msg: string, ratio: number) => void,
+	signal?: AbortSignal,
+): Promise<string> {
+	const systemPrompt =
+		'당신은 대학 온라인 강의를 학생이 복습하기 좋게 한국어 Markdown 노트로 정리하는 조교입니다.';
+
+	if (transcript.length <= 18000) {
+		onStage(`로컬 모델(${model})로 요약 생성 중...`, 0.78);
+		return callLocalLlm(
+			baseUrl,
+			model,
+			systemPrompt,
+			buildSummaryPrompt(lectureTitle, transcript),
+			signal,
+		);
+	}
+
+	const chunks: string[] = [];
+	for (let pos = 0; pos < transcript.length; pos += LOCAL_TRANSCRIPT_CHUNK_CHARS) {
+		chunks.push(transcript.slice(pos, pos + LOCAL_TRANSCRIPT_CHUNK_CHARS));
+	}
+
+	const partials: string[] = [];
+	for (let i = 0; i < chunks.length; i++) {
+		throwIfAborted(signal);
+		const ratio = 0.6 + ((i + 1) / (chunks.length + 1)) * 0.3;
+		onStage(
+			`로컬 모델(${model}) 구간 요약 중 (${i + 1}/${chunks.length})...`,
+			ratio,
+		);
+		const partial = await callLocalLlm(
+			baseUrl,
+			model,
+			systemPrompt,
+			`강의 "${lectureTitle}"의 ${i + 1}/${chunks.length}번째 구간입니다. 빠진 개념 없이 핵심 내용과 용어를 한국어 불릿 포인트로 정리해주세요.\n\n${chunks[i]}`,
+			signal,
+		);
+		partials.push(`[구간 ${i + 1}]\n${partial}`);
+	}
+
+	onStage(`로컬 모델(${model})로 최종 노트 통합 중...`, 0.92);
+	return callLocalLlm(
+		baseUrl,
+		model,
+		systemPrompt,
+		buildSummaryPrompt(lectureTitle, partials.join('\n\n')),
+		signal,
+	);
+}
+
+export async function listLocalModels(
+	rawBaseUrl: string,
+): Promise<LocalModelListDTO> {
+	const baseUrl = normalizeBaseUrl(rawBaseUrl, 'http://localhost:11434');
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), 4000);
+
+	try {
+		if (baseUrl.endsWith('/v1')) {
+			const res = await fetch(`${baseUrl}/models`, {
+				signal: controller.signal,
+			});
+			if (!res.ok) {
+				return {
+					models: [],
+					serverType: 'openai-compat',
+					error: `모델 목록 조회 실패 (${res.status})`,
+				};
+			}
+			const json = (await res.json()) as OpenAIModelsResponse;
+			const models = (json.data || [])
+				.map((m) => m.id || '')
+				.filter(Boolean);
+			return { models, serverType: 'openai-compat' };
+		}
+
+		const ollamaRes = await fetch(`${baseUrl}/api/tags`, {
+			signal: controller.signal,
+		});
+		if (ollamaRes.ok) {
+			const json = (await ollamaRes.json()) as OllamaTagsResponse;
+			const models = (json.models || [])
+				.map((m) => m.name || m.model || '')
+				.filter(Boolean);
+			return { models, serverType: 'ollama' };
+		}
+
+		if (ollamaRes.status === 404) {
+			const v1Res = await fetch(`${baseUrl}/v1/models`, {
+				signal: controller.signal,
+			});
+			if (v1Res.ok) {
+				const json = (await v1Res.json()) as OpenAIModelsResponse;
+				const models = (json.data || [])
+					.map((m) => m.id || '')
+					.filter(Boolean);
+				return { models, serverType: 'openai-compat' };
+			}
+		}
+
+		return {
+			models: [],
+			serverType: 'unknown',
+			error: `로컬 서버 응답 오류 (${ollamaRes.status})`,
+		};
+	} catch (err) {
+		const msg = err instanceof Error ? err.message : String(err);
+		return {
+			models: [],
+			serverType: 'unknown',
+			error: `로컬 서버(${baseUrl})에 연결할 수 없습니다. Ollama 또는 로컬 LLM 서버가 실행 중인지 확인하세요. (${msg})`,
+		};
+	} finally {
+		clearTimeout(timer);
+	}
+}
+
+export function listDownloadedFiles(baseDir: string): SummaryTargetFileDTO[] {
+	if (!baseDir || !fs.existsSync(baseDir)) {
+		return [];
+	}
+
+	const byBaseName = new Map<string, SummaryTargetFileDTO>();
+	const searchDirs = [
+		path.join(baseDir, 'converted_mp3s'),
+		path.join(baseDir, 'downloads'),
+	];
+
+	for (const dir of searchDirs) {
+		if (!fs.existsSync(dir)) continue;
+		const entries = fs.readdirSync(dir, { withFileTypes: true });
+		for (const entry of entries) {
+			if (!entry.isFile()) continue;
+			const ext = path.extname(entry.name).toLowerCase();
+			if (!SUPPORTED_MEDIA_EXTENSIONS.has(ext)) continue;
+
+			const fullPath = path.join(dir, entry.name);
+			const baseName = path.parse(entry.name).name;
+			if (byBaseName.has(baseName)) continue;
+
+			const stats = fs.statSync(fullPath);
+			const expectedSummaryPath = getSummaryOutputPath(fullPath, baseDir);
+			const hasSummary = fs.existsSync(expectedSummaryPath);
+
+			byBaseName.set(baseName, {
+				filePath: fullPath,
+				fileName: entry.name,
+				sizeMB: Number((stats.size / (1024 * 1024)).toFixed(2)),
+				hasSummary,
+				summaryPath: hasSummary ? expectedSummaryPath : undefined,
+			});
+		}
+	}
+
+	return Array.from(byBaseName.values()).sort((a, b) =>
+		a.fileName.localeCompare(b.fileName, 'ko'),
+	);
+}
+
+export async function summarizeLectures(
+	filePaths: string[],
+	options: SummaryRequestOptions,
+	onProgress?: (progress: SummaryProgressDTO) => void,
+	signal?: AbortSignal,
+): Promise<SummaryResultDTO[]> {
+	const results: SummaryResultDTO[] = [];
+	const total = filePaths.length;
+	const defaultModel =
+		options.provider === 'gemini'
+			? 'gemini-2.5-flash'
+			: options.provider === 'openai'
+				? 'gpt-4o-mini'
+				: 'gemma3:4b';
+	const model = options.model?.trim() || defaultModel;
+	const apiKey = options.apiKey?.trim() || '';
+
+	for (let i = 0; i < total; i++) {
+		if (signal?.aborted) {
+			break;
+		}
+
+		const filePath = filePaths[i];
+		const fileName = path.basename(filePath);
+		const ext = path.extname(filePath).toLowerCase();
+		const lectureTitle = path.parse(filePath).name;
+		const summaryPath = getSummaryOutputPath(filePath, options.outputDir);
+		const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'klas-summary-'));
+
+		const emit = (status: string, fileRatio: number) => {
+			if (!onProgress) return;
+			const overall = Math.min(
+				100,
+				Math.round(((i + fileRatio) / Math.max(1, total)) * 100),
+			);
+			onProgress({
+				status,
+				progress: overall,
+				currentIndex: i + 1,
+				totalCount: total,
+				fileName,
+			});
+		};
+
+		try {
+			if (!fs.existsSync(filePath)) {
+				throw new Error('파일을 찾을 수 없습니다.');
+			}
+
+			let summaryMarkdown = '';
+
+			if (SUPPORTED_TEXT_EXTENSIONS.has(ext)) {
+				emit(`[${i + 1}/${total}] 텍스트 파일 읽는 중: ${fileName}`, 0.2);
+				const transcript = readTranscriptFile(filePath);
+				if (!transcript) {
+					throw new Error('텍스트 파일 내용이 비어 있습니다.');
+				}
+
+				if (options.provider === 'gemini') {
+					summaryMarkdown = await summarizeTextWithGemini(
+						transcript,
+						lectureTitle,
+						apiKey,
+						model,
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					);
+				} else if (options.provider === 'openai') {
+					summaryMarkdown = await summarizeTranscriptWithOpenAI(
+						transcript,
+						lectureTitle,
+						apiKey,
+						model,
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					);
+				} else {
+					summaryMarkdown = await summarizeWithLocalModel(
+						transcript,
+						lectureTitle,
+						options.localBaseUrl || 'http://localhost:11434',
+						model,
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					);
+				}
+			} else {
+				emit(`[${i + 1}/${total}] 오디오 추출 중: ${fileName}`, 0.1);
+				const speechAudioPath = await extractSpeechAudio(
+					filePath,
+					tempDir,
+					signal,
+				);
+
+				if (options.provider === 'gemini') {
+					summaryMarkdown = await summarizeWithGemini(
+						speechAudioPath,
+						lectureTitle,
+						apiKey,
+						model,
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					);
+				} else if (options.provider === 'openai') {
+					const transcript = await transcribeWithOpenAIEndpoint(
+						'https://api.openai.com/v1/audio/transcriptions',
+						apiKey,
+						speechAudioPath,
+						tempDir,
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					);
+					summaryMarkdown = await summarizeTranscriptWithOpenAI(
+						transcript,
+						lectureTitle,
+						apiKey,
+						model,
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					);
+				} else {
+					const transcript = await transcribeLocally(
+						speechAudioPath,
+						tempDir,
+						options,
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					);
+					summaryMarkdown = await summarizeWithLocalModel(
+						transcript,
+						lectureTitle,
+						options.localBaseUrl || 'http://localhost:11434',
+						model,
+						(msg, ratio) => emit(`[${i + 1}/${total}] ${msg}`, ratio),
+						signal,
+					);
+				}
+			}
+
+			fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
+			fs.writeFileSync(summaryPath, summaryMarkdown, 'utf-8');
+			emit(`[${i + 1}/${total}] 요약 저장 완료: ${path.basename(summaryPath)}`, 1);
+
+			results.push({
+				filePath,
+				fileName,
+				summaryPath,
+				summaryMarkdown,
+				provider: options.provider,
+				model,
+				success: true,
+			});
+		} catch (err) {
+			const errorMsg = err instanceof Error ? err.message : String(err);
+			if (signal?.aborted || errorMsg === 'Aborted') {
+				results.push({
+					filePath,
+					fileName,
+					summaryPath,
+					summaryMarkdown: '',
+					provider: options.provider,
+					model,
+					success: false,
+					error: '사용자에 의해 요약이 취소되었습니다.',
+				});
+				break;
+			}
+			emit(`[${i + 1}/${total}] 요약 실패: ${fileName}`, 1);
+			results.push({
+				filePath,
+				fileName,
+				summaryPath,
+				summaryMarkdown: '',
+				provider: options.provider,
+				model,
+				success: false,
+				error: errorMsg,
+			});
+		} finally {
+			fs.rmSync(tempDir, { recursive: true, force: true });
+		}
+	}
+
+	return results;
+}

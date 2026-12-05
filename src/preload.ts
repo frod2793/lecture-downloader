@@ -2,6 +2,7 @@
 // https://www.electronjs.org/docs/latest/tutorial/process-model#preload-scripts
 
 import { contextBridge, ipcRenderer } from 'electron';
+import { SummaryProgressDTO, SummaryRequestOptions } from './models/SummaryDTO';
 
 contextBridge.exposeInMainWorld('bridge', {
 	getOnlineClassList: (id: string, pw: string) =>
@@ -23,4 +24,23 @@ contextBridge.exposeInMainWorld('bridge', {
 		return () => ipcRenderer.removeListener('download-progress', listener);
 	},
 	cancelDownload: () => ipcRenderer.invoke('cancel-download'),
+	selectLectureFiles: () => ipcRenderer.invoke('select-lecture-files'),
+	listDownloadedFiles: (baseDir: string) =>
+		ipcRenderer.invoke('list-downloaded-files', baseDir),
+	summarizeLectures: (filePaths: string[], options: SummaryRequestOptions) =>
+		ipcRenderer.invoke('summarize-lectures', filePaths, options),
+	onSummaryProgress: (callback: (progress: SummaryProgressDTO) => void) =>
+	{
+		const listener = (_event: any, progress: SummaryProgressDTO) =>
+			callback(progress);
+		ipcRenderer.on('summary-progress', listener);
+		return () => ipcRenderer.removeListener('summary-progress', listener);
+	},
+	cancelSummary: () => ipcRenderer.invoke('cancel-summary'),
+	readSummaryFile: (filePath: string) =>
+		ipcRenderer.invoke('read-summary-file', filePath),
+	openPath: (targetPath: string) => ipcRenderer.invoke('open-path', targetPath),
+	listLocalModels: (baseUrl: string) =>
+		ipcRenderer.invoke('list-local-models', baseUrl),
+	selectWhisperModel: () => ipcRenderer.invoke('select-whisper-model'),
 });
