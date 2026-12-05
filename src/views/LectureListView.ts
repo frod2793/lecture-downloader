@@ -32,17 +32,19 @@ export class LectureListView {
         onDownloadClick: () => void
     ) {
         this.container.innerHTML = `
-            <div class="lecture-header">
-                <h3>${this.escapeHtml(subjectName)}</h3>
-                <div class="lecture-actions">
-                    <button id="select-all-btn" class="btn btn-secondary small">전체 선택</button>
-                    <button id="select-none-btn" class="btn btn-secondary small">선택 해제</button>
-                    <button id="start-download-btn" class="btn btn-primary small" ${viewModel.getSelectionCount() === 0 ? 'disabled' : ''}>
-                        ${viewModel.getSelectionCount()}개 다운로드
-                    </button>
+            <div class="card lecture-list-card">
+                <div class="lecture-header">
+                    <h3>${this.escapeHtml(subjectName)}</h3>
+                    <div class="lecture-actions">
+                        <button id="select-all-btn" class="btn btn-secondary small">전체 선택</button>
+                        <button id="select-none-btn" class="btn btn-secondary small">선택 해제</button>
+                        <button id="start-download-btn" class="btn btn-primary small" ${viewModel.getSelectionCount() === 0 ? 'disabled' : ''}>
+                            ${viewModel.getSelectionCount()}개 다운로드
+                        </button>
+                    </div>
                 </div>
+                <div id="lecture-items-container"></div>
             </div>
-            <div id="lecture-items-container"></div>
         `;
 
         const itemsContainer = this.container.querySelector('#lecture-items-container') as HTMLElement;
@@ -123,8 +125,7 @@ export class LectureListView {
     }
 
     public showMessage(message: string, type: 'error' | 'info' = 'info') {
-        const color = type === 'error' ? 'var(--error-color)' : 'var(--text-color)';
-        this.container.innerHTML = `<p style="color: ${color}; padding: 1rem; text-align: center;">${this.escapeHtml(message)}</p>`;
+        this.container.innerHTML = `<div class="message ${type}">${this.escapeHtml(message)}</div>`;
     }
 
     public showLoading() {

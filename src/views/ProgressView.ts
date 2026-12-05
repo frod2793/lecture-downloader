@@ -27,7 +27,7 @@ export class ProgressView {
                 <div class="progress-item-header">
                     <span class="progress-item-name">${fileName}</span>
                     <div style="display:flex; gap: 0.5rem; align-items:center;">
-                        <span class="progress-item-eta" style="font-size: 0.65rem; color: var(--text-muted);"></span>
+                        <span class="progress-item-eta"></span>
                         <span class="progress-item-percent">0%</span>
                     </div>
                 </div>

@@ -1,15 +1,51 @@
 <!doctype html>
-<html>
+<html lang="ko">
 	<head>
 		<meta charset="UTF-8" />
+		<title>온라인 강의 다운로더</title>
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap"
+		/>
 	</head>
 	<body>
 		<div class="container">
 			<header class="header">
-				<p>온라인 강의 다운로더</p>
+				<div class="header-badge" aria-hidden="true">
+					<svg
+						class="pixel-emblem"
+						viewBox="0 0 16 16"
+						width="48"
+						height="48"
+						shape-rendering="crispEdges"
+					>
+						<rect x="2" y="1" width="12" height="14" fill="#181425" />
+						<rect x="3" y="2" width="10" height="12" fill="#4b69ff" />
+						<rect x="4" y="2" width="8" height="4" fill="#fffaf0" />
+						<rect x="9" y="3" width="2" height="2" fill="#181425" />
+						<rect x="4" y="8" width="8" height="5" fill="#fffaf0" />
+						<rect x="5" y="9" width="6" height="1" fill="#f4b41b" />
+						<rect x="5" y="11" width="4" height="1" fill="#38b764" />
+					</svg>
+				</div>
+				<h1>KLAS DOWNLOADER</h1>
+				<p>온라인 강의 다운로더 · 16-BIT EDITION</p>
 			</header>
 
-			<main class="card">
+			<main class="card window-card">
+				<div class="window-titlebar" aria-hidden="true">
+					<span class="window-title">KLAS_LOGIN.EXE</span>
+					<span class="window-dots">
+						<span class="dot dot-gold"></span>
+						<span class="dot dot-green"></span>
+						<span class="dot dot-red"></span>
+					</span>
+				</div>
+
 				<div class="form-group">
 					<label for="username">학번 (ID)</label>
 					<input
@@ -32,16 +68,28 @@
 						<input type="checkbox" id="save-login" />
 						<span>로그인 정보 저장</span>
 					</label>
-					<label class="checkbox-label" style="margin-left: 1rem;">
+					<label class="checkbox-label">
 						<input type="checkbox" id="convert-mp3" checked />
 						<span>MP3 변환 수행</span>
 					</label>
 				</div>
 
-
 				<div class="actions">
 					<button id="select-dir-btn" class="btn btn-secondary">
-						📂 폴더 선택
+						<svg
+							class="pixel-icon"
+							viewBox="0 0 16 16"
+							width="16"
+							height="16"
+							shape-rendering="crispEdges"
+							aria-hidden="true"
+						>
+							<rect x="1" y="3" width="6" height="2" fill="#f4b41b" />
+							<rect x="1" y="5" width="14" height="8" fill="#f4b41b" />
+							<rect x="2" y="6" width="12" height="6" fill="#ffd666" />
+							<rect x="1" y="4" width="14" height="1" fill="#181425" />
+						</svg>
+						<span>폴더 선택</span>
 					</button>
 					<span id="selected-dir-path" class="path-display"
 						>선택된 폴더 없음</span
@@ -55,9 +103,16 @@
 
 			<div
 				id="progress-container"
-				class="card progress-card"
+				class="card window-card progress-card"
 				style="display: none"
 			>
+				<div class="window-titlebar" aria-hidden="true">
+					<span class="window-title">DOWNLOAD_TASK.EXE</span>
+					<span class="window-dots">
+						<span class="dot dot-gold"></span>
+						<span class="dot dot-green"></span>
+					</span>
+				</div>
 				<div class="progress-header">
 					<span id="progress-status">준비 중...</span>
 					<span id="progress-percent">0%</span>
@@ -69,7 +124,10 @@
 						max="100"
 					></progress>
 				</div>
-				<div id="individual-progress-list" class="individual-progress-list"></div>
+				<div
+					id="individual-progress-list"
+					class="individual-progress-list"
+				></div>
 				<button id="stop-btn" class="btn btn-danger small">중지</button>
 			</div>
 
@@ -77,13 +135,57 @@
 
 			<div id="debug-log-section" class="card log-card">
 				<div class="log-header">
-					<span>🛠️ 디버그 로그</span>
+					<span class="log-title">
+						<svg
+							class="pixel-icon"
+							viewBox="0 0 16 16"
+							width="16"
+							height="16"
+							shape-rendering="crispEdges"
+							aria-hidden="true"
+						>
+							<rect x="1" y="2" width="14" height="12" fill="#181425" />
+							<rect x="2" y="3" width="12" height="10" fill="#262942" />
+							<rect x="4" y="5" width="2" height="2" fill="#5fcde4" />
+							<rect x="6" y="7" width="2" height="2" fill="#5fcde4" />
+							<rect x="4" y="9" width="2" height="2" fill="#5fcde4" />
+							<rect x="9" y="9" width="4" height="2" fill="#38b764" />
+						</svg>
+						<span>디버그 로그</span>
+					</span>
 					<div class="log-actions">
 						<button id="copy-logs-btn" class="btn btn-secondary small">
-							📋 복사
+							<svg
+								class="pixel-icon"
+								viewBox="0 0 16 16"
+								width="14"
+								height="14"
+								shape-rendering="crispEdges"
+								aria-hidden="true"
+							>
+								<rect x="5" y="2" width="8" height="10" fill="#cbbca0" />
+								<rect x="3" y="4" width="8" height="10" fill="#fffaf0" />
+								<rect x="5" y="6" width="4" height="1" fill="#181425" />
+								<rect x="5" y="8" width="4" height="1" fill="#181425" />
+							</svg>
+							<span>복사</span>
 						</button>
 						<button id="clear-logs-btn" class="btn btn-secondary small">
-							🧹 초기화
+							<svg
+								class="pixel-icon"
+								viewBox="0 0 16 16"
+								width="14"
+								height="14"
+								shape-rendering="crispEdges"
+								aria-hidden="true"
+							>
+								<rect x="3" y="4" width="10" height="2" fill="#181425" />
+								<rect x="6" y="2" width="4" height="2" fill="#181425" />
+								<rect x="4" y="6" width="8" height="8" fill="#e43b44" />
+								<rect x="6" y="8" width="1" height="4" fill="#fffaf0" />
+								<rect x="9" y="8" width="1" height="4" fill="#fffaf0" />
+							</svg>
+							<span>초기화</span>
 						</button>
 					</div>
 				</div>

@@ -1,7 +1,7 @@
 {
 	"name": "online-class-downloader",
 	"productName": "online-class-downloader",
-	"version": "1.0.2",
+	"version": "1.1.0",
 	"description": "My Electron application description",
 	"main": ".vite/build/main.js",
 	"scripts": {
@@ -19,6 +19,26 @@
 		"appId": "com.daunload.online-class-downloader",
 		"productName": "online-class-downloader",
 		"asar": true,
+		"files": [
+			"**/*",
+			"!out{,/**/*}",
+			"!assets{,/**/*}",
+			"!docs{,/**/*}",
+			"!bin{,/**/*}",
+			"!lecture-downloader-debug.txt"
+		],
+		"mac": {
+			"target": [
+				"dmg",
+				"zip"
+			]
+		},
+		"win": {
+			"target": [
+				"nsis",
+				"zip"
+			]
+		},
 		"asarUnpack": [
 			"node_modules/@ffmpeg-installer/**",
 			"node_modules/@ffprobe-installer/**"
