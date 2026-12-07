@@ -5,6 +5,7 @@
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
 - **릴리스 다운로드**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
 - **버그 제보 / 문의**: [tmdwhd0344@naver.com](mailto:tmdwhd0344@naver.com)
+- **개발자 후원**: `KB국민은행` `46190101163601`
 
 <p align="center">
   <img src="./assets/screenshots/01-login-setup.png" alt="KLAS Downloader 16-Bit Pixel Art UI" width="540" />
@@ -195,6 +196,14 @@ lecture-downloader/
 - 📝 다운로드한 강의 자료의 저작권을 존중하세요.
 - 🔴 **Google Chrome 브라우저**가 설치되어 있지 않으면 강의 조회 및 다운로드가 동작하지 않습니다.
 - 🔒 `로그인 정보 저장` / `API 키 저장`은 로컬 `localStorage`에 Base64 인코딩 형태로 저장하므로 공용 PC에서는 비활성화하는 것을 권장합니다.
+
+---
+
+## ☕ 후원하기
+
+이 프로젝트가 도움이 되셨다면 커피 한 잔으로 개발을 응원해 주세요!
+
+- **후원 계좌**: `KB국민은행` **`46190101163601`**
 
 ---
 
