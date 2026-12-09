@@ -49,6 +49,8 @@ contextBridge.exposeInMainWorld('bridge', {
 	openPath: (targetPath: string) => ipcRenderer.invoke('open-path', targetPath),
 	listLocalModels: (baseUrl: string) =>
 		ipcRenderer.invoke('list-local-models', baseUrl),
+	listGeminiModels: (apiKey: string) =>
+		ipcRenderer.invoke('list-gemini-models', apiKey),
 	getLocalRuntimeStatus: () =>
 		ipcRenderer.invoke('get-local-runtime-status'),
 	ensureDefaultLocalModels: () =>

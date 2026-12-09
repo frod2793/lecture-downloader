@@ -29,8 +29,12 @@ export const EXTERNAL_LOCAL_MODELS: SummaryModelOption[] = [
 
 export const SUMMARY_MODELS: Record<SummaryProvider, SummaryModelOption[]> = {
 	gemini: [
-		{ value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (권장)' },
-		{ value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (고품질)' },
+		{ value: 'gemini-3.5-flash', label: 'gemini-3.5-flash (권장 · 최신)' },
+		{ value: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (고속·경량)' },
+		{ value: 'gemini-3.8-flash', label: 'gemini-3.8-flash (최신 Flash)' },
+		{ value: 'gemini-3.5-pro', label: 'gemini-3.5-pro (고품질)' },
+		{ value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (구형 · 기존 키)' },
+		{ value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (구형 · 기존 키)' },
 	],
 	openai: [
 		{ value: 'gpt-4o-mini', label: 'whisper-1 + gpt-4o-mini (권장)' },

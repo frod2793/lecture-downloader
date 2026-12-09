@@ -29,6 +29,7 @@ import {
 import {
 	downloadWhisperModel,
 	listDownloadedFiles,
+	listGeminiModels,
 	listLocalModels,
 	pullOllamaModel,
 	summarizeLectures,
@@ -90,6 +91,7 @@ export default class BridgeHandler
             'read-summary-file',
             'open-path',
             'list-local-models',
+            'list-gemini-models',
             'get-local-runtime-status',
             'ensure-default-local-models',
             'download-embedded-llm',
@@ -309,6 +311,11 @@ export default class BridgeHandler
         ipcMain.handle('list-local-models', (_, baseUrl: string) =>
         {
             return listLocalModels(baseUrl);
+        });
+
+        ipcMain.handle('list-gemini-models', (_, apiKey: string) =>
+        {
+            return listGeminiModels(apiKey);
         });
 
         ipcMain.handle('get-local-runtime-status', () =>

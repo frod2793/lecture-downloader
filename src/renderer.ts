@@ -87,6 +87,9 @@ declare global {
 			readSummaryFile: (filePath: string) => Promise<string>;
 			openPath: (targetPath: string) => Promise<string>;
 			listLocalModels: (baseUrl: string) => Promise<LocalModelListDTO>;
+			listGeminiModels: (
+				apiKey: string,
+			) => Promise<{ models: string[]; error?: string }>;
 			getLocalRuntimeStatus: () => Promise<LocalRuntimeStatusDTO>;
 			ensureDefaultLocalModels: () => Promise<ModelDownloadResultDTO>;
 			downloadEmbeddedLlm: (
@@ -501,9 +504,8 @@ class App {
 		const sttMode = this.elements.localSttMode.value as LocalSttMode;
 
 		this.elements.localSummarySettings.style.display = isLocal ? 'block' : 'none';
-		this.elements.refreshLocalModelsBtn.style.display = isExternalLocal
-			? 'inline-flex'
-			: 'none';
+		this.elements.refreshLocalModelsBtn.style.display =
+			isExternalLocal || provider === 'gemini' ? 'inline-flex' : 'none';
 		this.elements.externalOllamaControls.style.display = isExternalLocal
 			? 'block'
 			: 'none';
@@ -707,24 +709,48 @@ class App {
 		};
 
 		this.elements.refreshLocalModelsBtn.onclick = async () => {
-			const baseUrl = this.elements.localLlmUrl.value;
+			const provider = this.elements.summaryProvider.value as SummaryProvider;
 			this.elements.refreshLocalModelsBtn.disabled = true;
 			this.elements.refreshLocalModelsBtn.textContent = '조회 중...';
 			try {
+				if (provider === 'gemini') {
+					const apiKey = this.elements.summaryApiKey.value.trim();
+					if (!apiKey) {
+						alert('지원 모델을 조회하려면 먼저 Gemini API 키를 입력해주세요.');
+						return;
+					}
+					const res = await window.bridge.listGeminiModels(apiKey);
+					if (res.error) {
+						this.logView.addLog(`[Gemini] ${res.error}`, 'error');
+						alert(res.error);
+						return;
+					}
+					const preferred = res.models.includes('gemini-3.5-flash')
+						? 'gemini-3.5-flash'
+						: res.models[0];
+					this.populateSummaryModels('gemini', preferred, res.models);
+					this.logView.addLog(
+						`[Gemini] 사용 가능 모델 ${res.models.length}개 조회됨`,
+						'info',
+					);
+					return;
+				}
+
+				const baseUrl = this.elements.localLlmUrl.value;
 				const res = await window.bridge.listLocalModels(baseUrl);
 				if (res.error) {
 					this.logView.addLog(`[로컬 모델] ${res.error}`, 'error');
 					alert(res.error);
 					return;
 				}
-				this.populateSummaryModels('local', res.models[0], res.models);
+				this.populateSummaryModels('local', res.models[0], res.models, 'external');
 				this.logView.addLog(
 					`[로컬 모델] ${res.serverType}에서 모델 ${res.models.length}개 조회됨`,
 					'info',
 				);
 			} finally {
 				this.elements.refreshLocalModelsBtn.disabled = false;
-				this.elements.refreshLocalModelsBtn.textContent = '모델 조회';
+				this.elements.refreshLocalModelsBtn.textContent = '조회';
 			}
 		};
 

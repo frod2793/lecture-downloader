@@ -1,6 +1,6 @@
 # 🎓 온라인 강의 다운로더 (online-class-downloader)
 
-광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(기본 내장 로컬 모델 · Gemini · OpenAI)** 과 **인앱 자동 업데이트**까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.6.1`)
+광운대학교 KLAS([https://klas.kw.ac.kr](https://klas.kw.ac.kr)) 온라인 강의를 선택하여 다운로드하고, MP3 변환 및 **AI 강의 내용 요약(기본 내장 로컬 모델 · Gemini · OpenAI)** 과 **인앱 자동 업데이트**까지 한 번에 처리하는 **16-bit 픽셀 아트 테마**의 Electron 데스크톱 애플리케이션입니다. (`v1.6.2`)
 
 - **저장소**: [https://github.com/frod2793/lecture-downloader](https://github.com/frod2793/lecture-downloader)
 - **릴리스 다운로드**: [GitHub Releases](https://github.com/frod2793/lecture-downloader/releases)
@@ -83,7 +83,7 @@
 
 `AI 강의 요약` 탭(`AI_SUMMARY.EXE`)에서 클라우드 AI로 강의를 빠르게 요약할 수 있습니다.
 
-1. **AI 엔진**(`Google Gemini (무료 API 키 · 권장)` 또는 `OpenAI (Whisper + GPT)`)과 **요약 모델**을 선택하고 **API 키**를 입력합니다. (`무료 API 키 발급 열기` 버튼으로 Google AI Studio에서 구글 로그인만으로 바로 발급 가능, `API 키 저장` 체크 가능)
+1. **AI 엔진**(`Google Gemini (무료 API 키)` 또는 `OpenAI (Whisper + GPT)`)과 **요약 모델**(`gemini-3.5-flash` 등)을 선택하고 **API 키**를 입력합니다. (`무료 API 키 발급 열기`로 Google AI Studio에서 바로 발급 가능, Gemini 선택 시 **`조회`** 버튼으로 내 키가 지원하는 모델 목록 실시간 조회 가능)
 2. `다운로드 폴더 불러오기` 또는 `파일 선택`으로 요약할 강의를 고른 뒤 `선택한 강의 요약 시작`을 클릭합니다.
 3. 실시간 진행률과 함께 한국어 Markdown 학습 노트가 생성되며, 필요 시 `요약 중지`로 중단할 수 있습니다.
 
@@ -111,7 +111,7 @@
 | AI 엔진 | 대표 모델 | API 키 | 처리 방식 | 추천 용도 |
 | :--- | :--- | :---: | :--- | :--- |
 | **로컬 모델 (기본 내장)** | `Qwen2.5 1.5B/3B`, `Gemma 3 1B/4B/12B` | 불필요 | 앱 내장 `llama.cpp` + `whisper.cpp` (첫 실행 자동 설치) | 별도 설정 없는 완전 무료·오프라인 요약 (권장) |
-| **Google Gemini** | `gemini-2.5-flash`, `gemini-2.5-pro` | 필요 (무료 발급) | 앱 내 Gemini Files API 호출 | 구글 로그인만으로 무료 키 발급·대용량 고속 요약 |
+| **Google Gemini** | `gemini-3.5-flash`, `gemini-3.5-pro`, `gemini-3.8-flash` | 필요 (무료 발급) | 앱 내 Gemini Files API 호출 (`조회`로 실시간 모델 확인) | 구글 로그인만으로 무료 키 발급·대용량 고속 요약 |
 | **OpenAI** | `whisper-1` + `gpt-4o-mini` / `gpt-4o` | 필요 | 20MB 단위 분할 전사 후 GPT 요약 | 안정적인 클라우드 음성 전사 + 정밀 요약 |
 | **외부 로컬 서버** | Ollama (`gemma3:4b` 등) · LM Studio | 불필요* | 외부 로컬 서버 HTTP 연동 (`고급 설정`) | 이미 Ollama 등을 운영 중인 고급 사용자 |
 

@@ -102,7 +102,7 @@ jobs:
             - **간소화된 2단 탭 & 접이식 UI**: `강의 다운로드` / `AI 강의 요약` 탭 전환, `고급 설정` 아코디언, 접이식 `디버그 로그` 바
             - **AI 강의 내용 요약 (`AI_SUMMARY.EXE`)**:
               - **기본 내장 로컬 AI 모델 (권장 · 무료/오프라인)**: `llama.cpp` + `whisper.cpp` 런타임 내장, 첫 실행 시 `Qwen2.5 1.5B` + `Whisper base` 자동 설치(API 키/Ollama 불필요) 및 `Gemma 3 1B/4B/12B` · `Qwen2.5 3B` 선택 지원
-              - **Google Gemini** (`무료 API 키 발급 열기` 1클릭 Google AI Studio 연동, `gemini-2.5-flash` / `gemini-2.5-pro`)
+              - **Google Gemini** (`무료 API 키 발급 열기` 1클릭 Google AI Studio 연동, `gemini-3.5-flash` / `gemini-3.5-pro` / `gemini-3.8-flash` 및 API 키별 지원 모델 실시간 `조회`)
               - **OpenAI** (`whisper-1` + `gpt-4o-mini`, `gpt-4o`) 자동 분할 전사 및 요약
               - **외부 로컬 서버** (고급 설정에서 Ollama `gemma3:4b`, `qwen2.5:7b` / LM Studio 연동 가능)
               - **다운로드 후 AI 요약** 자동 실행 옵션 및 `<폴더>/summaries/` Markdown 노트 저장

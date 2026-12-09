@@ -44,8 +44,16 @@ interface GeminiFileResource {
 interface GeminiGenerateResponse {
 	candidates?: Array<{
 		content?: {
-			parts?: Array<{ text?: string }>;
+			parts?: Array<{ text?: string; thought?: boolean }>;
 		};
+	}>;
+	error?: { message?: string };
+}
+
+interface GeminiModelsResponse {
+	models?: Array<{
+		name?: string;
+		supportedGenerationMethods?: string[];
 	}>;
 	error?: { message?: string };
 }
@@ -923,14 +931,22 @@ async function summarizeWithGemini(
 
 		const genJson = (await genRes.json()) as GeminiGenerateResponse;
 		if (!genRes.ok) {
+			const legacyHint =
+				model.includes('2.5') ||
+				genRes.status === 404 ||
+				genRes.status === 400 ||
+				genRes.status === 403
+					? ' (신규 Gemini API 키는 2.5 모델을 지원하지 않을 수 있습니다. gemini-3.5-flash 등 최신 모델을 선택하거나 [조회] 버튼으로 지원 모델을 확인하세요.)'
+					: '';
 			throw new Error(
-				genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`,
+				`${genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`}${legacyHint}`,
 			);
 		}
 
 		const text =
 			genJson.candidates?.[0]?.content?.parts
-				?.map((part) => part.text || '')
+				?.filter((part) => !part.thought)
+				.map((part) => part.text || '')
 				.join('')
 				.trim() || '';
 
@@ -978,14 +994,22 @@ async function summarizeTextWithGemini(
 
 	const genJson = (await genRes.json()) as GeminiGenerateResponse;
 	if (!genRes.ok) {
+		const legacyHint =
+			model.includes('2.5') ||
+			genRes.status === 404 ||
+			genRes.status === 400 ||
+			genRes.status === 403
+				? ' (신규 Gemini API 키는 2.5 모델을 지원하지 않을 수 있습니다. gemini-3.5-flash 등 최신 모델을 선택하거나 [조회] 버튼으로 지원 모델을 확인하세요.)'
+				: '';
 		throw new Error(
-			genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`,
+			`${genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`}${legacyHint}`,
 		);
 	}
 
 	const text =
 		genJson.candidates?.[0]?.content?.parts
-			?.map((part) => part.text || '')
+			?.filter((part) => !part.thought)
+			.map((part) => part.text || '')
 			.join('')
 			.trim() || '';
 	if (!text) {
@@ -1524,6 +1548,71 @@ export function listDownloadedFiles(baseDir: string): SummaryTargetFileDTO[] {
 	);
 }
 
+export async function listGeminiModels(
+	rawApiKey: string,
+): Promise<{ models: string[]; error?: string }> {
+	const apiKey = rawApiKey.trim();
+	if (!apiKey) {
+		return {
+			models: [],
+			error: '지원 모델을 조회하려면 먼저 Gemini API 키를 입력해주세요.',
+		};
+	}
+
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), 8000);
+
+	try {
+		const res = await fetch(
+			`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`,
+			{ signal: controller.signal },
+		);
+		const json = (await res.json()) as GeminiModelsResponse;
+		if (!res.ok) {
+			return {
+				models: [],
+				error:
+					json.error?.message ||
+					`Gemini 모델 목록 조회 실패 (HTTP ${res.status})`,
+			};
+		}
+
+		const models = (json.models || [])
+			.filter(
+				(m) =>
+					m.name?.startsWith('models/gemini-') &&
+					Array.isArray(m.supportedGenerationMethods) &&
+					m.supportedGenerationMethods.includes('generateContent') &&
+					!/embedding|aqa|imagen|veo/i.test(m.name),
+			)
+			.map((m) => (m.name || '').replace(/^models\//, ''))
+			.filter(Boolean)
+			.sort((a, b) => {
+				const score = (id: string): number => {
+					if (id === 'gemini-3.5-flash') return 1000;
+					if (id.startsWith('gemini-3.8')) return 900;
+					if (id.startsWith('gemini-3.5')) return 800;
+					if (id.startsWith('gemini-3')) return 700;
+					if (id.startsWith('gemini-4')) return 650;
+					if (id.startsWith('gemini-2.5')) return 300;
+					return 100;
+				};
+				const diff = score(b) - score(a);
+				return diff !== 0 ? diff : a.localeCompare(b);
+			});
+
+		return { models };
+	} catch (err) {
+		const msg = err instanceof Error ? err.message : String(err);
+		return {
+			models: [],
+			error: `Gemini 모델 목록 조회 중 오류: ${msg}`,
+		};
+	} finally {
+		clearTimeout(timer);
+	}
+}
+
 export async function summarizeLectures(
 	filePaths: string[],
 	options: SummaryRequestOptions,
@@ -1534,7 +1623,7 @@ export async function summarizeLectures(
 	const total = filePaths.length;
 	const defaultModel =
 		options.provider === 'gemini'
-			? 'gemini-2.5-flash'
+			? 'gemini-3.5-flash'
 			: options.provider === 'openai'
 				? 'gpt-4o-mini'
 				: options.localBackend === 'external'
