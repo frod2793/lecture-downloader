@@ -29,9 +29,9 @@ export const EXTERNAL_LOCAL_MODELS: SummaryModelOption[] = [
 
 export const SUMMARY_MODELS: Record<SummaryProvider, SummaryModelOption[]> = {
 	gemini: [
-		{ value: 'gemini-3.5-flash', label: 'gemini-3.5-flash (권장 · 최신)' },
-		{ value: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (고속·경량)' },
-		{ value: 'gemini-3.8-flash', label: 'gemini-3.8-flash (최신 Flash)' },
+		{ value: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (권장 · 신규 키)' },
+		{ value: 'gemini-3.5-flash', label: 'gemini-3.5-flash (최신 Flash)' },
+		{ value: 'gemini-3.8-flash', label: 'gemini-3.8-flash (고성능 Flash)' },
 		{ value: 'gemini-3.5-pro', label: 'gemini-3.5-pro (고품질)' },
 		{ value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (구형 · 기존 키)' },
 		{ value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (구형 · 기존 키)' },
@@ -172,11 +172,19 @@ export class SummaryViewModel {
 			const valid = EMBEDDED_LOCAL_MODELS.some((m) => m.value === saved);
 			return valid && saved ? saved : EMBEDDED_LOCAL_MODELS[0].value;
 		}
-		const key =
-			provider === 'gemini'
-				? SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI
-				: SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI;
-		return localStorage.getItem(key) || SUMMARY_MODELS[provider][0].value;
+		if (provider === 'gemini') {
+			const saved = localStorage.getItem(
+				SummaryViewModel.STORAGE_KEYS.MODEL_GEMINI,
+			);
+			if (!saved || saved === 'gemini-2.5-flash' || saved === 'gemini-2.5-pro') {
+				return SUMMARY_MODELS.gemini[0].value;
+			}
+			return saved;
+		}
+		return (
+			localStorage.getItem(SummaryViewModel.STORAGE_KEYS.MODEL_OPENAI) ||
+			SUMMARY_MODELS.openai[0].value
+		);
 	}
 
 	public getSavedApiKey(provider: 'gemini' | 'openai'): string {

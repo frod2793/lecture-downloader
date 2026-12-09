@@ -809,6 +809,76 @@ async function transcribeLocally(
 	);
 }
 
+function extractSuggestedGeminiModel(errorMessage: string): string | null {
+	const match = errorMessage.match(/use\s+models\/([a-z0-9.-]+)/i);
+	if (match?.[1]) {
+		return match[1];
+	}
+	if (/no longer available|deprecated/i.test(errorMessage)) {
+		return 'gemini-3.5-flash-lite';
+	}
+	return null;
+}
+
+async function callGeminiGenerateContent(
+	apiKey: string,
+	model: string,
+	parts: Array<Record<string, unknown>>,
+	signal?: AbortSignal,
+	onFallback?: (nextModel: string) => void,
+): Promise<string> {
+	let currentModel = model;
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const genRes = await fetch(
+			`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(currentModel)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+			{
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					contents: [{ parts }],
+				}),
+				signal,
+			},
+		);
+
+		const genJson = (await genRes.json()) as GeminiGenerateResponse;
+		if (!genRes.ok) {
+			const errMsg =
+				genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`;
+			if (attempt === 0) {
+				const suggested = extractSuggestedGeminiModel(errMsg);
+				if (suggested && suggested !== currentModel) {
+					currentModel = suggested;
+					if (onFallback) onFallback(currentModel);
+					continue;
+				}
+			}
+			const legacyHint =
+				currentModel.includes('2.5') ||
+				genRes.status === 404 ||
+				genRes.status === 400 ||
+				genRes.status === 403
+					? ' (신규 Gemini API 키는 2.5 모델을 지원하지 않을 수 있습니다. gemini-3.5-flash-lite 등 최신 모델을 선택하거나 [조회] 버튼으로 지원 모델을 확인하세요.)'
+					: '';
+			throw new Error(`${errMsg}${legacyHint}`);
+		}
+
+		const text =
+			genJson.candidates?.[0]?.content?.parts
+				?.filter((part) => !part.thought)
+				.map((part) => part.text || '')
+				.join('')
+				.trim() || '';
+
+		if (!text) {
+			throw new Error('Gemini에서 빈 요약 응답을 반환했습니다.');
+		}
+		return text;
+	}
+
+	throw new Error('Gemini 요약 생성에 실패했습니다.');
+}
+
 async function summarizeWithGemini(
 	audioPath: string,
 	lectureTitle: string,
@@ -903,58 +973,24 @@ async function summarizeWithGemini(
 		onStage('Gemini로 강의 내용 요약 생성 중...', 0.78);
 		throwIfAborted(signal);
 
-		const genRes = await fetch(
-			`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-			{
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					contents: [
-						{
-							parts: [
-								{
-									file_data: {
-										mime_type: mimeType,
-										file_uri: fileResource.uri,
-									},
-								},
-								{
-									text: buildSummaryPrompt(lectureTitle),
-								},
-							],
-						},
-					],
-				}),
-				signal,
-			},
+		return await callGeminiGenerateContent(
+			apiKey,
+			model,
+			[
+				{
+					file_data: {
+						mime_type: mimeType,
+						file_uri: fileResource.uri,
+					},
+				},
+				{
+					text: buildSummaryPrompt(lectureTitle),
+				},
+			],
+			signal,
+			(nextModel) =>
+				onStage(`신규 키 호환 모델로 자동 전환 중: ${nextModel}...`, 0.8),
 		);
-
-		const genJson = (await genRes.json()) as GeminiGenerateResponse;
-		if (!genRes.ok) {
-			const legacyHint =
-				model.includes('2.5') ||
-				genRes.status === 404 ||
-				genRes.status === 400 ||
-				genRes.status === 403
-					? ' (신규 Gemini API 키는 2.5 모델을 지원하지 않을 수 있습니다. gemini-3.5-flash 등 최신 모델을 선택하거나 [조회] 버튼으로 지원 모델을 확인하세요.)'
-					: '';
-			throw new Error(
-				`${genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`}${legacyHint}`,
-			);
-		}
-
-		const text =
-			genJson.candidates?.[0]?.content?.parts
-				?.filter((part) => !part.thought)
-				.map((part) => part.text || '')
-				.join('')
-				.trim() || '';
-
-		if (!text) {
-			throw new Error('Gemini에서 빈 요약 응답을 반환했습니다.');
-		}
-
-		return text;
 	} finally {
 		if (uploadedFileName) {
 			await fetch(
@@ -976,46 +1012,14 @@ async function summarizeTextWithGemini(
 	onStage('Gemini로 텍스트 요약 생성 중...', 0.65);
 	throwIfAborted(signal);
 
-	const genRes = await fetch(
-		`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-		{
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				contents: [
-					{
-						parts: [{ text: buildSummaryPrompt(lectureTitle, transcript) }],
-					},
-				],
-			}),
-			signal,
-		},
+	return callGeminiGenerateContent(
+		apiKey,
+		model,
+		[{ text: buildSummaryPrompt(lectureTitle, transcript) }],
+		signal,
+		(nextModel) =>
+			onStage(`신규 키 호환 모델로 자동 전환 중: ${nextModel}...`, 0.68),
 	);
-
-	const genJson = (await genRes.json()) as GeminiGenerateResponse;
-	if (!genRes.ok) {
-		const legacyHint =
-			model.includes('2.5') ||
-			genRes.status === 404 ||
-			genRes.status === 400 ||
-			genRes.status === 403
-				? ' (신규 Gemini API 키는 2.5 모델을 지원하지 않을 수 있습니다. gemini-3.5-flash 등 최신 모델을 선택하거나 [조회] 버튼으로 지원 모델을 확인하세요.)'
-				: '';
-		throw new Error(
-			`${genJson.error?.message || `Gemini 요약 생성 실패 (${genRes.status})`}${legacyHint}`,
-		);
-	}
-
-	const text =
-		genJson.candidates?.[0]?.content?.parts
-			?.filter((part) => !part.thought)
-			.map((part) => part.text || '')
-			.join('')
-			.trim() || '';
-	if (!text) {
-		throw new Error('Gemini에서 빈 요약 응답을 반환했습니다.');
-	}
-	return text;
 }
 
 async function summarizeTranscriptWithOpenAI(
@@ -1589,6 +1593,7 @@ export async function listGeminiModels(
 			.filter(Boolean)
 			.sort((a, b) => {
 				const score = (id: string): number => {
+					if (id === 'gemini-3.5-flash-lite') return 1100;
 					if (id === 'gemini-3.5-flash') return 1000;
 					if (id.startsWith('gemini-3.8')) return 900;
 					if (id.startsWith('gemini-3.5')) return 800;
@@ -1623,7 +1628,7 @@ export async function summarizeLectures(
 	const total = filePaths.length;
 	const defaultModel =
 		options.provider === 'gemini'
-			? 'gemini-3.5-flash'
+			? 'gemini-3.5-flash-lite'
 			: options.provider === 'openai'
 				? 'gpt-4o-mini'
 				: options.localBackend === 'external'

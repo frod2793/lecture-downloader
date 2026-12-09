@@ -725,9 +725,11 @@ class App {
 						alert(res.error);
 						return;
 					}
-					const preferred = res.models.includes('gemini-3.5-flash')
-						? 'gemini-3.5-flash'
-						: res.models[0];
+					const preferred = res.models.includes('gemini-3.5-flash-lite')
+						? 'gemini-3.5-flash-lite'
+						: res.models.includes('gemini-3.5-flash')
+							? 'gemini-3.5-flash'
+							: res.models[0];
 					this.populateSummaryModels('gemini', preferred, res.models);
 					this.logView.addLog(
 						`[Gemini] 사용 가능 모델 ${res.models.length}개 조회됨`,
