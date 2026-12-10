@@ -1,5 +1,6 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import started from 'electron-squirrel-startup';
+import fs from 'node:fs';
 import path from 'node:path';
 import ffmpeg from 'fluent-ffmpeg';
 import BridgeHandler from './bridge';
@@ -36,6 +37,15 @@ ffmpeg.setFfprobePath(ffprobePath);
 console.log(`[FFmpeg Path]: ${ffmpegPath}`);
 console.log(`[FFprobe Path]: ${ffprobePath}`);
 
+// 앱 아이콘 경로 설정
+const getAppIconPath = (): string | undefined =>
+{
+    const iconPath = app.isPackaged
+        ? path.join(process.resourcesPath, 'icon.png')
+        : path.join(app.getAppPath(), 'build', 'icon.png');
+    return fs.existsSync(iconPath) ? iconPath : undefined;
+};
+
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started)
 {
@@ -44,10 +54,13 @@ if (started)
 
 const createWindow = () =>
 {
+    const iconPath = getAppIconPath();
+
     // Create the browser window.
     const mainWindow = new BrowserWindow({
         width: 800,
         height: 600,
+        ...(iconPath ? { icon: iconPath } : {}),
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
         },
@@ -94,6 +107,16 @@ app.on('before-quit', () =>
 // 일부 API는 이 이벤트가 발생한 이후에만 사용할 수 있습니다.
 app.whenReady().then(() =>
 {
+    // macOS 개발 모드 실행 시 Dock 아이콘 적용 (패키징 빌드는 번들 .icns 사용)
+    if (!app.isPackaged && process.platform === 'darwin' && app.dock)
+    {
+        const iconPath = getAppIconPath();
+        if (iconPath)
+        {
+            app.dock.setIcon(iconPath);
+        }
+    }
+
     // IPC 핸들러 초기화 (단 한 번만 수행)
     BridgeHandler.registerIpcHandlers(ipcMain);
 

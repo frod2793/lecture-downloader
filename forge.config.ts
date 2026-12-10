@@ -13,8 +13,10 @@ dotenv.config();
 const config: ForgeConfig = {
 	packagerConfig: {
 		asar: true,
+		icon: './build/icon',
 		extraResource: [
 			'./bin',
+			'./build/icon.png',
 		],
 	},
 

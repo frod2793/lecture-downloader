@@ -1,7 +1,7 @@
 {
 	"name": "online-class-downloader",
 	"productName": "online-class-downloader",
-	"version": "1.6.2",
+	"version": "1.6.3",
 	"description": "My Electron application description",
 	"main": ".vite/build/main.js",
 	"scripts": {
@@ -28,12 +28,14 @@
 			"!lecture-downloader-debug.txt"
 		],
 		"mac": {
+			"icon": "build/icon.icns",
 			"target": [
 				"dmg",
 				"zip"
 			]
 		},
 		"win": {
+			"icon": "build/icon.ico",
 			"target": [
 				"nsis",
 				"zip"
@@ -50,6 +52,10 @@
 				"filter": [
 					"**/*"
 				]
+			},
+			{
+				"from": "build/icon.png",
+				"to": "icon.png"
 			}
 		]
 	},
